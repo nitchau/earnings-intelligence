@@ -207,15 +207,15 @@ bus_2c = {
         "options_volatility_score": 55,
         "options_volatility_desc": f"55/100 (Dec 4 ATM Straddle implies ±{opt_move_pct:.2f}% / ${opt_move_usd:.2f} vs {avg_1d_move:.2f}% 4Q Avg Realized Move — Overpriced Event Vol by +{vol_delta:.2f}%, Strong Call Skew {put_call_ratio:.2f} P/C OI)",
         "institutional_positioning_score": 74,
-        "institutional_positioning_desc": f"74/100 ({analyst_cnt} Analysts with Buy consensus & ${mean_pt:.2f} Mean PT implying +{upside_to_pt:.2f}% upside; High PT ${high_pt:.0f}, Low ${low_pt:.0f} at 5.98x EV/Sales)",
+        "institutional_positioning_desc": f"74/100 ({analyst_cnt} Analysts with Buy consensus & ${mean_pt:.2f} Mean PT implying +{upside_to_pt:.2f}% upside; High PT ${high_pt:.0f}, Low ${low_pt:.0f} at ~6.05x EV/Sales)",
         "retail_sentiment_score": 56,
         "retail_sentiment_desc": "56/100 (Neutral-to-moderately bullish Reddit/FinTwit sentiment (~53-56/100) focused on AI Act 2 monetization and 117% DBNRR recovery)",
         "short_interest_score": 68,
         "short_interest_desc": f"68/100 (Elevated {short_float:.2f}% Short Interest of Float — meaningful short-squeeze fuel if Q3 Duo CRR & Q4 guidance top whisper hurdles)"
     },
     "retail_vs_institutional_audit": {
-        "retail_narrative": f"Across Reddit (r/stocks, r/investing) and FinTwit, GTLB at ${spot_price:.2f} has modest but constructive event-driven interest (~53-56 sentiment). Retail bulls point to the 0.05 Put/Call OI call skew and Q2's +9.98% breakout as signs of an Act 2 AI turnaround, while options traders hesitate to buy naked calls into a ±{opt_move_pct:.2f}% (${opt_move_usd:.2f}) straddle.",
-        "institutional_narrative": f"Software specialists note GitLab trades at just 5.98x EV/Sales (less than half Datadog's 12.44x and one-third JFrog's 19.15x) with 85.9% gross margins and $1.26B net cash. Institutional focus centers squarely on Q4 FY27 guidance, Flex rev-rec timing, and whether Duo Agent Platform CRR accelerates past $55M+, with {short_float:.2f}% short interest creating asymmetric upside squeeze risk."
+        "retail_narrative": f"Across Reddit (r/stocks, r/investing) and FinTwit, GTLB at ${spot_price:.2f} has modest but constructive event-driven interest (~53-56 sentiment). Retail bulls point to Q2's +9.98% breakout as a sign of an Act 2 AI turnaround, while options traders balance {put_call_ratio:.2f} Put/Call OI positioning and hesitate to buy naked calls into a ±{opt_move_pct:.2f}% (${opt_move_usd:.2f}) straddle.",
+        "institutional_narrative": f"Software specialists note GitLab trades at ~6.05x EV/Sales (less than half Datadog's 12.6x) with 85.9% gross margins and $1.26B net cash. Institutional focus centers squarely on Q4 FY27 guidance, Flex rev-rec timing, and whether Duo Agent Platform CRR accelerates past $55M+, with {short_float:.2f}% short interest creating asymmetric upside squeeze risk."
     }
 }
 

@@ -11,6 +11,7 @@ TICKER = "MDB"
 EARNINGS_DATE = "2026-12-01"
 
 spot_price = float(truth["price_validation"]["yahoo_spot_price"])
+fwd_pe = float(truth["valuation_and_market"]["forward_pe"])
 short_float = float(truth["valuation_and_market"]["short_percent_of_float"])
 opt_move_pct = float(truth["options_positioning"]["atm_implied_move_pct"])
 opt_move_usd = float(truth["options_positioning"]["atm_straddle_usd"])
@@ -179,7 +180,7 @@ bus_2b = {
             "debate_id": "DEBATE_2",
             "title": "CEO Succession Overhang (Post-CJ Desai Exit to Meta) vs. 8.2x EV/Sales Valuation Floor",
             "consensus_view": "Institutional desks remain cautious following former CEO CJ Desai's departure to Meta earlier in 2026, adding execution uncertainty ahead of Q4/FY28 planning and contributing to negative post-earnings stock drift in prior prints.",
-            "variant_perception": "Returning chief executive Dev Ittycheria brings deep operational credibility, and sell-side defenders (Rosenblatt, RBC) highlight that 8.23x EV/Sales (less than half Snowflake's 17.44x) with 24% Non-GAAP operating margins prices in an overly punitive transition discount vs the $449.13 Street mean PT (+43.3% upside).",
+            "variant_perception": f"Returning chief executive Dev Ittycheria brings deep operational credibility, and sell-side defenders (Rosenblatt, RBC) highlight that ~8.4x EV/Sales (less than half Snowflake's ~18.0x) with 24% Non-GAAP operating margins prices in an overly punitive transition discount vs the ${mean_pt:.2f} Street mean PT (+{upside_to_pt:.1f}% upside).",
             "call_focus_question": "Board / Dev Ittycheria: Can you update shareholders on the permanent CEO search timeline and how go-to-market leadership is retaining enterprise field productivity during the transition?"
         },
         {
@@ -207,7 +208,7 @@ bus_2c = {
         "options_volatility_score": 56,
         "options_volatility_desc": f"56/100 (Dec 4 ATM Straddle implies ±{opt_move_pct:.2f}% / ${opt_move_usd:.2f} vs {avg_1d_move:.2f}% 4Q Avg Realized Move — Fairly Priced Event Vol +{vol_delta:.2f}%, Moderate {put_call_ratio:.2f} P/C OI)",
         "institutional_positioning_score": 78,
-        "institutional_positioning_desc": f"78/100 ({analyst_cnt} Analysts with Buy consensus 1.54 & ${mean_pt:.2f} Mean PT implying +{upside_to_pt:.2f}% upside; High PT ${high_pt:.0f}, Low ${low_pt:.0f} at 8.23x EV/Sales)",
+        "institutional_positioning_desc": f"78/100 ({analyst_cnt} Analysts with Buy consensus 1.54 & ${mean_pt:.2f} Mean PT implying +{upside_to_pt:.2f}% upside; High PT ${high_pt:.0f}, Low ${low_pt:.0f} at ~8.42x EV/Sales)",
         "retail_sentiment_score": 48,
         "retail_sentiment_desc": "48/100 (Tactical bottom-fishing vs lingering PEAD skepticism on Reddit/WSB after prior -13.5% and -22.2% post-earnings drops)",
         "short_interest_score": 34,
@@ -215,7 +216,7 @@ bus_2c = {
     },
     "retail_vs_institutional_audit": {
         "retail_narrative": f"On WallStreetBets and FinTwit, sentiment on MDB at ${spot_price:.2f} is cautious-to-contrarian after double-digit pullbacks following Q4 FY26 (-22.24%) and Q2 FY27 (-13.54%). Retail traders debate whether MDB is a coiled spring on AI-native Atlas growth or a volatility trap under a ±{opt_move_pct:.2f}% (${opt_move_usd:.2f}) straddle.",
-        "institutional_narrative": f"Wall Street growth desks ({analyst_cnt} analysts, ${mean_pt:.2f} mean PT) argue MDB's pullback to 8.23x EV/Sales and 39.5x Forward P/E offers compelling value for a 24% operating-margin cloud leader. Still, institutional positioning remains tactical ahead of Dec 1 due to CJ Desai's CEO transition and the need to see Q3 Atlas growth clear 27.5%–28%+ YoY."
+        "institutional_narrative": f"Wall Street growth desks ({analyst_cnt} analysts, ${mean_pt:.2f} mean PT) argue MDB's valuation at ~8.42x EV/Sales and {fwd_pe:.1f}x Forward P/E offers compelling value for a 24% operating-margin cloud leader. Still, institutional positioning remains tactical ahead of Dec 1 due to CJ Desai's CEO transition and the need to see Q3 Atlas growth clear 27.5%–28%+ YoY."
     }
 }
 

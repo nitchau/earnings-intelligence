@@ -14,6 +14,20 @@ window.EARNINGS_HISTORY_CATALOG = {
       "currency": "$"
     }
   ],
+  "AI": [
+    {
+      "date": "2026-12-02",
+      "quarter": "Q2 FY2027",
+      "date_display": "Dec 2, 2026",
+      "t1": "AI_T1_2026-12-02.html",
+      "t0": null,
+      "verdict": null,
+      "post_move_pct": null,
+      "rev_actual_m": null,
+      "rev_consensus_m": 53.17,
+      "currency": "$"
+    }
+  ],
   "AMD": [
     {
       "date": "2026-11-03",

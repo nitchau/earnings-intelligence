@@ -11,9 +11,11 @@ TICKER = "CRDO"
 EARNINGS_DATE = "2026-12-01"
 
 spot_price = float(truth["price_validation"]["yahoo_spot_price"])
+fwd_pe = float(truth["valuation_and_market"]["forward_pe"])
 short_float = float(truth["valuation_and_market"]["short_percent_of_float"])
 opt_move_pct = float(truth["options_positioning"]["atm_implied_move_pct"])
 opt_move_usd = float(truth["options_positioning"]["atm_straddle_usd"])
+opt_iv_pct = float(truth["options_positioning"]["atm_implied_volatility_pct"])
 put_call_ratio = float(truth["options_positioning"]["put_call_oi_ratio"])
 avg_1d_move = float(truth["historical_earnings_track_record"]["avg_historical_1d_move_abs_pct"])
 vol_delta = float(truth["historical_earnings_track_record"]["implied_vs_historical_move_delta_pct"])
@@ -144,7 +146,7 @@ bus_2b = {
             "bull_case_bogey": ">= $615M Q3E + >$650M FY27 Optical Guide",
             "bear_case_breakdown": "< $565M Q3E (Signals Sequential Plateau)",
             "sensitivity_badge": "Primary Re-Rating Catalyst",
-            "strategic_rationale": "After Q1's -20.04% sell-off on sequential deceleration fears, proving an H2 optical + 1.6T AEC inflection is essential to unlock the 152% implied Street PT upside."
+            "strategic_rationale": f"After Q1's -20.04% sell-off on sequential deceleration fears, proving an H2 optical + 1.6T AEC inflection is essential to unlock the {upside_to_pt:.0f}% implied Street PT upside."
         },
         {
             "forward_metric": "1.6T AEC / DSP Ramp & DustPhotonics SiPho Integration",
@@ -172,7 +174,7 @@ bus_2b = {
             "debate_id": "DEBATE_1",
             "title": "Law of Large Numbers Deceleration vs. H2 Optical & 1.6T Re-Acceleration",
             "consensus_view": "Skeptics point out that despite beating Q1 FY27 EPS by +2.69%, CRDO plunged -20.04% on Sept 2 as sequential revenue growth moderated to +9.6% QoQ ($479M vs $437M), questioning whether copper AEC demand is maturing ahead of 1.6T transitions.",
-            "variant_perception": "Bulls emphasize that Credo trades at just 10.97x Forward P/E and 12.15x EV/Sales despite +98.5% YoY Q2E revenue growth—less than half Astera Labs' 26.0x Forward P/E—while >$600M FY27 optical revenue (ZeroFlap, SiPho PICs, Optical DSPs) creates a second hyper-growth S-curve in H2.",
+            "variant_perception": f"Bulls emphasize that Credo trades at just {fwd_pe:.2f}x Forward P/E despite +98.5% YoY Q2E revenue growth—less than half Astera Labs' premium multiple—while >$600M FY27 optical revenue (ZeroFlap, SiPho PICs, Optical DSPs) creates a second hyper-growth S-curve in H2.",
             "call_focus_question": "CEO Bill Brennan: With Q1 sequential growth moderating to +9.6% before the guided Q2 acceleration to $530M midpoint, how much visibility do you have into Q3/Q4 1.6T AEC and optical DSP ramps to sustain >85% full-year FY27 growth?"
         },
         {
@@ -205,17 +207,17 @@ bus_2c = {
     ],
     "four_pillar_sentiment": {
         "options_volatility_score": 52,
-        "options_volatility_desc": f"52/100 (Dec 4 ATM Straddle implies ±{opt_move_pct:.2f}% / ${opt_move_usd:.2f} at 149.2% IV vs {avg_1d_move:.2f}% 4Q Avg Realized Move — Overpriced Event Vol by +{vol_delta:.2f}%, Neutral {put_call_ratio:.2f} P/C OI)",
+        "options_volatility_desc": f"52/100 (Dec 4 ATM Straddle implies ±{opt_move_pct:.2f}% / ${opt_move_usd:.2f} at {opt_iv_pct:.1f}% IV vs {avg_1d_move:.2f}% 4Q Avg Realized Move — Overpriced Event Vol by +{vol_delta:.2f}%, Neutral {put_call_ratio:.2f} P/C OI)",
         "institutional_positioning_score": 86,
-        "institutional_positioning_desc": f"86/100 ({analyst_cnt} Analysts with Strong Buy 1.35 consensus & ${mean_pt:.2f} Mean PT implying +{upside_to_pt:.2f}% upside; High PT ${high_pt:.0f}, Low ${low_pt:.0f} after post-Q1 pullback to 10.97x Fwd P/E)",
+        "institutional_positioning_desc": f"86/100 ({analyst_cnt} Analysts with Strong Buy 1.35 consensus & ${mean_pt:.2f} Mean PT implying +{upside_to_pt:.2f}% upside; High PT ${high_pt:.0f}, Low ${low_pt:.0f} at {fwd_pe:.2f}x Fwd P/E)",
         "retail_sentiment_score": 68,
-        "retail_sentiment_desc": "68/100 (Constructive FinTwit & r/GrowthStockInvesting accumulation viewing 11x Fwd P/E as an AI picks-and-shovels dislocation, tempered by WSB caution after Sept's -20% drop)",
+        "retail_sentiment_desc": f"68/100 (Constructive FinTwit & r/GrowthStockInvesting accumulation viewing {fwd_pe:.1f}x Fwd P/E as an AI picks-and-shovels dislocation, tempered by WSB caution after Sept's -20% drop)",
         "short_interest_score": 44,
         "short_interest_desc": f"44/100 (Moderate {short_float:.2f}% Short Interest of Float — meaningful tactical hedging into the print that could fuel upside covering if Q3 optical guidance beats)"
     },
     "retail_vs_institutional_audit": {
-        "retail_narrative": f"On Reddit (r/wallstreetbets, r/GrowthStockInvesting) and FinTwit, traders are split after CRDO's steep drawdown from its 2026 highs to ${spot_price:.2f}. Bulls highlight a rare sub-11x forward P/E on nearly +100% YoY revenue growth and bet on H2 optical re-acceleration, while cautious options traders note the massive ±{opt_move_pct:.2f}% (${opt_move_usd:.2f}) straddle price makes naked long calls expensive against theta crush.",
-        "institutional_narrative": f"Sell-side coverage remains overwhelmingly bullish ({analyst_cnt} analysts, Strong Buy, ${mean_pt:.2f} mean PT), viewing the pullback to 12.15x EV/Sales (vs ALAB at 20.52x) as an asymmetric entry ahead of the 1.6T AEC and >$600M optical ramp. However, hedge funds are closely policing Q3 guidance quality, hyperscaler concentration, and Q1's $87.98M SBC jump, keeping put/call OI balanced at {put_call_ratio:.2f} and pricing a +{vol_delta:.2f}% vol premium."
+        "retail_narrative": f"On Reddit (r/wallstreetbets, r/GrowthStockInvesting) and FinTwit, traders are split after CRDO's rebound toward ${spot_price:.2f}. Bulls highlight a rare ~{fwd_pe:.1f}x forward P/E on nearly +100% YoY revenue growth and bet on H2 optical re-acceleration, while cautious options traders note the massive ±{opt_move_pct:.2f}% (${opt_move_usd:.2f}) straddle price makes naked long calls expensive against theta crush.",
+        "institutional_narrative": f"Sell-side coverage remains overwhelmingly bullish ({analyst_cnt} analysts, Strong Buy, ${mean_pt:.2f} mean PT), viewing ~{fwd_pe:.1f}x Forward P/E as an asymmetric entry ahead of the 1.6T AEC and >$600M optical ramp. However, hedge funds are closely policing Q3 guidance quality, hyperscaler concentration, and Q1's $87.98M SBC jump, keeping put/call OI balanced at {put_call_ratio:.2f} and pricing a +{vol_delta:.2f}% vol premium."
     }
 }
 

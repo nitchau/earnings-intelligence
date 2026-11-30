@@ -11,6 +11,7 @@ TICKER = "MRVL"
 EARNINGS_DATE = "2026-12-01"
 
 spot_price = float(truth["price_validation"]["yahoo_spot_price"])
+fwd_pe = float(truth["valuation_and_market"]["forward_pe"])
 short_float = float(truth["valuation_and_market"]["short_percent_of_float"])
 opt_move_pct = float(truth["options_positioning"]["atm_implied_move_pct"])
 opt_move_usd = float(truth["options_positioning"]["atm_straddle_usd"])
@@ -172,7 +173,7 @@ bus_2b = {
             "debate_id": "DEBATE_1",
             "title": "Lumentum All-Stock Acquisition Dilution vs. End-to-End AI Optical Scale",
             "consensus_view": "Retail traders and skeptical funds blasted Marvell's all-stock deal for Lumentum Holdings—leaving existing MRVL shareholders with roughly two-thirds of the combined company—contributing to a brutal pullback from mid-year highs and price-target trims (e.g., Susquehanna to $225).",
-            "variant_perception": "Bulls argue that owning Lumentum's high-power datacom lasers alongside Inphi's electro-optics DSPs and Celestial AI's photonic fabric creates an unmatched vertically integrated optical interconnect powerhouse for 1.6T/3.2T AI clusters, while 17.76x Forward P/E prices in peak pessimism.",
+            "variant_perception": f"Bulls argue that owning Lumentum's high-power datacom lasers alongside Inphi's electro-optics DSPs and Celestial AI's photonic fabric creates an unmatched vertically integrated optical interconnect powerhouse for 1.6T/3.2T AI clusters, while {fwd_pe:.2f}x Forward P/E remains attractive against +52% YoY growth.",
             "call_focus_question": "CEO Matt Murphy: Can you walk through the exact pro-forma EPS accretion, gross margin profile, and capital return plans following the Lumentum transaction to address shareholder dilution concerns?"
         },
         {
@@ -207,14 +208,14 @@ bus_2c = {
         "options_volatility_score": 50,
         "options_volatility_desc": f"50/100 (Dec 4 ATM Straddle implies ±{opt_move_pct:.2f}% / ${opt_move_usd:.2f} vs {avg_1d_move:.2f}% 4Q Avg Realized Move — Overpriced Event Vol by +{vol_delta:.2f}%, Bullish {put_call_ratio:.2f} P/C OI)",
         "institutional_positioning_score": 84,
-        "institutional_positioning_desc": f"84/100 ({analyst_cnt} Analysts with Strong Buy 1.40 consensus & ${mean_pt:.2f} Mean PT implying +{upside_to_pt:.2f}% upside; High PT ${high_pt:.0f}, Low ${low_pt:.0f} at 17.76x Fwd P/E)",
+        "institutional_positioning_desc": f"84/100 ({analyst_cnt} Analysts with Strong Buy 1.40 consensus & ${mean_pt:.2f} Mean PT implying +{upside_to_pt:.2f}% upside; High PT ${high_pt:.0f}, Low ${low_pt:.0f} at {fwd_pe:.2f}x Fwd P/E)",
         "retail_sentiment_score": 44,
         "retail_sentiment_desc": "44/100 (Cooled Reddit/WSB & FinTwit sentiment following drawdown from mid-year highs and Lumentum all-stock dilution backlash)",
         "short_interest_score": 38,
         "short_interest_desc": f"38/100 (Moderate {short_float:.2f}% Short Interest of Float — reflects M&A arbitrage / hedging rather than heavy directional short crowding)"
     },
     "retail_vs_institutional_audit": {
-        "retail_narrative": f"Across Reddit (r/wallstreetbets) and FinTwit, sentiment on MRVL at ${spot_price:.2f} has turned wary after its sharp slide from mid-year peaks near $316 and backlash over the all-stock Lumentum acquisition. Traders debate whether 17.76x Forward P/E makes MRVL an oversold AI bounce play or if the ±{opt_move_pct:.2f}% (${opt_move_usd:.2f}) straddle favors selling premium.",
+        "retail_narrative": f"Across Reddit (r/wallstreetbets) and FinTwit, sentiment on MRVL at ${spot_price:.2f} has turned wary after its slide from mid-year peaks near $316 and backlash over the all-stock Lumentum acquisition. Traders debate whether {fwd_pe:.2f}x Forward P/E makes MRVL an AI bounce play or if the ±{opt_move_pct:.2f}% (${opt_move_usd:.2f}) straddle favors selling premium.",
         "institutional_narrative": f"Institutional semis desks ({analyst_cnt} analysts, Strong Buy, ${mean_pt:.2f} mean PT) acknowledge sector-wide multiple compression and Lumentum integration scrutiny, yet maintain strong conviction in AWS/hyperscaler custom ASIC scaling and Q3's +51.95% YoY revenue acceleration. With P/C OI skewed bullish at {put_call_ratio:.2f}, funds want airtight Q4 guidance >= $3.75B to confirm the ~$18B FY28 trajectory."
     }
 }

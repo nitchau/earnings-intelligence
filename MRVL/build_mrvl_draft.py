@@ -294,7 +294,7 @@ html = f"""
 
       <div class="card kpi-card">
         <div class="card-title">
-          <span class="tip" title="Compressed Forward P/E vs Event Implied Vol" data-tip="At $130.93/sh ($117.81B Market Cap), MRVL trades at 17.76x Forward P/E and 12.29x EV/Sales while Dec 4 ATM options imply a ±15.83% ($20.72) move.">Valuation &amp; Event Straddle</span>
+          <span class="tip" title="Compressed Forward P/E vs Event Implied Vol" data-tip="At ${spot_price:.2f}/sh (${mkt_cap_b:.2f}B Market Cap), MRVL trades at {fwd_pe:.2f}x Forward P/E and {ev_sales_ttm:.2f}x EV/Sales while Dec 4 ATM options imply a ±{opt_move_pct:.2f}% (${opt_move_usd:.2f}) move.">Valuation &amp; Event Straddle</span>
           <span class="badge badge-warn">±{opt_move_pct:.2f}% Implied</span>
         </div>
         <div class="card-value">{fwd_pe:.2f}x Fwd P/E</div>
@@ -599,7 +599,7 @@ html = f"""
             <li><strong>+51.95% YoY Q3 Inflection &amp; ~$12B / ~$18B Targets:</strong> Custom AI silicon ramps with Tier-1 hyperscalers (AWS/Google) drive Q3 guidance of $3.15B and multi-year visibility to ~$18B in FY28.</li>
             <li><strong>Data Center Mix Approaching 81%+:</strong> Data Center surged +45.7% YoY to $2,171.50M in Q2 (79.3% mix) while Communications &amp; Other stabilized at +10.1% YoY ($567.80M).</li>
             <li><strong>Full-Stack Optical &amp; Photonic Fabric Moat:</strong> Combining Inphi DSPs, Celestial AI photonic fabric, XConn switching, and proposed Lumentum laser scale locks in 1.6T/3.2T connectivity.</li>
-            <li><strong>Valuation Reset (17.76x Forward P/E):</strong> Following sector multiple compression, MRVL trades at a discount to AMD (22.8x) and ALAB (26.0x) with a $298.99 Street mean PT (+128% upside).</li>
+            <li><strong>Valuation Reset ({fwd_pe:.2f}x Forward P/E):</strong> Following sector multiple compression, MRVL trades at a discount to peers with a ${mean_pt:.2f} Street mean PT (+{upside_to_pt:.1f}% upside).</li>
           </ul>
         </div>
 
@@ -609,7 +609,7 @@ html = f"""
             <li><strong>Lumentum All-Stock Dilution Backlash:</strong> Proposed Lumentum deal leaves existing MRVL holders with ~2/3 of the combined equity, sparking retail/institutional dilution pushback.</li>
             <li><strong>Custom ASIC Gross Margin Dilution:</strong> Guided Non-GAAP GM steps down from 58.9% (Q2) to 57.5%–58.5% (Q3) as lower-margin custom XPU silicon outgrows merchant DSPs.</li>
             <li><strong>Thin Historical EPS Beats (+1.42% Avg) &amp; SBC Jump:</strong> Tight EPS beats leave zero cushion on Q4 guidance, while Q2 SBC jumped +57.1% QoQ to $326.20M alongside $5.29B debt.</li>
-            <li><strong>Rich Event Options Pricing (±15.83%):</strong> Dec 4 straddle ($20.72) prices a +5.93% premium over the ±9.90% 4Q average realized 1D move.</li>
+            <li><strong>Rich Event Options Pricing (±{opt_move_pct:.2f}%):</strong> Dec 4 straddle (${opt_move_usd:.2f}) prices a +{vol_delta:.2f}% premium over the ±{avg_1d_move:.2f}% 4Q average realized 1D move.</li>
           </ul>
         </div>
       </div>
@@ -788,13 +788,13 @@ html = f"""
             <span class="badge badge-bull" style="font-weight:700;">Bull Case Breakout</span>
             <span style="font-size:12px; font-weight:700; color:#34d399;">Probability: 40%</span>
           </div>
-          <div style="font-size:18px; font-weight:800; color:#34d399; margin-bottom:4px;">Target: $150.00 – $168.00</div>
-          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: +14.6% to +28.3%</div>
+          <div style="font-size:18px; font-weight:800; color:#34d399; margin-bottom:4px;">Target: $165.00 – $185.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: +13.8% to +27.6%</div>
           <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
             <strong>Catalysts:</strong> Q3 revenue beats $3.22B+ whisper, Q4 guide clears $3.75B+ raising FY27 >$12.2B, Data Center tops $2.62B, and Lumentum deal synergy math calms dilution fears.
           </p>
           <div class="trade-structure" style="background:rgba(16,185,129,0.06); border-left:2px solid #10b981; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
-            <strong>Options Structure:</strong> Long Dec 18 $135/$160 Bull Call Spread financed via Short Dec 4 $110 Puts to exploit overpriced Dec 4 vol.
+            <strong>Options Structure:</strong> Long Dec 18 $150/$175 Bull Call Spread financed via Short Dec 4 $124 Puts to exploit overpriced Dec 4 vol.
           </div>
         </div>
 
@@ -804,13 +804,13 @@ html = f"""
             <span class="badge badge-blue" style="font-weight:700;">Base Case (Vol Crush)</span>
             <span style="font-size:12px; font-weight:700; color:#60a5fa;">Probability: 35%</span>
           </div>
-          <div style="font-size:18px; font-weight:800; color:#60a5fa; margin-bottom:4px;">Target: $122.00 – $142.00</div>
-          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -6.8% to +8.5%</div>
+          <div style="font-size:18px; font-weight:800; color:#60a5fa; margin-bottom:4px;">Target: $134.00 – $156.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -7.6% to +7.6%</div>
           <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
-            <strong>Catalysts:</strong> Q3 prints inline-to-modest beat ($3.17B / $1.12 EPS), Q4 guide matches $3.62B Street, and the ±15.83% straddle crushes toward the ±9.90% 4Q average move.
+            <strong>Catalysts:</strong> Q3 prints inline-to-modest beat ($3.17B / $1.12 EPS), Q4 guide matches $3.62B Street, and the ±{opt_move_pct:.2f}% straddle crushes toward the ±{avg_1d_move:.2f}% 4Q average move.
           </p>
           <div class="trade-structure" style="background:rgba(59,130,246,0.06); border-left:2px solid #3b82f6; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
-            <strong>Options Structure:</strong> Short Dec 4 $108/$112 Put &amp; $150/$155 Call Iron Condor to harvest the +{vol_delta:.2f}% implied-vs-realized volatility edge.
+            <strong>Options Structure:</strong> Short Dec 4 $122/$126 Put &amp; $165/$170 Call Iron Condor to harvest the +{vol_delta:.2f}% implied-vs-realized volatility edge.
           </div>
         </div>
 
@@ -820,19 +820,19 @@ html = f"""
             <span class="badge badge-warn" style="font-weight:700;">Bear Case De-Rating</span>
             <span style="font-size:12px; font-weight:700; color:#f87171;">Probability: 25%</span>
           </div>
-          <div style="font-size:18px; font-weight:800; color:#f87171; margin-bottom:4px;">Target: $106.00 – $116.00</div>
-          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -11.4% to -19.0%</div>
+          <div style="font-size:18px; font-weight:800; color:#f87171; margin-bottom:4px;">Target: $118.00 – $128.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -11.7% to -18.6%</div>
           <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
             <strong>Catalysts:</strong> Q4 guide misses $3.50B (custom XPU ramp delay), Non-GAAP GM slips below 56.5%, or Lumentum integration/SBC overhang triggers further de-rating.
           </p>
           <div class="trade-structure" style="background:rgba(239,68,68,0.06); border-left:2px solid #ef4444; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
-            <strong>Options Structure:</strong> Long Dec 4 $128/$110 Bear Put Spread to hedge downside XPU/M&amp;A gap risk at capped debit.
+            <strong>Options Structure:</strong> Long Dec 4 $142/$122 Bear Put Spread to hedge downside XPU/M&amp;A gap risk at capped debit.
           </div>
         </div>
       </div>
 
       <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-radius:6px; padding:12px; font-size:12px; color:#94a3b8;">
-        <strong>Portfolio Manager Note:</strong> At 17.76x Forward P/E with +51.95% YoY Q3E revenue growth and positive True FCF (+$148.10M in Q2), MRVL offers deep fundamental support, while Dec 4 options charge a +{vol_delta:.2f}% vol premium. Use defined-risk call spreads or iron condors rather than outright long straddles.
+        <strong>Portfolio Manager Note:</strong> At {fwd_pe:.2f}x Forward P/E with +51.95% YoY Q3E revenue growth and positive True FCF (+$148.10M in Q2), MRVL offers deep fundamental support, while Dec 4 options charge a +{vol_delta:.2f}% vol premium. Use defined-risk call spreads or iron condors rather than outright long straddles.
       </div>
     </section>
 
@@ -879,8 +879,8 @@ draft_payload = {
         }
     },
     "trade_matrix": {
-        "bull_target_low_num": 150.00,
-        "bear_target_high_num": 116.00
+        "bull_target_low_num": 165.00,
+        "bear_target_high_num": 128.00
     },
     "rendered_container_html": html
 }

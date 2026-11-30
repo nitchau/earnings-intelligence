@@ -301,7 +301,7 @@ html = f"""
 
       <div class="card kpi-card">
         <div class="card-title">
-          <span class="tip" title="Compressed Forward Multiple vs Extreme Event Implied Vol" data-tip="At $106.56/sh ($20.03B Market Cap), CRDO trades at 10.97x Forward P/E and 12.15x EV/Sales while Dec 4 ATM options imply a ±17.50% ($18.65) move.">Valuation &amp; Event Straddle</span>
+          <span class="tip" title="Compressed Forward Multiple vs Extreme Event Implied Vol" data-tip="At ${spot_price:.2f}/sh (${mkt_cap_b:.2f}B Market Cap), CRDO trades at {fwd_pe:.2f}x Forward P/E and {ev_sales_ttm:.2f}x EV/Sales while Dec 4 ATM options imply a ±{opt_move_pct:.2f}% (${opt_move_usd:.2f}) move.">Valuation &amp; Event Straddle</span>
           <span class="badge badge-warn">±{opt_move_pct:.2f}% Implied</span>
         </div>
         <div class="card-value">{fwd_pe:.2f}x Fwd P/E</div>
@@ -606,7 +606,7 @@ html = f"""
             <li><strong>>85% FY27 Growth &amp; >$600M Optical Target:</strong> Management reaffirmed >$600M FY27 optical revenue across Optical DSPs, ZeroFlap optics, and newly acquired DustPhotonics SiPho PICs (>$100M each).</li>
             <li><strong>1.6T Transition &amp; n-1 Legacy-Node Edge:</strong> Proprietary SerDes/DSP architecture achieves 200G/lane performance on mature process nodes, yielding 68.0% Non-GAAP gross margin and lower power draw.</li>
             <li><strong>Supply Chain Shift Toward Malaysia &amp; US:</strong> Malaysia destination shipments jumped 11x YoY to $74.46M as Mainland China fell from $51.78M to $1.10M, de-risking geopolitical tariff exposure.</li>
-            <li><strong>Valuation Dislocation (10.97x Forward P/E):</strong> Trading at 12.15x EV/Sales vs Astera Labs at 20.52x despite +114.7% YoY revenue growth, with 19 analysts holding a $269.05 mean PT (+152% upside).</li>
+            <li><strong>Valuation Dislocation ({fwd_pe:.2f}x Forward P/E):</strong> Trading at {ev_sales_ttm:.2f}x EV/Sales vs Astera Labs at {p_alab['ev_to_rev']:.2f}x despite +114.7% YoY revenue growth, with {analyst_cnt} analysts holding a ${mean_pt:.2f} mean PT (+{upside_to_pt:.1f}% upside).</li>
           </ul>
         </div>
 
@@ -616,7 +616,7 @@ html = f"""
             <li><strong>Sequential Deceleration Sensitivity:</strong> Q1 revenue slowed to +9.6% QoQ, triggering a -20.04% single-day sell-off despite an EPS beat; any Q3 guide below $585M risks renewed growth-peak fears.</li>
             <li><strong>SBC Spike &amp; Negative Q1 True FCF:</strong> Q1 SBC jumped +77.0% QoQ to $87.98M (18.4% of revenue) while inventory climbed to $313.05M, dragging True Forensic FCF to -$5.03M.</li>
             <li><strong>Hyperscaler &amp; Copper AEC Concentration:</strong> Heavy reliance on a handful of US hyperscalers exposes Credo to customer capex digestion or faster optical/CPO substitution at 1.6T+.</li>
-            <li><strong>Extreme Event Vol Pricing (±17.50%):</strong> Dec 4 ATM straddle ($18.65, 149.2% IV) prices a +5.94% premium over the 4Q average realized 1D move (±11.56%).</li>
+            <li><strong>Extreme Event Vol Pricing (±{opt_move_pct:.2f}%):</strong> Dec 4 ATM straddle (${opt_move_usd:.2f}, {opt_iv_pct:.1f}% IV) prices a +{vol_delta:.2f}% premium over the 4Q average realized 1D move (±{avg_1d_move:.2f}%).</li>
           </ul>
         </div>
       </div>
@@ -753,7 +753,7 @@ html = f"""
           <div class="sentiment-meter-bar" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-bottom:8px; overflow:hidden;">
             <div style="width:{bus_2c['four_pillar_sentiment']['retail_sentiment_score']}%; height:100%; background:#60a5fa;"></div>
           </div>
-          <span style="font-size:11.5px; color:#cbd5e1; line-height:1.4; display:block;">Constructive Reddit (r/GrowthStockInvesting) &amp; FinTwit dip-buying on 10.97x Fwd P/E, balanced by WSB caution on high IV.</span>
+          <span style="font-size:11.5px; color:#cbd5e1; line-height:1.4; display:block;">Constructive Reddit (r/GrowthStockInvesting) &amp; FinTwit dip-buying on {fwd_pe:.2f}x Fwd P/E, balanced by WSB caution on high IV.</span>
         </div>
 
         <div class="card sentiment-card" style="padding:14px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06);">
@@ -795,13 +795,13 @@ html = f"""
             <span class="badge badge-bull" style="font-weight:700;">Bull Case Breakout</span>
             <span style="font-size:12px; font-weight:700; color:#34d399;">Probability: 40%</span>
           </div>
-          <div style="font-size:18px; font-weight:800; color:#34d399; margin-bottom:4px;">Target: $126.00 – $142.00</div>
-          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: +18.2% to +33.3%</div>
+          <div style="font-size:18px; font-weight:800; color:#34d399; margin-bottom:4px;">Target: $142.00 – $160.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: +16.2% to +30.9%</div>
           <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
             <strong>Catalysts:</strong> Q2 revenue tops $545M+ whisper, Non-GAAP EPS beats $1.34+, Q3 FY27 guide accelerates above $615M on 1.6T AEC &amp; >$650M FY27 optical inflection, and SBC moderates.
           </p>
           <div class="trade-structure" style="background:rgba(16,185,129,0.06); border-left:2px solid #10b981; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
-            <strong>Options Structure:</strong> Long Dec 18 $110/$135 Bull Call Spread financed via Short Dec 4 $88 Puts to neutralize the 149.2% IV event premium.
+            <strong>Options Structure:</strong> Long Dec 18 $125/$155 Bull Call Spread financed via Short Dec 4 $102 Puts to neutralize the {opt_iv_pct:.1f}% IV event premium.
           </div>
         </div>
 
@@ -811,13 +811,13 @@ html = f"""
             <span class="badge badge-blue" style="font-weight:700;">Base Case (Vol Crush)</span>
             <span style="font-size:12px; font-weight:700; color:#60a5fa;">Probability: 35%</span>
           </div>
-          <div style="font-size:18px; font-weight:800; color:#60a5fa; margin-bottom:4px;">Target: $98.00 – $118.00</div>
-          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -8.0% to +10.7%</div>
+          <div style="font-size:18px; font-weight:800; color:#60a5fa; margin-bottom:4px;">Target: $112.00 – $134.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -8.4% to +9.6%</div>
           <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
-            <strong>Catalysts:</strong> Q2 revenue/EPS modestly beats ($535M–$540M / $1.31), Q3 guide sits inline at $585M–$595M, and the rich ±17.50% straddle crushes back inside the ±11.56% 4Q average move.
+            <strong>Catalysts:</strong> Q2 revenue/EPS modestly beats ($535M–$540M / $1.31), Q3 guide sits inline at $585M–$595M, and the rich ±{opt_move_pct:.2f}% straddle crushes back inside the ±{avg_1d_move:.2f}% 4Q average move.
           </p>
           <div class="trade-structure" style="background:rgba(59,130,246,0.06); border-left:2px solid #3b82f6; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
-            <strong>Options Structure:</strong> Short Dec 4 $85/$90 Put &amp; $125/$130 Call Iron Condor to harvest the +{vol_delta:.2f}% implied-vs-realized volatility edge.
+            <strong>Options Structure:</strong> Short Dec 4 $100/$105 Put &amp; $140/$145 Call Iron Condor to harvest the +{vol_delta:.2f}% implied-vs-realized volatility edge.
           </div>
         </div>
 
@@ -827,19 +827,19 @@ html = f"""
             <span class="badge badge-warn" style="font-weight:700;">Bear Case De-Rating</span>
             <span style="font-size:12px; font-weight:700; color:#f87171;">Probability: 25%</span>
           </div>
-          <div style="font-size:18px; font-weight:800; color:#f87171; margin-bottom:4px;">Target: $84.00 – $94.00</div>
-          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -11.8% to -21.2%</div>
+          <div style="font-size:18px; font-weight:800; color:#f87171; margin-bottom:4px;">Target: $96.00 – $108.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -11.7% to -21.5%</div>
           <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
             <strong>Catalysts:</strong> Q3 FY27 guide misses $565M (signaling hyperscaler AEC digestion), Non-GAAP GM dips below 66.5% on optical mix, or SBC/inventory bloat persists.
           </p>
           <div class="trade-structure" style="background:rgba(239,68,68,0.06); border-left:2px solid #ef4444; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
-            <strong>Options Structure:</strong> Long Dec 4 $105/$85 Bear Put Spread to hedge repeat -20% post-earnings gap risk at defined max debit.
+            <strong>Options Structure:</strong> Long Dec 4 $120/$100 Bear Put Spread to hedge repeat -20% post-earnings gap risk at defined max debit.
           </div>
         </div>
       </div>
 
       <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-radius:6px; padding:12px; font-size:12px; color:#94a3b8;">
-        <strong>Portfolio Manager Note:</strong> At 10.97x Forward P/E with +98.5% YoY Q2E revenue growth, CRDO prices in substantial deceleration skepticism, while Dec 4 options charge a hefty ±17.50% (149.2% IV) toll. Defined-risk bull call spreads funded by OTM puts or iron condors outperform naked long straddles.
+        <strong>Portfolio Manager Note:</strong> At {fwd_pe:.2f}x Forward P/E with +98.5% YoY Q2E revenue growth, CRDO prices in substantial deceleration skepticism, while Dec 4 options charge a hefty ±{opt_move_pct:.2f}% ({opt_iv_pct:.1f}% IV) toll. Defined-risk bull call spreads funded by OTM puts or iron condors outperform naked long straddles.
       </div>
     </section>
 
@@ -886,8 +886,8 @@ draft_payload = {
         }
     },
     "trade_matrix": {
-        "bull_target_low_num": 126.00,
-        "bear_target_high_num": 94.00
+        "bull_target_low_num": 142.00,
+        "bear_target_high_num": 108.00
     },
     "rendered_container_html": html
 }

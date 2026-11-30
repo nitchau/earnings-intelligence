@@ -1,0 +1,95 @@
+{
+  "ticker": "AI",
+  "earnings_date": "2026-12-02",
+  "agent": "Pre_Guidance_Debate_Agent (Agent 2B)",
+  "model": "Gemini 3.8 Flash High Standard",
+  "credibility_score": 56,
+  "credibility_label": "56 / 100 (75% 4Q EPS Beat Rate on Low Bar, Yet FY26 Sales Reset & -29% YoY Revenue Contraction Keep Street Skeptical)",
+  "matrix_a_prior_guidance_and_track_record": [
+    {
+      "metric": "Q2 FY27E Revenue vs. Prior Management Guide",
+      "tooltip_title": "Comparison of management's Q1 FY27 outlook for Q2 FY27 against Street consensus.",
+      "tooltip_def": "Revenue Calibration: On Sept 2, 2026, management guided Q2 FY27 revenue to $51.0M-$55.0M ($53.0M midpoint). Yahoo consensus sits at $53.17M (range $52.36M-$54.30M), effectively dead-center on guidance.",
+      "prior_q_guidance_for_q0": "$51.0M - $55.0M (Q1 Call)",
+      "current_street_consensus": "$53.17M (Range $52.36M-$54.30M)",
+      "historical_4q_beat_rate": "3 / 4 EPS Beats (-25.5% YoY Q1)",
+      "variance_and_sandbag_commentary": "After Q3 FY26's -38.27% EPS miss and -18.53% stock drop forced a major FY27 revenue reset ($210M-$240M vs prior run-rate), management set conservative quarterly bands ($51M-$55M).",
+      "credibility_grade": "Grade C+ (Rebuilding Post-Reset)"
+    },
+    {
+      "metric": "Non-GAAP Operating Loss & $135M Cost-Cut Execution",
+      "tooltip_title": "Execution on the 26% global workforce reduction and Q2 Non-GAAP operating loss band.",
+      "tooltip_def": "Cost Restructuring Audit: Following the 26% workforce reduction aimed at ~$135M annualized savings, Q1 FY27 GAAP OpEx dropped -24.5% YoY to $114.24M and Reported FCF turned +$2.06M positive.",
+      "prior_q_guidance_for_q0": "$(34.5)M - $(42.5)M Non-GAAP OpLoss",
+      "current_street_consensus": "-$0.21 Non-GAAP EPS",
+      "historical_4q_beat_rate": "3 / 4 Beats (+5.29% Avg Surp.)",
+      "variance_and_sandbag_commentary": "Cost discipline allowed C3.ai to beat Q4 FY26 (+11.47%) and Q1 FY27 (+23.17%) EPS estimates while turning Q1 Reported FCF slightly positive ($2.06M), though $59.23M SBC masks true burn.",
+      "credibility_grade": "Grade B (OpEx Cuts Delivering)"
+    },
+    {
+      "metric": "Full-Year FY27 Outlook & Cash Runway ($651.07M)",
+      "tooltip_title": "Full-year FY27 revenue ($210M-$240M) and operating loss ($(123)M-$(155)M) guidance durability.",
+      "tooltip_def": "Balance Sheet & FY27 Guide: C3.ai ended Q1 FY27 with $651.07M in cash & ST investments vs $5.79M total debt ($645.28M net cash), providing multi-year runway while Siebel rebuilds enterprise sales.",
+      "prior_q_guidance_for_q0": "$210M-$240M FY27 Rev / $(123)M-$(155)M Loss",
+      "current_street_consensus": "FY27 Reaffirmation Required",
+      "historical_4q_beat_rate": "1st Positive FCF Qtr in Q1 ($2.06M)",
+      "variance_and_sandbag_commentary": "Tom Siebel's May 2026 return as CEO and $69M open-market share purchase ($11.16 avg) stabilized governance, but Wall Street demands sequential revenue acceleration above $55M.",
+      "credibility_grade": "Grade C+ (Show-Me Turnaround)"
+    }
+  ],
+  "matrix_b_forward_guidance_bogeys": [
+    {
+      "forward_metric": "Q3 FY27E Revenue Guide & Sequential Inflection",
+      "tooltip_title": "Q3 FY27 (Jan 2027 quarter) revenue guidance showing a return to sequential top-line growth.",
+      "tooltip_def": "Q3 FY27 Inflection Bogey: Reaching the $225M midpoint of FY27 guidance ($210M-$240M) requires H2 revenue averaging ~$60M/quarter after Q1's $52.38M and Q2's ~$53.2M.",
+      "street_consensus_hurdle": "$55.0M-$57.5M Q3E (+4-8% QoQ)",
+      "bull_case_bogey": ">= $59.0M Q3E + Raise FY27 Low End (> $220M)",
+      "bear_case_breakdown": "< $53.0M Q3E or FY27 Guidance Trim (< $210M)",
+      "sensitivity_badge": "Primary Re-Rating Catalyst",
+      "strategic_rationale": "With 26.71% short interest and an Underperform consensus, proving Q1's +73% QoQ bookings surge converts into Q3 revenue acceleration is the #1 trigger for a short-covering rally."
+    },
+    {
+      "forward_metric": "Free Cash Flow & SBC Normalization ($59.23M/qtr)",
+      "tooltip_title": "Sustaining positive Reported FCF while curbing SBC dilution (113% of Q1 revenue).",
+      "tooltip_def": "Forensic Cash & SBC Audit: Q1 FY27 Reported FCF turned +$2.06M positive aided by a +$33.37M working capital inflow and $72.81M option exercise proceeds, yet GAAP SBC of $59.23M pulled True FCF to -$57.17M.",
+      "street_consensus_hurdle": "Manageable Cash Burn (< -$20M FCF)",
+      "bull_case_bogey": "Positive Reported FCF + SBC < $50M/qtr",
+      "bear_case_breakdown": "Return to -$40M+ OCF Burn & Rising Share Count",
+      "sensitivity_badge": "Quality of Earnings",
+      "strategic_rationale": "Share count rose +16.8% YoY to 159.81M; bulls need proof Q1's positive FCF was structural restructuring leverage rather than one-off working capital timing."
+    },
+    {
+      "forward_metric": "C3 Agentic AI & Federal / Defense Contract Conversion",
+      "tooltip_title": "Conversion of C3 Agentic AI pilots and federal defense wins into multi-year subscription ARR.",
+      "tooltip_def": "Agentic AI & Federal Pipeline: Investors are watching enterprise deal size expansion beyond initial pilot deployments and federal agency expansions under President Stephen Ehikian and CEO Tom Siebel.",
+      "street_consensus_hurdle": "25+ Deals & Stable Subscription Mix (>92%)",
+      "bull_case_bogey": "Major 7/8-Figure Federal & Enterprise Expansions",
+      "bear_case_breakdown": "Pilot Churn or Renewed Sales Execution Slippage",
+      "sensitivity_badge": "Pipeline Credibility",
+      "strategic_rationale": "At 4.53x EV/Sales (vs Palantir at 55.5x and Snowflake at 18.0x), any credible ARR inflection narrows a massive valuation discount."
+    }
+  ],
+  "section_4b_pre_print_debates": [
+    {
+      "debate_id": "DEBATE_1",
+      "title": "Sales Reset Inflection vs. Structural Revenue Contraction (-29.3% YoY Q2E)",
+      "consensus_view": "Sell-side bears (10 analysts, Underperform 3.54, $8.90 mean PT implying -12.14% downside) argue C3.ai's revenue reset from ~$75M/qtr to ~$52M/qtr reflects lost enterprise competitiveness against Palantir (+95.9% YoY) and hyperscale native AI stacks.",
+      "variant_perception": "Contrarian bulls point to Q1 FY27's +73% QoQ bookings rebound, Tom Siebel's May 2026 return as CEO alongside a $69M insider stock purchase at $11.16/sh, and 26.71% short interest creating an asymmetric squeeze setup if Q3 guidance inflects toward $59M+.",
+      "call_focus_question": "CEO Tom Siebel & President Stephen Ehikian: Following Q1's +73% sequential bookings jump and sales force overhaul, how quickly will those 22 enterprise agreements convert into recognized subscription revenue to hit the $210M-$240M FY27 target?"
+    },
+    {
+      "debate_id": "DEBATE_2",
+      "title": "Forensic FCF Turnaround (+$2.06M) vs. $59.23M SBC & Working Capital Quality",
+      "consensus_view": "Forensic skeptics note that Q1 FY27's +$2.07M Operating Cash Flow relied heavily on a +$33.37M working capital tailwind (following -$54.44M OCF in Q4 FY26), while $59.23M in SBC (113% of revenue) kept True Forensic FCF at -$57.17M and diluted shares +16.8% YoY.",
+      "variant_perception": "Constructive analysts highlight that GAAP OpEx already fell -24.5% YoY to $114.24M, Non-GAAP gross margin rebounded from ~22% GAAP to 50% Non-GAAP, and $651.07M cash ($645.28M net cash) removes any near-term financing or solvency overhang.",
+      "call_focus_question": "CFO Hitesh Lath: How much of the $135M annualized restructuring savings has flowed through Q2 operating expenses, and what is your sustainable quarterly Free Cash Flow and SBC trajectory for H2 FY27?"
+    },
+    {
+      "debate_id": "DEBATE_3",
+      "title": "Extreme 26.71% Short Interest & 0.03 Put/Call OI Skew vs. 137% Event IV",
+      "consensus_view": "Volatility desks flag that Dec 4 ATM straddle pricing (\u00b112.73% / $1.29 at 137.3% IV) charges more than double C3.ai's trailing 4Q average 1-day post-earnings move (\u00b16.36%), creating a steep +6.37% vol-crush hurdle for naked option buyers.",
+      "variant_perception": "Event-driven traders emphasize the stark divergence between 26.71% short float and a 0.03 Put/Call OI ratio\u2014retail and tactical funds are loaded with upside calls betting that any clean beat-and-reaffirm triggers forced short covering above $11.50.",
+      "call_focus_question": "President Stephen Ehikian: What portion of Q2/H2 demand is driven by the C3 Agentic AI suite and federal defense awards versus legacy energy/industrial renewals, and are pilot-to-production conversion rates improving?"
+    }
+  ]
+}

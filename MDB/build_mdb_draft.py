@@ -297,7 +297,7 @@ html = f"""
 
       <div class="card kpi-card">
         <div class="card-title">
-          <span class="tip" title="Compressed EV/Sales Multiple vs High Event Volatility" data-tip="At $313.53/sh ($25.26B Market Cap / $22.90B EV), MDB trades at 8.23x EV/Sales (half Snowflake's 17.44x) with Dec 4 ATM straddle pricing a ±17.14% ($53.74) move.">Valuation &amp; Event Straddle</span>
+          <span class="tip" title="Compressed EV/Sales Multiple vs High Event Volatility" data-tip="At ${spot_price:.2f}/sh (${mkt_cap_b:.2f}B Market Cap / ${ev_b:.2f}B EV), MDB trades at {ev_sales_ttm:.2f}x EV/Sales (half Snowflake's {p_snow['ev_to_rev']:.2f}x) with Dec 4 ATM straddle pricing a ±{opt_move_pct:.2f}% (${opt_move_usd:.2f}) move.">Valuation &amp; Event Straddle</span>
           <span class="badge badge-warn">±{opt_move_pct:.2f}% Implied</span>
         </div>
         <div class="card-value">{ev_sales_ttm:.2f}x EV/S</div>
@@ -611,7 +611,7 @@ html = f"""
             <li><strong>Consistent ~29% Atlas Scale &amp; Record Net Adds:</strong> Atlas delivered ~29% YoY growth for 5 straight quarters ($565.92M in Q2) with 2,900 net new customers (70,600+ total) and $127M net-new ARR.</li>
             <li><strong>Enterprise Advanced Vector Search Surge (+35.9% YoY):</strong> Embedded Search &amp; Vector Search GA catalyzed a 3-year high in EA ($181.23M), lifting FY27 EA outlook to ~11% YoY.</li>
             <li><strong>+900 bps Operating Margin Expansion &amp; GAAP Profit:</strong> Non-GAAP operating margin hit 24.1% ($185.9M) and GAAP EBIT turned positive (+$28.40M) as SG&amp;A grew just +7.9% YoY.</li>
-            <li><strong>8.23x EV/Sales Valuation Floor:</strong> Trades at half Snowflake (17.44x) and a 34% discount to Datadog (12.44x) with $2.38B net cash and $449.13 Street mean PT (+43.3% upside).</li>
+            <li><strong>{ev_sales_ttm:.2f}x EV/Sales Valuation Floor:</strong> Trades at half Snowflake ({p_snow['ev_to_rev']:.2f}x) and a wide discount to Datadog ({p_ddog['ev_to_rev']:.2f}x) with $2.38B net cash and ${mean_pt:.2f} Street mean PT (+{upside_to_pt:.1f}% upside).</li>
           </ul>
         </div>
 
@@ -621,7 +621,7 @@ html = f"""
             <li><strong>CEO Transition Overhang (CJ Desai Exit to Meta):</strong> Former CEO CJ Desai's departure to Meta earlier in 2026 leaves interim chief Dev Ittycheria navigating enterprise renewals and succession clarity.</li>
             <li><strong>Punitive Post-Earnings Drift History:</strong> Despite 4 straight EPS beats (+27.0% avg), MDB plunged -22.24% (Mar 2026) and -13.54% (Sep 2026) on conservative Atlas guidance.</li>
             <li><strong>Relational Postgres / AI Code-Gen Debate:</strong> Bears continue to challenge whether AI coding assistants lower switching friction toward pgvector/cloud-native SQL alternatives.</li>
-            <li><strong>EA Sequential Step-Down &amp; ±17.14% Vol:</strong> Multi-year EA license timing causes Q3 consensus ($761.75M) to dip below Q2 ($771.77M), while options imply a ±$53.74 swing.</li>
+            <li><strong>EA Sequential Step-Down &amp; ±{opt_move_pct:.2f}% Vol:</strong> Multi-year EA license timing causes Q3 consensus ($761.75M) to dip below Q2 ($771.77M), while options imply a ±${opt_move_usd:.2f} swing.</li>
           </ul>
         </div>
       </div>
@@ -800,13 +800,13 @@ html = f"""
             <span class="badge badge-bull" style="font-weight:700;">Bull Case Breakout</span>
             <span style="font-size:12px; font-weight:700; color:#34d399;">Probability: 35%</span>
           </div>
-          <div style="font-size:18px; font-weight:800; color:#34d399; margin-bottom:4px;">Target: $360.00 – $395.00</div>
-          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: +14.8% to +26.0%</div>
+          <div style="font-size:18px; font-weight:800; color:#34d399; margin-bottom:4px;">Target: $375.00 – $410.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: +14.4% to +25.0%</div>
           <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
             <strong>Catalysts:</strong> Q3 revenue clears $785M+, Atlas accelerates &ge;28.5% YoY ($602M+), FY27 outlook raised above $3.06B, and crisp CEO succession / AI monetization commentary.
           </p>
           <div class="trade-structure" style="background:rgba(16,185,129,0.06); border-left:2px solid #10b981; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
-            <strong>Options Structure:</strong> Long Dec 18 $320/$370 Bull Call Spread to capture upside convexity while capping elevated ±17.14% vega risk.
+            <strong>Options Structure:</strong> Long Dec 18 $335/$385 Bull Call Spread to capture upside convexity while capping elevated ±{opt_move_pct:.2f}% vega risk.
           </div>
         </div>
 
@@ -816,13 +816,13 @@ html = f"""
             <span class="badge badge-blue" style="font-weight:700;">Base Case (Rangebound)</span>
             <span style="font-size:12px; font-weight:700; color:#60a5fa;">Probability: 35%</span>
           </div>
-          <div style="font-size:18px; font-weight:800; color:#60a5fa; margin-bottom:4px;">Target: $295.00 – $335.00</div>
-          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -5.9% to +6.8%</div>
+          <div style="font-size:18px; font-weight:800; color:#60a5fa; margin-bottom:4px;">Target: $305.00 – $350.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -7.0% to +6.7%</div>
           <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
-            <strong>Catalysts:</strong> Modest Q3 beat ($772M–$778M / $1.75 EPS), Atlas prints ~27% YoY, Q4 guide matches $800M consensus, keeping shares pinned inside ±17.14% straddle.
+            <strong>Catalysts:</strong> Modest Q3 beat ($772M–$778M / $1.75 EPS), Atlas prints ~27% YoY, Q4 guide matches $800M consensus, keeping shares pinned inside ±{opt_move_pct:.2f}% straddle.
           </p>
           <div class="trade-structure" style="background:rgba(59,130,246,0.06); border-left:2px solid #3b82f6; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
-            <strong>Options Structure:</strong> Short Dec 4 $260/$270 Put &amp; $360/$370 Call Iron Condor to harvest vol crush if Atlas lands inline.
+            <strong>Options Structure:</strong> Short Dec 4 $275/$285 Put &amp; $375/$385 Call Iron Condor to harvest vol crush if Atlas lands inline.
           </div>
         </div>
 
@@ -832,19 +832,19 @@ html = f"""
             <span class="badge badge-warn" style="font-weight:700;">Bear Case De-Rating</span>
             <span style="font-size:12px; font-weight:700; color:#f87171;">Probability: 30%</span>
           </div>
-          <div style="font-size:18px; font-weight:800; color:#f87171; margin-bottom:4px;">Target: $250.00 – $275.00</div>
-          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -12.3% to -20.3%</div>
+          <div style="font-size:18px; font-weight:800; color:#f87171; margin-bottom:4px;">Target: $260.00 – $285.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -13.1% to -20.7%</div>
           <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
             <strong>Catalysts:</strong> Atlas decelerates below 26.5% YoY, Q4 guide misses $785M, or prolonged CEO search triggers a repeat of Q4 (-22.2%) / Q2 (-13.5%) post-print selling.
           </p>
           <div class="trade-structure" style="background:rgba(239,68,68,0.06); border-left:2px solid #ef4444; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
-            <strong>Options Structure:</strong> Long Dec 4 $305/$260 Bear Put Spread to hedge downside gap risk given MDB's ±15.26% historical move amplitude.
+            <strong>Options Structure:</strong> Long Dec 4 $320/$275 Bear Put Spread to hedge downside gap risk given MDB's ±{avg_1d_move:.2f}% historical move amplitude.
           </div>
         </div>
       </div>
 
       <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-radius:6px; padding:12px; font-size:12px; color:#94a3b8;">
-        <strong>Portfolio Manager Note:</strong> Unlike low-vol software names, MDB genuinely moves (±15.26% 4Q average vs ±17.14% implied). Vertical debit spreads (bull call or bear put) offer clean risk-adjusted expression depending on conviction around Atlas >= 28% YoY.
+        <strong>Portfolio Manager Note:</strong> Unlike low-vol software names, MDB genuinely moves (±{avg_1d_move:.2f}% 4Q average vs ±{opt_move_pct:.2f}% implied). Vertical debit spreads (bull call or bear put) offer clean risk-adjusted expression depending on conviction around Atlas >= 28% YoY.
       </div>
     </section>
 
@@ -891,8 +891,8 @@ draft_payload = {
         }
     },
     "trade_matrix": {
-        "bull_target_low_num": 360.00,
-        "bear_target_high_num": 275.00
+        "bull_target_low_num": 375.00,
+        "bear_target_high_num": 285.00
     },
     "rendered_container_html": html
 }

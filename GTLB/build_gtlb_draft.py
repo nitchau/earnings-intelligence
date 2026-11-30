@@ -294,7 +294,7 @@ html = f"""
 
       <div class="card kpi-card">
         <div class="card-title">
-          <span class="tip" title="Discounted EV/Sales Multiple vs High Event Vol" data-tip="At $45.17/sh ($7.53B Market Cap / $6.31B EV), GTLB trades at 5.98x EV/Sales (half DDOG at 12.44x) with 85.9% gross margins and 8.64% short interest.">Valuation &amp; Event Straddle</span>
+          <span class="tip" title="Discounted EV/Sales Multiple vs High Event Vol" data-tip="At ${spot_price:.2f}/sh (${mkt_cap_b:.2f}B Market Cap / ${ev_b:.2f}B EV), GTLB trades at {ev_sales_ttm:.2f}x EV/Sales (half DDOG at {p_ddog['ev_to_rev']:.2f}x) with 85.9% gross margins and {short_float:.2f}% short interest.">Valuation &amp; Event Straddle</span>
           <span class="badge badge-warn">±{opt_move_pct:.2f}% Implied</span>
         </div>
         <div class="card-value">{ev_sales_ttm:.2f}x EV/S</div>
@@ -599,7 +599,7 @@ html = f"""
             <li><strong>Explosive Paid CRR &amp; Flex Launch:</strong> Paid Consumption Run Rate jumped from $15M to &gt;$40M in Q2 (+50% QoQ Duo growth), while 130+ customers committed &gt;$20M to GitLab Flex in six weeks.</li>
             <li><strong>SaaS &amp; Ultimate Mix Expansion:</strong> Cloud SaaS grew +36% YoY to 34% of revenue, Ultimate grew ~35% YoY to 59% of ARR, and DBNRR accelerated sequentially to 117%.</li>
             <li><strong>Net ARR Re-Acceleration (&gt;40% YoY):</strong> Strong enterprise bookings drove a full-year FY27 revenue raise to $1.129B–$1.133B despite conservative Flex rev-rec carve-outs.</li>
-            <li><strong>Discounted Valuation &amp; Net Cash:</strong> At 5.98x EV/Sales with $1.26B net cash and 85.9% gross margins, GTLB trades at half DDOG (12.44x) and a fraction of FROG (19.15x).</li>
+            <li><strong>Discounted Valuation &amp; Net Cash:</strong> At {ev_sales_ttm:.2f}x EV/Sales with $1.26B net cash and 85.9% gross margins, GTLB trades at half DDOG ({p_ddog['ev_to_rev']:.2f}x) and a fraction of FROG ({p_frog['ev_to_rev']:.2f}x).</li>
           </ul>
         </div>
 
@@ -609,7 +609,7 @@ html = f"""
             <li><strong>Flex Rev-Rec Timing Drag:</strong> Management flagged up to $13M of FY27 revenue recognition shifting outward under Flex hybrid contracts, holding Q3 guidance flat/down QoQ ($281M–$283M).</li>
             <li><strong>AI Seat Compression &amp; GitHub Rivalry:</strong> Persistent investor skepticism over whether AI coding agents compress developer seat counts or favor Microsoft's GitHub + Copilot bundle.</li>
             <li><strong>SBC Surge &amp; GAAP Margin Compression:</strong> Q2 GAAP gross margin stepped down 386 bps YoY to 84.1% on AI/SaaS hosting costs while SBC jumped +49.8% QoQ to $75.01M.</li>
-            <li><strong>Elevated Implied Vol &amp; Historical 1D Swings:</strong> Dec 4 straddle (±15.25% / $6.89) nearly doubles the ±7.93% 4Q average move, punishing long-option holders on inline beats.</li>
+            <li><strong>Elevated Implied Vol &amp; Historical 1D Swings:</strong> Dec 4 straddle (±{opt_move_pct:.2f}% / ${opt_move_usd:.2f}) nearly doubles the ±{avg_1d_move:.2f}% 4Q average move, punishing long-option holders on inline beats.</li>
           </ul>
         </div>
       </div>
@@ -788,8 +788,8 @@ html = f"""
             <span class="badge badge-bull" style="font-weight:700;">Bull Case Breakout</span>
             <span style="font-size:12px; font-weight:700; color:#34d399;">Probability: 35%</span>
           </div>
-          <div style="font-size:18px; font-weight:800; color:#34d399; margin-bottom:4px;">Target: $51.00 – $56.50</div>
-          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: +12.9% to +25.1%</div>
+          <div style="font-size:18px; font-weight:800; color:#34d399; margin-bottom:4px;">Target: $52.00 – $57.50</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: +12.8% to +24.8%</div>
           <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
             <strong>Catalysts:</strong> Q3 revenue beats $290M+ whisper, EPS hits $0.25+, Paid CRR exceeds $60M on Flex/Duo uptake, Q4 guide clears $308M, and {short_float:.2f}% short float squeezes.
           </p>
@@ -804,13 +804,13 @@ html = f"""
             <span class="badge badge-blue" style="font-weight:700;">Base Case (Vol Crush)</span>
             <span style="font-size:12px; font-weight:700; color:#60a5fa;">Probability: 40%</span>
           </div>
-          <div style="font-size:18px; font-weight:800; color:#60a5fa; margin-bottom:4px;">Target: $42.50 – $48.50</div>
-          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -5.9% to +7.4%</div>
+          <div style="font-size:18px; font-weight:800; color:#60a5fa; margin-bottom:4px;">Target: $42.50 – $49.50</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -7.8% to +7.4%</div>
           <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
-            <strong>Catalysts:</strong> Modest Q3 beat ($286M–$289M / $0.23), Q4 guide matches $300M Street due to Flex rev-rec timing, and ±15.25% straddle crushes toward ±7.93% 4Q average move.
+            <strong>Catalysts:</strong> Modest Q3 beat ($286M–$289M / $0.23), Q4 guide matches $300M Street due to Flex rev-rec timing, and ±{opt_move_pct:.2f}% straddle crushes toward ±{avg_1d_move:.2f}% 4Q average move.
           </p>
           <div class="trade-structure" style="background:rgba(59,130,246,0.06); border-left:2px solid #3b82f6; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
-            <strong>Options Structure:</strong> Short Dec 4 $38/$40 Put &amp; $50/$52 Call Iron Condor to harvest the +{vol_delta:.2f}% implied-vs-realized volatility edge.
+            <strong>Options Structure:</strong> Short Dec 4 $38/$40 Put &amp; $51/$53 Call Iron Condor to harvest the +{vol_delta:.2f}% implied-vs-realized volatility edge.
           </div>
         </div>
 
@@ -821,7 +821,7 @@ html = f"""
             <span style="font-size:12px; font-weight:700; color:#f87171;">Probability: 25%</span>
           </div>
           <div style="font-size:18px; font-weight:800; color:#f87171; margin-bottom:4px;">Target: $37.00 – $40.50</div>
-          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -10.3% to -18.1%</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -12.1% to -19.7%</div>
           <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
             <strong>Catalysts:</strong> Flex accounting deferrals exceed $15M pulling Q4 guide below $292M, DBNRR slips below 115%, or another negative OCF / high SBC quarter shakes confidence.
           </p>
@@ -832,7 +832,7 @@ html = f"""
       </div>
 
       <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-radius:6px; padding:12px; font-size:12px; color:#94a3b8;">
-        <strong>Portfolio Manager Note:</strong> GTLB's 5.98x EV/Sales valuation and 8.64% short interest offer solid asymmetric upside if Duo CRR and Flex accelerate Q4 guidance, while Dec 4 options overprice historical realized volatility by +{vol_delta:.2f}%. Spreads and condors strictly dominate outright straddles.
+        <strong>Portfolio Manager Note:</strong> GTLB's {ev_sales_ttm:.2f}x EV/Sales valuation and {short_float:.2f}% short interest offer solid asymmetric upside if Duo CRR and Flex accelerate Q4 guidance, while Dec 4 options overprice historical realized volatility by +{vol_delta:.2f}%. Spreads and condors strictly dominate outright straddles.
       </div>
     </section>
 
@@ -879,7 +879,7 @@ draft_payload = {
         }
     },
     "trade_matrix": {
-        "bull_target_low_num": 51.00,
+        "bull_target_low_num": 52.00,
         "bear_target_high_num": 40.50
     },
     "rendered_container_html": html
