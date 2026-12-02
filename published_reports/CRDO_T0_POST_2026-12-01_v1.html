@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRDO T+0 Post-Earnings Forensic Tearsheet (2026-12-01)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-card: #111827;
+      --bg-card-elevated: #161f33;
+      --bg-table-row-alt: #0e1525;
+      --border-color: #1f2937;
+      --border-subtle: #283548;
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --accent-blue: #3b82f6;
+      --accent-blue-glow: rgba(59, 130, 246, 0.15);
+      --bull-green: #10b981;
+      --bull-green-bg: rgba(16, 185, 129, 0.14);
+      --bear-red: #ef4444;
+      --bear-red-bg: rgba(239, 68, 68, 0.14);
+      --warn-amber: #f59e0b;
+      --warn-amber-bg: rgba(245, 158, 11, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      font-size: 14px;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE HOVER TOOLTIP SYSTEM (FOR METRICS & ABBREVIATIONS)
+       ========================================================================== */
+    .tip {
+      position: relative;
+      display: inline-block;
+      border-bottom: 1px dotted #60a5fa;
+      cursor: help;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tip:hover {
+      color: #93c5fd;
+      border-bottom-color: #93c5fd;
+    }
+
+    .tip::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 0;
+      width: 290px;
+      padding: 10px 12px;
+      background-color: #1e293b;
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: normal;
+      white-space: normal;
+      border: 1px solid var(--accent-blue);
+      border-radius: 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Right-aligned tooltip modifier to prevent right-edge screen clipping */
+    .tip-right::after {
+      left: auto;
+      right: 0;
+    }
+
+    /* Bottom-aligned tooltip modifier for elements near top of page */
+    .tip-bottom::after {
+      bottom: auto;
+      top: calc(100% + 8px);
+    }
+
+    .tip:hover::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* UTILITY & BADGES */
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .badge-bull {
+      background-color: var(--bull-green-bg);
+      color: var(--bull-green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-bear {
+      background-color: var(--bear-red-bg);
+      color: var(--bear-red);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .badge-warn {
+      background-color: var(--warn-amber-bg);
+      color: var(--warn-amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .badge-neutral {
+      background-color: rgba(156, 163, 175, 0.12);
+      color: var(--text-secondary);
+      border: 1px solid rgba(156, 163, 175, 0.25);
+    }
+
+    .badge-blue {
+      background-color: var(--accent-blue-glow);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    /* CARD SYSTEM */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title-accent {
+      width: 4px;
+      height: 16px;
+      background-color: var(--accent-blue);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* HEADER BANNER */
+    .header-banner {
+      background: linear-gradient(135deg, #111827 0%, #0f172a 65%, #172554 100%);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .helper-bar {
+      background-color: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      color: #bfdbfe;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .ticker-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ticker-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ticker-symbol {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 2px 12px;
+      border-radius: 6px;
+    }
+
+    .company-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sector-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-price-block {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .price-box {
+      text-align: right;
+    }
+
+    .price-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .price-value {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .header-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .strip-item {
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .strip-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .strip-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ROW 1: 4 KPI CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-metric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kpi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+      gap: 8px;
+    }
+
+    .kpi-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .kpi-name {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .kpi-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .delta-pair {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* ROW 2: HISTORICAL TABLE */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th {
+      background-color: #161f33;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-align: right;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    th:first-child {
+      text-align: left;
+      font-family: var(--font-sans);
+      min-width: 265px;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background-color: #161f33;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: right;
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    td:first-child {
+      text-align: left;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      color: var(--text-secondary);
+      position: sticky;
+      left: 0;
+      background-color: var(--bg-card);
+      z-index: 1;
+    }
+
+    tr:nth-child(even) td {
+      background-color: var(--bg-table-row-alt);
+    }
+
+    tr:nth-child(even) td:first-child {
+      background-color: var(--bg-table-row-alt);
+    }
+
+    tr.section-divider td {
+      background-color: rgba(59, 130, 246, 0.09);
+      color: #93c5fd;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 7px 12px;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .col-q0 {
+      background-color: rgba(59, 130, 246, 0.06) !important;
+      font-weight: 700;
+    }
+
+    .col-est {
+      background-color: rgba(245, 158, 11, 0.05) !important;
+      color: #fde68a;
+    }
+
+    /* OUTLIER CELL BORDERS */
+    .outlier-red {
+      border: 1.5px solid var(--bear-red) !important;
+      background-color: rgba(239, 68, 68, 0.12) !important;
+      color: #fca5a5 !important;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .outlier-amber {
+      border: 1.5px solid var(--warn-amber) !important;
+      background-color: rgba(245, 158, 11, 0.12) !important;
+      color: #fcd34d !important;
+      font-weight: 700;
+      position: relative;
+    }
+
+    /* ROW 3: FORENSIC CALLOUT */
+    .forensic-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1080px) {
+      .forensic-grid,
+      .split-2col,
+      .sentiment-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    .forensic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .forensic-item {
+      background-color: rgba(11, 15, 25, 0.6);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--warn-amber);
+      border-radius: 6px;
+      padding: 13px 15px;
+    }
+
+    .forensic-item.critical {
+      border-left-color: var(--bear-red);
+    }
+
+    .forensic-item-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .forensic-item p {
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .fcf-bridge-box {
+      background-color: #0d1322;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ROW 4 & ROW 5: 2-COLUMN SPLIT CARDS */
+    .split-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .audit-point {
+      padding: 12px 14px;
+      border-radius: 6px;
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+    }
+
+    .audit-point-bull {
+      border-left: 3px solid var(--bull-green);
+    }
+
+    .audit-point-bear {
+      border-left: 3px solid var(--bear-red);
+    }
+
+    .audit-point-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audit-point-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .audit-point p {
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* CATALYST ITEMS */
+    .catalyst-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .catalyst-card {
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    /* SENTIMENT ANALYSIS CARD */
+    .sentiment-overview-banner {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.12) 0%, rgba(245, 158, 11, 0.12) 50%, rgba(16, 185, 129, 0.12) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .sentiment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .sentiment-source-card {
+      background-color: #0d1322;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sentiment-meter-wrap {
+      display: flex;
+       flex-direction: column;
+      gap: 5px;
+      margin: 4px 0;
+    }
+
+    .sentiment-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: #1f2937;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .sentiment-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    /* ROW 7: TRADE MATRIX */
+    .playbook-setup-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+      background-color: rgba(11, 15, 25, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .scenario-card {
+      background-color: #0d1322;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scenario-bull {
+      border-top: 4px solid var(--bull-green);
+    }
+
+    .scenario-base {
+      border-top: 4px solid var(--warn-amber);
+    }
+
+    .scenario-bear {
+      border-top: 4px solid var(--bear-red);
+    }
+
+    .scenario-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .trigger-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.8px;
+      color: var(--text-secondary);
+    }
+
+    .trigger-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .trigger-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+      font-weight: bold;
+    }
+
+    .trade-structure {
+      margin-top: auto;
+      padding: 11px 12px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .trade-structure strong {
+      display: block;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .footer-meta {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      padding: 10px 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- HISTORICAL QUARTER ARCHIVE TOPBAR -->
+    <div class="archive-topbar" style="background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(59, 130, 246, 0.32); border-radius: 10px; padding: 10px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12.5px;">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a href="index.html" style="color: #93c5fd; text-decoration: none; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);">← Portal Home</a>
+        <span style="background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 9px; border-radius: 5px;">T+0 Post-Earnings Forensic</span>
+        <a id="archive-paired-stage-link" href="CRDO_T1_2026-12-01.html" style="display: none; color: #cbd5e1; text-decoration: none; font-size: 11.5px; padding: 3px 9px; border-radius: 5px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);">Switch to T-1 Pre-Earnings Setup</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <label for="quarter-archive-select" style="color: #94a3b8; font-size: 12px; font-weight: 600;">📅 Historical Quarter:</label>
+        <select id="quarter-archive-select" data-ticker="CRDO" data-date="2026-12-01" data-stage="t0" style="background: #090d16; color: #f8fafc; border: 1px solid rgba(59, 130, 246, 0.45); border-radius: 6px; padding: 5px 10px; font-size: 12px; font-family: 'Inter', sans-serif; font-weight: 600; cursor: pointer; outline: none;">
+          <option value="CRDO_T0_POST_2026-12-01.html" selected>Q4 2026 (Dec 1, 2026) — Latest</option>
+          <option value="" disabled>No prior quarters archived yet (history initiated Q4 2026)</option>
+        </select>
+      </div>
+    </div>
+    <script src="history_catalog.js"></script>
+    <script>
+      (function() {
+        var sel = document.getElementById('quarter-archive-select');
+        if (!sel) return;
+        var tk = sel.getAttribute('data-ticker');
+        var curDate = sel.getAttribute('data-date');
+        var stage = sel.getAttribute('data-stage');
+        var cat = (window.EARNINGS_HISTORY_CATALOG || {})[tk];
+        if (Array.isArray(cat) && cat.length > 0) {
+          sel.innerHTML = '';
+          cat.forEach(function(entry, idx) {
+            var targetFile = (stage === 't0') ? (entry.t0 || entry.t1) : (entry.t1 || entry.t0);
+            if (!targetFile) return;
+            var opt = document.createElement('option');
+            opt.value = targetFile;
+            var suffix = (idx === 0) ? ' — Latest' : '';
+            var stageHint = (stage === 't0' && !entry.t0) ? ' [T-1 Only]' : ((stage === 't1' && !entry.t1) ? ' [T+0 Only]' : '');
+            opt.textContent = entry.quarter + ' (' + entry.date_display + ')' + stageHint + suffix;
+            if (entry.date === curDate) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          if (cat.length === 1) {
+            var note = document.createElement('option');
+            note.value = '';
+            note.disabled = true;
+            note.textContent = '── Prior quarters will appear here starting next quarter ──';
+            sel.appendChild(note);
+          }
+          var curEntry = cat.find(function(e) { return e.date === curDate; });
+          var pairedLink = document.getElementById('archive-paired-stage-link');
+          if (curEntry && pairedLink) {
+            var pairedHref = (stage === 't0') ? curEntry.t1 : curEntry.t0;
+            if (pairedHref) {
+              pairedLink.href = pairedHref;
+              pairedLink.style.display = 'inline-block';
+            }
+          }
+        }
+        sel.addEventListener('change', function() {
+          if (this.value && !window.location.pathname.endsWith('/' + this.value)) {
+            window.location.href = this.value;
+          }
+        });
+      })();
+    </script>
+
+    <!-- 1. HEADER BANNER & STRIP -->
+    <header class="header-banner" style="margin-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px;">
+            <span class="badge badge-purple" style="font-size: 12px; font-weight: 800; letter-spacing: 0.05em;">T+0 POST-EARNINGS FORENSIC TEARSHEET</span>
+            <span class="badge badge-warn" style="font-size: 12px; font-weight: 700;">HEADLINE BEAT / GUIDANCE RESET</span>
+            <span style="font-size: 12px; color: var(--text-muted);">SEC Form 8-K (Item 2.02 / Exhibit 99.1) Certified</span>
+          </div>
+          <h1 style="font-size: 26px; font-weight: 800; margin: 0; color: #ffffff; letter-spacing: -0.02em;">
+            CREDO TECHNOLOGY GROUP HOLDING LTD <span style="color: #60a5fa; font-weight: 700;">(NASDAQ: CRDO)</span>
+          </h1>
+          <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
+            Q2 FY27 (Ended Oct 31, 2026) Post-Print Analysis | Release Date: 2026-12-01 | Regular Close: $117.02 | After-Hours: $105.62 (-9.74%)
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <a href="CRDO_T1_2026-12-01.html" style="text-decoration: none;">
+            <span class="badge badge-blue" style="padding: 6px 12px; font-size: 12px; cursor: pointer;">View Paired T-1 Pre-Print Briefing</span>
+          </a>
+        </div>
+      </div>
+      <div class="header-strip" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Regular Close</div>
+          <div style="font-size: 16px; font-weight: 700; color: #ffffff;">$117.02</div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">After-Hours Reaction</div>
+          <div style="font-size: 16px; font-weight: 700; color: #f87171;">$105.62 (-9.74%)</div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Q2 FY27 Total Revenue</div>
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">$540.19M <span style="font-size: 11px; color: #34d399;">(+1.55% beat)</span></div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Non-GAAP Diluted EPS</div>
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">$1.36 <span style="font-size: 11px; color: #34d399;">(+$0.08 beat)</span></div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Operating Cash Flow</div>
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">$152.70M</div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">True Free Cash Flow</div>
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">$19.83M</div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">1-Wk Straddle Implied</div>
+          <div style="font-size: 16px; font-weight: 700; color: #38bdf8;">±15.38% ($18.80) [CONTAINED]</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. TRACK B STICKY JUMP-NAV -->
+    <nav class="post-jump-nav" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; padding: 10px 14px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; position: sticky; top: 10px; z-index: 100; backdrop-filter: blur(8px);">
+      <a href="#sec-scorecard" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">1. Beat / Miss Scorecard</a>
+      <a href="#sec-5q" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">2. Rolling 5Q Table (Q2 FY27 Actual + Q3E)</a>
+      <a href="#sec-fcf" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">3. Forensic True FCF Bridge</a>
+      <a href="#sec-audit" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">4. Wins/Drags &amp; Call Audit</a>
+      <a href="#sec-comps" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">5. Comps &amp; Multiples</a>
+      <a href="#sec-sentiment" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">6. 4-Pillar Sentiment</a>
+      <a href="#sec-trade" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">7. PM Trade Matrix</a>
+    </nav>
+
+    <!-- TRACK B THESIS AUDIT BANNER -->
+    <div class="t1-vs-t0-audit" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 24px; padding: 16px; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;">
+      <div style="border-left: 3px solid #3b82f6; padding-left: 12px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: #93c5fd; font-weight: 700;">T-1 Pre-Print Expectations</div>
+        <p style="font-size: 12.5px; color: #cbd5e1; margin: 4px 0 0 0; line-height: 1.5;">
+          Street consensus expected $531.95M Q2 FY27 revenue (+98.5% YoY) and $1.28 Non-GAAP EPS, while buy-side whispers sat at $542.0M–$550.0M and $1.34–$1.38. Options straddles priced a ±15.38% ($18.80) move around Q3 acceleration and 1.6T/ZeroFlap optical gross margin sustainability.
+        </p>
+      </div>
+      <div style="border-left: 3px solid #10b981; padding-left: 12px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: #6ee7b7; font-weight: 700;">T+0 Delivery &amp; Q3 Guidance Reset</div>
+        <p style="font-size: 12.5px; color: #cbd5e1; margin: 4px 0 0 0; line-height: 1.5;">
+          Credo beat consensus cleanly with $540.19M revenue (+101.5% YoY, +12.8% QoQ) and $1.36 Non-GAAP EPS (+6.25% beat), guiding Q3 FY27 revenue sharply higher to $645.0M–$655.0M (+20.3% QoQ). However, Q3 Non-GAAP gross margin guidance of 65.0%–67.0% (-150 bps vs ~67.5% Street) and ~50% single-customer concentration sparked a -9.74% AH sell-off to $105.62.
+        </p>
+      </div>
+      <div style="border-left: 3px solid #f59e0b; padding-left: 12px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: #fcd34d; font-weight: 700;">T-1 Thesis Verdict: PARTIAL VALIDATION (MIX DILUTION)</div>
+        <p style="font-size: 12.5px; color: #cbd5e1; margin: 4px 0 0 0; line-height: 1.5;">
+          The H2 FY27 revenue re-acceleration thesis (+20.3% QoQ Q3 guide) and ZeroFlap $1B optical franchise roadmap are fully validated, yet our T-1 warning on gross margin compression and customer lumpiness materialized directly, keeping the stock range-bound until margin expansion resumes.
+        </p>
+      </div>
+    </div>
+
+    <!-- ROW 1: EXECUTIVE KPI GRID -->
+    <section class="kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 24px;">
+      <div class="card kpi-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Q2 FY27 GAAP Revenue</div>
+        <div style="font-size: 22px; font-weight: 800; color: #34d399; margin: 4px 0;">$540.19M</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">
+          <span style="color: #34d399; font-weight: 700;">+101.5% YoY</span> | 8th Straight Triple-Digit YoY Quarter
+        </div>
+      </div>
+      <div class="card kpi-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Q3 FY27 Revenue Outlook</div>
+        <div style="font-size: 22px; font-weight: 800; color: #60a5fa; margin: 4px 0;">$650.0M</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">
+          <span style="color: #60a5fa; font-weight: 700;">+20.3% QoQ Mid</span> | $645M–$655M vs ~$643M Street
+        </div>
+      </div>
+      <div class="card kpi-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Non-GAAP Gross Margin</div>
+        <div style="font-size: 22px; font-weight: 800; color: #fbbf24; margin: 4px 0;">67.6% → 66.0%E</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">
+          <span style="color: #f87171; font-weight: 700;">-160 bps Guide</span> | ZeroFlap Optical Ramp Mix Shift
+        </div>
+      </div>
+      <div class="card kpi-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Cash &amp; Short-Term Inv.</div>
+        <div style="font-size: 22px; font-weight: 800; color: #34d399; margin: 4px 0;">$872.6M</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">
+          <span style="color: #34d399; font-weight: 700;">+$108.3M QoQ</span> | $152.7M OCF &amp; $121.8M FCF
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 1B: SCORECARD SECTION -->
+    <section class="card scorecard" id="sec-scorecard" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 1B: Post-Release Expectations &amp; Guidance Scorecard</div>
+        <span class="badge badge-blue">TABLE 1B-1 / 1B-2 / 1B-3</span>
+      </div>
+
+      <!-- TABLE 1B-1 -->
+      <div style="margin-bottom: 20px;">
+        <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 8px;">
+          Table 1B-1: Headline &amp; Operational KPI Beat/Miss Scorecard vs. Street Consensus &amp; Whisper
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Financial / Operational KPI</th>
+                <th>Q1 FY27 (Q-1)</th>
+                <th>Q2 FY26 (Q-4 YoY)</th>
+                <th class="col-q0">Street Consensus</th>
+                <th>Reported Q0 Actual</th>
+                <th>vs. Consensus Surprise</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tip" title="Consolidated GAAP Revenue across Active Electrical Cables, Optical DSPs, SiPho PICs, and IP Licensing." data-tip="Total GAAP Revenue: $540.19M ($540,189k) in Q2 FY27 (+101.5% YoY vs $268.03M in Q2 FY26, +12.8% QoQ vs $479.00M in Q1 FY27), beating $531.95M Street consensus by +$8.24M (+1.55%) and sitting -$1.81M shy of the $542.0M whisper.">Total Consolidated Revenue ($M)</span></td>
+                <td>$479.00M</td>
+                <td>$268.03M</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$531.95M</td>
+                <td style="font-weight:700; color: #34d399;">$540.19M</td>
+                <td>
+                  <span class="badge badge-bull">+$8.24M (+1.55%)</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:88%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Non-GAAP Diluted EPS excluding $101.97M SBC, $14.55M intangible amortization, $1.80M M&A costs, and -$14.42M equity gain." data-tip="Non-GAAP Diluted EPS: $1.36/sh on 199.30M diluted shares (+103.0% YoY vs $0.67, +13.3% QoQ vs $1.20), beating $1.28 consensus by +$0.08 (+6.25%) and clearing the $1.34 whisper.">Non-GAAP Diluted EPS ($/sh)</span></td>
+                <td>$1.20</td>
+                <td>$0.67</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$1.28</td>
+                <td style="font-weight:700; color: #34d399;">$1.36</td>
+                <td>
+                  <span class="badge badge-bull">+$0.08 (+6.25%)</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:94%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="GAAP Diluted EPS on 195.28M diluted shares." data-tip="GAAP Diluted EPS: $0.80/sh ($156.98M GAAP net income, 29.1% net margin), up +81.8% YoY vs $0.44 in Q2 FY26 and +19.4% QoQ vs $0.67 in Q1 FY27.">GAAP Diluted EPS ($/sh)</span></td>
+                <td>$0.67</td>
+                <td>$0.44</td>
+                <td class="col-q0" style="font-weight:700; color: #94a3b8;">N/A</td>
+                <td style="font-weight:700; color: #34d399;">$0.80</td>
+                <td>
+                  <span class="badge badge-bull">+81.8% YoY</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:90%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">REPORTED</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Non-GAAP Gross Margin (%) operational benchmark." data-tip="Non-GAAP Gross Margin (%): Credo delivered 67.6% in Q2 FY27 vs 67.5% consensus (+10 bps), compared with 68.0% in Q1 FY27 and 67.7% YoY.">Non-GAAP Gross Margin (%)</span></td>
+                <td>68.0%</td>
+                <td>67.7%</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">67.5%</td>
+                <td style="font-weight:700; color: #34d399;">67.6%</td>
+                <td>
+                  <span class="badge badge-bull">+10 bps</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:86%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Non-GAAP Operating Income ($M) operational benchmark." data-tip="Non-GAAP Operating Income ($M): Credo delivered $262.4M in Q2 FY27 vs $248.0M consensus (+5.81%), compared with $230.6M in Q1 FY27 and $124.1M YoY.">Non-GAAP Operating Income ($M)</span></td>
+                <td>$230.6M</td>
+                <td>$124.1M</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$248.0M</td>
+                <td style="font-weight:700; color: #34d399;">$262.4M</td>
+                <td>
+                  <span class="badge badge-bull">+5.81%</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:92%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Non-GAAP Net Income ($M) operational benchmark." data-tip="Non-GAAP Net Income ($M): Credo delivered $271.1M in Q2 FY27 vs $255.0M consensus (+6.31%), compared with $236.3M in Q1 FY27 and $127.8M YoY.">Non-GAAP Net Income ($M)</span></td>
+                <td>$236.3M</td>
+                <td>$127.8M</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$255.0M</td>
+                <td style="font-weight:700; color: #34d399;">$271.1M</td>
+                <td>
+                  <span class="badge badge-bull">+6.31%</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:93%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Ending Cash & Short-Term Investments ($M) operational benchmark." data-tip="Ending Cash & Short-Term Investments ($M): Credo delivered $872.6M in Q2 FY27 vs $840.0M consensus (+$32.6M), compared with $764.3M in Q1 FY27 and $567.6M YoY.">Ending Cash & Short-Term Investments ($M)</span></td>
+                <td>$764.3M</td>
+                <td>$567.6M</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$840.0M</td>
+                <td style="font-weight:700; color: #34d399;">$872.6M</td>
+                <td>
+                  <span class="badge badge-bull">+$32.6M</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:89%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Top-Customer Revenue Concentration (%) operational benchmark." data-tip="Top-Customer Revenue Concentration (%): Credo delivered 50.0% in Q2 FY27 vs 35.0% consensus (+15.0 pts risk), compared with 32.0% in Q1 FY27 and 38.0% YoY.">Top-Customer Revenue Concentration (%)</span></td>
+                <td>32.0%</td>
+                <td>38.0%</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">35.0%</td>
+                <td style="font-weight:700; color: #fbbf24;">50.0%</td>
+                <td>
+                  <span class="badge badge-warn">+15.0 pts risk</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:62%; height:100%; background:linear-gradient(90deg, #f59e0b, #d97706);"></div></div>
+                </td>
+                <td><span class="badge badge-warn">CONCENTRATION WATCH</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABLE 1B-2 -->
+      <div style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+          <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd;">
+            Table 1B-2: Management Guidance Credibility &amp; Prior-Quarter Accountability
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 12px; color: var(--text-muted);">Execution Credibility Score:</span>
+            <div class="credibility-gauge-bar" style="width: 100px; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+              <div class="credibility-gauge-fill" style="width: 88%; height: 100%; background: linear-gradient(90deg, #10b981, #059669);"></div>
+            </div>
+            <strong style="color: #34d399;">88 / 100 (5/5 BEATS)</strong>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Guided Metric</th>
+                <th>Prior Q1 Guidance (for Q2 FY27)</th>
+                <th>Actual Reported Delivery</th>
+                <th>Execution &amp; Sandbag Commentary</th>
+                <th>Credibility Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tip" title="Prior guidance accountability for Q2 FY27 Total Revenue ($M)." data-tip="Q2 FY27 Total Revenue ($M): Guided $525.0M - $535.0M ($530.0M midpoint) and delivered $540.19M (+1.92% above midpoint, +$5.19M above high end).">Q2 FY27 Total Revenue ($M)</span></td>
+                <td>$525.0M - $535.0M ($530.0M midpoint)</td>
+                <td style="font-weight:700; color: #34d399;">$540.19M (+1.92% above midpoint, +$5.19M above high end)</td>
+                <td>Delivered eighth consecutive triple-digit YoY revenue expansion (+101.5% YoY, +12.8% QoQ) propelled by ~1 million AEC unit shipments.</td>
+                <td><span class="badge badge-bull">BEAT OWN GUIDE</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Prior guidance accountability for Q2 FY27 Non-GAAP Gross Margin (%)." data-tip="Q2 FY27 Non-GAAP Gross Margin (%): Guided 67.0% - 69.0% (68.0% midpoint) and delivered 67.6% (-40 bps vs midpoint, inside guided band).">Q2 FY27 Non-GAAP Gross Margin (%)</span></td>
+                <td>67.0% - 69.0% (68.0% midpoint)</td>
+                <td style="font-weight:700; color: #34d399;">67.6% (-40 bps vs midpoint, inside guided band)</td>
+                <td>Printed squarely inside the guided corridor but below Q1's 68.0% as initial ZeroFlap optical mix began scaling alongside copper AECs.</td>
+                <td><span class="badge badge-blue">MET GUIDE</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Prior guidance accountability for Q2 FY27 Non-GAAP Operating Expenses ($M)." data-tip="Q2 FY27 Non-GAAP Operating Expenses ($M): Guided $100.0M - $105.0M ($102.5M midpoint) and delivered $102.78M (in line with $102.5M midpoint).">Q2 FY27 Non-GAAP Operating Expenses ($M)</span></td>
+                <td>$100.0M - $105.0M ($102.5M midpoint)</td>
+                <td style="font-weight:700; color: #34d399;">$102.78M (in line with $102.5M midpoint)</td>
+                <td>Disciplined OpEx pacing despite aggressive 1.6T DSP, SiPho PIC, and OmniConnect R&D scaling ($128.20M GAAP R&D including SBC).</td>
+                <td><span class="badge badge-blue">MET GUIDE</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Prior guidance accountability for Q2 FY27 Non-GAAP Diluted EPS ($/sh)." data-tip="Q2 FY27 Non-GAAP Diluted EPS ($/sh): Guided ~$1.28 implied on guided revenue/OpEx and delivered $1.36/sh (+6.25% above Street consensus).">Q2 FY27 Non-GAAP Diluted EPS ($/sh)</span></td>
+                <td>~$1.28 implied on guided revenue/OpEx</td>
+                <td style="font-weight:700; color: #34d399;">$1.36/sh (+6.25% above Street consensus)</td>
+                <td>Non-GAAP net income surged +112.1% YoY to $271.08M (exceeding $1B annualized run rate), aided by $21.83M other income.</td>
+                <td><span class="badge badge-bull">CRUSHED OWN GUIDE</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABLE 1B-3 -->
+      <div>
+        <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 8px;">
+          Table 1B-3: Forward Q3 FY27E &amp; Optical Franchise Guidance Reset vs. Street Pre-Print Consensus
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Forward Metric</th>
+                <th>Pre-Print Street Consensus</th>
+                <th>New Management Guidance</th>
+                <th>Delta vs. Street</th>
+                <th>Action Badge</th>
+                <th>Strategic PM Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tip" title="Forward guidance reset for Q3 FY27 Revenue Guidance ($M)." data-tip="Q3 FY27 Revenue Guidance ($M): Management guided $645.0M - $655.0M ($650.0M midpoint, +20.3% QoQ) vs $643.0M Street / $600M+ T-1 Bogey Street expectation (+$7.0M (+1.09%) above consensus midpoint).">Q3 FY27 Revenue Guidance ($M)</span></td>
+                <td>$643.0M Street / $600M+ T-1 Bogey</td>
+                <td style="font-weight:700; color: #34d399;">$645.0M - $655.0M ($650.0M midpoint, +20.3% QoQ)</td>
+                <td>+$7.0M (+1.09%) above consensus midpoint</td>
+                <td><span class="badge badge-bull">RAISED</span></td>
+                <td>Strong +20.3% sequential acceleration proves H2 FY27 optical + AEC inflection is intact, though buyside wanted >=$660M after massive pre-deployment staging.</td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Forward guidance reset for Q3 FY27 Non-GAAP Gross Margin (%)." data-tip="Q3 FY27 Non-GAAP Gross Margin (%): Management guided 65.0% - 67.0% (66.0% midpoint) vs ~67.5% Street consensus Street expectation (-150 bps below Street expectation).">Q3 FY27 Non-GAAP Gross Margin (%)</span></td>
+                <td>~67.5% Street consensus</td>
+                <td style="font-weight:700; color: #f87171;">65.0% - 67.0% (66.0% midpoint)</td>
+                <td>-150 bps below Street expectation</td>
+                <td><span class="badge badge-bear">LOWERED</span></td>
+                <td>Primary catalyst for the -9.74% AH sell-off: early-stage ZeroFlap optical transceivers carry lower initial yields/margins than mature purple AECs.</td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Forward guidance reset for Q3 FY27 Non-GAAP Operating Expenses ($M)." data-tip="Q3 FY27 Non-GAAP Operating Expenses ($M): Management guided $100.0M - $105.0M ($102.5M midpoint, flat QoQ) vs $105.0M - $108.0M Street expectation (-$4.0M lower OpEx burn (positive leverage)).">Q3 FY27 Non-GAAP Operating Expenses ($M)</span></td>
+                <td>$105.0M - $108.0M</td>
+                <td style="font-weight:700; color: #93c5fd;">$100.0M - $105.0M ($102.5M midpoint, flat QoQ)</td>
+                <td>-$4.0M lower OpEx burn (positive leverage)</td>
+                <td><span class="badge badge-blue">MAINTAINED</span></td>
+                <td>Holding Non-GAAP OpEx flat at $100M-$105M while revenue jumps +$110M QoQ drives >50% incremental non-GAAP operating leverage.</td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Forward guidance reset for ZeroFlap Optics & FY27 Mix Trajectory." data-tip="ZeroFlap Optics & FY27 Mix Trajectory: Management guided Optics >10x YoY; $1B annualized run-rate by Q4 FY27 vs Optics >$500M FY27 Street expectation (Accelerated optical qualification timeline).">ZeroFlap Optics & FY27 Mix Trajectory</span></td>
+                <td>Optics >$500M FY27</td>
+                <td style="font-weight:700; color: #34d399;">Optics >10x YoY; $1B annualized run-rate by Q4 FY27</td>
+                <td>Accelerated optical qualification timeline</td>
+                <td><span class="badge badge-bull">RAISED</span></td>
+                <td>Qualifications completed at 1 major GPU provider, 1 Tier-1 hyperscaler, and 2 neoclouds; AECs guided +50-60% YoY in FY27.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 2: ROLLING 5-QUARTER TABLE -->
+    <section class="card" id="sec-5q" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 2: 5-Quarter Stitched Financial Performance &amp; Forward Q3 FY27 Guidance</div>
+        <span class="badge badge-purple">ROLLING 5Q ACTUALS + Q3 FY27E</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Financial Metric ($M except EPS)</th>
+              <th>Q4 2025<br><span style="font-size:10px;opacity:0.75;">Q2 FY26 (Nov 1)</span></th>
+              <th>Q1 2026<br><span style="font-size:10px;opacity:0.75;">Q3 FY26 (Jan 31)</span></th>
+              <th>Q2 2026<br><span style="font-size:10px;opacity:0.75;">Q4 FY26 (May 2)</span></th>
+              <th>Q3 2026<br><span style="font-size:10px;opacity:0.75;">Q1 FY27 (Aug 1)</span></th>
+              <th class="col-q0">Q4 2026 (Actual)<br><span style="font-size:10px;opacity:0.85;">Q2 FY27 (Oct 31)</span></th>
+              <th class="col-est">Q1 2027E (Guided / Street)<br><span style="font-size:10px;opacity:0.85;">Q3 FY27E Guide</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tip" title="Total Consolidated GAAP Revenue" data-tip="Total Consolidated Revenue: $540.19M in Q2 FY27 (+101.5% YoY vs $268.03M, +12.8% QoQ vs $479.00M), driven by ~1M AEC unit shipments and early ZeroFlap optical ramps. Geographic 10-Q split publishes Dec 2.">Total Revenue ($M)</span></td>
+              <td>$268.03M</td>
+              <td>$407.01M</td>
+              <td>$437.00M</td>
+              <td>$479.00M</td>
+              <td class="col-q0" style="font-weight:700; color: #34d399;">$540.19M</td>
+              <td class="col-est" style="font-weight:700; color: #60a5fa;">$650.00M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Cost of Revenue" data-tip="Cost of Revenue: $195.17M ($195,171k) in Q2 FY27, including $6.02M SBC and $14.15M acquired intangible amortization. Non-GAAP Cost of Revenue was $175.01M.">Cost of Revenue ($M)</span></td>
+              <td>$86.98M</td>
+              <td>$128.14M</td>
+              <td>$138.94M</td>
+              <td>$169.92M</td>
+              <td class="col-q0" style="font-weight:700;">$195.17M</td>
+              <td class="col-est" style="font-weight:700; color: #60a5fa;">$240.50M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Gross Profit" data-tip="GAAP Gross Profit: $345.02M ($345,018k) in Q2 FY27 (63.87% GAAP GM). Non-GAAP Gross Profit reached $365.18M (67.60% Non-GAAP GM).">Gross Profit ($M)</span></td>
+              <td>$181.05M</td>
+              <td>$278.87M</td>
+              <td>$298.07M</td>
+              <td>$309.08M</td>
+              <td class="col-q0" style="font-weight:700; color: #34d399;">$345.02M</td>
+              <td class="col-est" style="font-weight:700; color: #60a5fa;">$409.50M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Total GAAP Operating Expenses" data-tip="Total GAAP OpEx: $200.94M ($200,936k) in Q2 FY27, up +96.5% YoY. Non-GAAP OpEx was strictly controlled at $102.78M (19.0% of revenue).">Total Operating Expenses ($M)</span></td>
+              <td>$102.25M</td>
+              <td>$129.25M</td>
+              <td>$142.22M</td>
+              <td>$188.38M</td>
+              <td class="col-q0" style="font-weight:700;">$200.94M</td>
+              <td class="col-est" style="font-weight:700; color: #60a5fa;">$206.50M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="Research and Development Expense" data-tip="GAAP R&D: $128.20M ($128,203k) in Q2 FY27 (+121.4% YoY), funding 1.6T AEC/DSP tape-outs, DustPhotonics SiPho integration, and OmniConnect memory interconnects.">↳ Research &amp; Development (R&amp;D)</span></td>
+              <td>$57.92M</td>
+              <td>$78.48M</td>
+              <td>$90.53M</td>
+              <td>$114.52M</td>
+              <td class="col-q0">$128.20M</td>
+              <td class="col-est">$132.50M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="Selling, General and Administrative Expense" data-tip="GAAP SG&A: $72.73M ($72,733k) in Q2 FY27 (+64.1% YoY, down -$1.12M sequentially from Q1's $73.86M).">↳ Selling, General &amp; Admin (SG&amp;A)</span></td>
+              <td>$44.33M</td>
+              <td>$50.76M</td>
+              <td>$51.69M</td>
+              <td>$73.86M</td>
+              <td class="col-q0">$72.73M</td>
+              <td class="col-est">$74.00M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Operating Income (EBIT)" data-tip="GAAP Operating Income: $144.08M ($144,082k) in Q2 FY27 (26.67% GAAP operating margin), up +82.9% YoY and +19.4% QoQ. Non-GAAP Operating Income reached $262.41M (48.58% margin).">Operating Income ($M)</span></td>
+              <td>$78.80M</td>
+              <td>$149.62M</td>
+              <td>$155.84M</td>
+              <td>$120.70M</td>
+              <td class="col-q0" style="font-weight:700; color: #34d399;">$144.08M</td>
+              <td class="col-est" style="font-weight:700; color: #60a5fa;">$203.00M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Net Income" data-tip="GAAP Net Income: $156.98M ($156,977k) in Q2 FY27 (+90.0% YoY, +21.3% QoQ), aided by $21.83M other income including a $14.42M unrealized equity gain.">GAAP Net Income ($M)</span></td>
+              <td>$82.64M</td>
+              <td>$157.14M</td>
+              <td>$169.10M</td>
+              <td>$129.43M</td>
+              <td class="col-q0" style="font-weight:700; color: #34d399;">$156.98M</td>
+              <td class="col-est" style="font-weight:700; color: #60a5fa;">$196.00M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Diluted Earnings Per Share" data-tip="GAAP Diluted EPS: $0.80/sh in Q2 FY27 on 195.28M diluted shares (+81.8% YoY vs $0.44).">GAAP Diluted EPS ($)</span></td>
+              <td>$0.44</td>
+              <td>$0.84</td>
+              <td>$0.90</td>
+              <td>$0.67</td>
+              <td class="col-q0" style="font-weight:700; color: #34d399;">$0.80</td>
+              <td class="col-est" style="font-weight:700; color: #60a5fa;">$0.98</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Non-GAAP Diluted Earnings Per Share" data-tip="Non-GAAP Diluted EPS: $1.36/sh in Q2 FY27 on 199.30M Non-GAAP diluted shares (+103.0% YoY vs $0.67).">Non-GAAP Diluted EPS ($)</span></td>
+              <td>$0.67</td>
+              <td>$1.07</td>
+              <td>$1.16</td>
+              <td>$1.20</td>
+              <td class="col-q0" style="font-weight:700; color: #34d399;">$1.36</td>
+              <td class="col-est" style="font-weight:700; color: #60a5fa;">$1.61</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 10px; line-height: 1.5;">
+        <strong>Segment &amp; Balance Sheet Note:</strong> Credo's Form 8-K Exhibit 99.1 reports consolidated P&amp;L and Balance Sheet (Inventory jumped +58.4% from $250.83M at FY26-end to $397.25M at Oct 31, 2026; Accounts Receivable rose to $385.88M ahead of Q3's $650M shipment ramp). Geographic US vs. APAC 10-Q disaggregation files separately; management disclosed ~1M AEC units shipped and ~50% top-customer share in Q2 FY27.
+      </div>
+    </section>
+
+    <!-- ROW 3: FORENSIC TRUE FCF BRIDGE -->
+    <section class="card" id="sec-fcf" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 3: Forensic Quality-of-Earnings &amp; True Free Cash Flow Bridge</div>
+        <span class="badge badge-purple">CASH FLOW &amp; SBC WATERFALL AUDIT</span>
+      </div>
+      <div class="forensic-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+        <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 12px;">Q2 FY27 Quarterly Cash Flow Waterfall ($M)</div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px;">
+            <span class="tip" title="Cash flow from operating activities." data-tip="Operating Cash Flow: $152.70M ($152.7M) in Q2 FY27, surging +$62.47M sequentially from Q1's $90.23M despite working capital build for Q3 shipments.">(+) Operating Cash Flow (OCF)</span>
+            <span style="font-weight:700; color: #34d399;">$152.70M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px;">
+            <span class="tip" title="Capital expenditures for lab, test, and production tooling." data-tip="Capital Expenditures: $30.90M ($30.9M) in Q2 FY27, expanding test capacity for 1.6T AECs and ZeroFlap optics. Net PPE rose from $101.6M to $153.5M.">(−) Capital Expenditures (CapEx)</span>
+            <span style="font-weight:700; color: #f87171;">-$30.90M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 6px 6px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px; background: rgba(59, 130, 246, 0.08);">
+            <span style="font-weight:600;">(=) Reported Free Cash Flow</span>
+            <span style="font-weight:700; color: #38bdf8;">$121.80M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px;">
+            <span class="tip" title="Stock-based compensation expense." data-tip="Stock-Based Compensation: $101.97M ($101,973k) in Q2 FY27 ($6.02M in Cost of Revenue + $95.96M in OpEx), up +15.9% QoQ from $87.98M and +125.0% YoY from $45.32M.">(−) Stock-Based Compensation (SBC)</span>
+            <span style="font-weight:700; color: #f87171;">-$101.97M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px;">
+            <span class="tip" title="Principal payments on finance leases." data-tip="Finance Leases: $0.00M; Credo carries no material finance lease obligations.">(−) Principal Finance Leases</span>
+            <span style="font-weight:700; color: #94a3b8;">-$0.00M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 8px 6px; font-size: 13.5px; background: rgba(16, 185, 129, 0.12); border-radius: 6px; margin-top: 6px;">
+            <span style="font-weight:700; color: #34d399;">(=) Forensic True Free Cash Flow</span>
+            <span style="font-weight:800; color: #34d399;">$19.83M</span>
+          </div>
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: 8px; border: 1px solid var(--border-color); display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 10px;">Forensic Cash Quality &amp; Balance Sheet Audit</div>
+            <p style="font-size: 12.5px; color: #cbd5e1; line-height: 1.55; margin-bottom: 10px;">
+              Credo rebounded into positive True Economic Free Cash Flow of <strong>+$19.83M</strong> in Q2 FY27 (vs -$5.03M in Q1 FY27), as Operating Cash Flow expanded +69.2% sequentially to <strong>$152.70M</strong> and Reported FCF reached <strong>$121.80M</strong> (22.5% FCF margin). However, SBC climbed to $101.97M (18.9% of revenue), absorbing 83.7% of Reported FCF.
+            </p>
+            <div style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
+              • <strong>Working Capital Staging:</strong> Inventories jumped to $397.25M and Accounts Receivable reached $385.88M to pre-stage Q3's $645M–$655M shipment surge.<br>
+              • <strong>Goodwill &amp; Intangibles:</strong> Goodwill stands at $986.68M and net intangibles at $364.33M following DustPhotonics/HyperLume acquisitions ($14.55M quarterly intangible amortization).
+            </div>
+          </div>
+          <div style="padding: 10px; background: rgba(255,255,255,0.03); border-radius: 6px; border-left: 3px solid #10b981; font-size: 12px; color: #cbd5e1; margin-top: 12px;">
+            <strong>Balance Sheet Fortress:</strong> Total cash, cash equivalents, and short-term investments rose +$108.3M QoQ to <strong>$872.58M</strong> ($548.86M cash + $323.71M ST investments) with zero long-term debt.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 4: OPERATIONAL AUDIT & CALL Q&A -->
+    <section class="card" id="sec-audit" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 4: Operational Execution Audit &amp; Analyst Questions (Analyst Q&amp;A Highlights)</div>
+        <span class="badge badge-blue">WINS / DRAGS &amp; CALL FORENSICS</span>
+      </div>
+      <div class="audit-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px;">
+        <div style="background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 16px;">
+          <div style="font-weight: 700; font-size: 13px; color: #34d399; margin-bottom: 8px;">What Management Did Right (Operational Wins)</div>
+          <ul style="font-size: 12.5px; color: #cbd5e1; padding-left: 18px; margin: 0; line-height: 1.6;">
+            <li><strong>Triple-Digit Scaling Continues (+101.5% YoY):</strong> Revenue hit $540.19M (+12.8% QoQ) while Q3 guidance of $645M–$655M implies an accelerating +20.3% sequential jump (+$110M QoQ).</li>
+            <li><strong>ZeroFlap Optical Franchise Breakout:</strong> Completed qualifications at a leading GPU vendor, one Tier-1 hyperscaler, and two neoclouds—tracking toward a $1B annualized run rate by Q4 FY27.</li>
+            <li><strong>Substantial Non-GAAP Operating Leverage:</strong> Non-GAAP operating income reached $262.41M (48.6% margin, +230 bps YoY) while Q3 Non-GAAP OpEx is guided flat at $100M–$105M.</li>
+            <li><strong>OmniConnect Third Pillar Visibility:</strong> Memory &amp; chip-to-chip interconnect targeting inference accelerators is tracking to become Credo's third $1B franchise in FY28.</li>
+          </ul>
+        </div>
+        <div style="background: rgba(239, 68, 68, 0.04); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 8px; padding: 16px;">
+          <div style="font-weight: 700; font-size: 13px; color: #f87171; margin-bottom: 8px;">What Went Wrong &amp; Execution Headwinds</div>
+          <ul style="font-size: 12.5px; color: #cbd5e1; padding-left: 18px; margin: 0; line-height: 1.6;">
+            <li><strong>Q3 Gross Margin Guidance Compression (-160 bps):</strong> Management guided Q3 Non-GAAP gross margin down from 67.6% to 65.0%–67.0% (vs ~67.5% consensus) due to early ZeroFlap optical mix dilution.</li>
+            <li><strong>Extreme Customer Concentration (~50% Single Account):</strong> One AI cluster customer (xAI) accounted for roughly half of Q2 revenue during pre-deployment staging, creating quarterly lumpiness risk.</li>
+            <li><strong>GAAP-to-Non-GAAP Gap Widening ($101.97M SBC):</strong> Stock-based compensation climbed to 18.9% of revenue ($102M guided again in Q3), driving GAAP OpEx up +96.5% YoY to $200.94M.</li>
+            <li><strong>Repeat Post-Beat Sell-Off Pattern (-9.74% AH):</strong> Marks the second straight quarter CRDO beat consensus yet sold off sharply AH (after Q1's -20.04% flush), dampening near-term momentum appetite.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 10px;">
+        Institutional Conference Call Analyst Questions &amp; Executive Answers (Analyst Q&amp;A)
+      </div>
+        <div class="audit-point" style="background: rgba(11, 15, 25, 0.6); border: 1px solid var(--border-color); border-left: 3px solid #3b82f6; padding: 14px 16px; border-radius: 6px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+            <strong style="color: #93c5fd; font-size: 13px;">Harlan Sur (J.P. Morgan)</strong>
+            <span class="badge badge-blue">50% Single-Customer Concentration & AEC Staging</span>
+          </div>
+          <p style="font-size: 12.5px; color: #e2e8f0; margin-bottom: 6px; line-height: 1.55;"><strong>Analyst Question:</strong> Bill and Dan, one customer accounted for roughly 50% of Q2 revenue. How much of that reflects pull-forward staging ahead of cluster deployment versus sustainable run-rate, and when do additional hyperscalers cross the 10% threshold?</p>
+          <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 0; line-height: 1.55;"><strong>Executive Answer:</strong> Bill Brennan (CEO) explained that the ~50% customer share (widely identified on the call as xAI cluster staging) is a normal pattern during massive AI cluster buildouts where copper AEC reliability is prioritized over optics. Dan Fleming (CFO) added that three customers exceeded 10% of revenue in Q2 and management expects 3 to 5 >10% customers across upcoming quarters as hyperscale and neocloud programs diversify.</p>
+        </div>
+        <div class="audit-point" style="background: rgba(11, 15, 25, 0.6); border: 1px solid var(--border-color); border-left: 3px solid #3b82f6; padding: 14px 16px; border-radius: 6px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+            <strong style="color: #93c5fd; font-size: 13px;">Karl Ackerman (BNP Paribas)</strong>
+            <span class="badge badge-blue">Non-GAAP Gross Margin Step-Down (65%-67% Guide)</span>
+          </div>
+          <p style="font-size: 12.5px; color: #e2e8f0; margin-bottom: 6px; line-height: 1.55;"><strong>Analyst Question:</strong> Dan, you guided Q3 non-GAAP gross margin down roughly 160 bps at the midpoint to 65%-67% even as revenue jumps $110M sequentially. Is this purely ZeroFlap optics mix or pricing pressure on copper AECs?</p>
+          <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 0; line-height: 1.55;"><strong>Executive Answer:</strong> Dan Fleming (CFO) clarified that the step-down is strictly product mix driven as ZeroFlap optical transceivers enter initial volume ramp: 'Just as we saw when AECs first scaled, new optical platforms start at lower gross margins and expand naturally with manufacturing scale and yield optimization. Core AEC gross margins remain resilient.'</p>
+        </div>
+        <div class="audit-point" style="background: rgba(11, 15, 25, 0.6); border: 1px solid var(--border-color); border-left: 3px solid #3b82f6; padding: 14px 16px; border-radius: 6px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+            <strong style="color: #93c5fd; font-size: 13px;">Quinn Bolton (Needham & Company)</strong>
+            <span class="badge badge-blue">ZeroFlap Optics $1B Run-Rate & MicroVCSEL Supply Chain</span>
+          </div>
+          <p style="font-size: 12.5px; color: #e2e8f0; margin-bottom: 6px; line-height: 1.55;"><strong>Analyst Question:</strong> Can you detail the qualification status for ZeroFlap optics and how Credo plans to source microVCSELs and laser capacity without vertical manufacturing bottlenecks?</p>
+          <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 0; line-height: 1.55;"><strong>Executive Answer:</strong> Bill Brennan (CEO) confirmed ZeroFlap optics completed qualifications at a leading GPU provider, one Tier-1 hyperscaler, and two neoclouds, keeping it on pace for a $1B annualized run-rate by Q4 FY27, with OmniConnect following in FY28. On microVCSELs, Brennan stated Credo will mirror its fabless AEC playbook using multiple external optical assembly and component partners rather than vertical fab ownership.</p>
+        </div>
+    </section>
+
+    <!-- ROW 5: PEER GROUP VALUATION BENCHMARK -->
+    <section class="card" id="sec-comps" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 5: AI Interconnect &amp; Semiconductor Peer Comps (Re-Anchored to AH Price: $105.62)</div>
+        <span class="badge badge-purple">POST-PRINT VALUATION MATRIX</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Company Name</th>
+              <th>Ticker</th>
+              <th>Share Price</th>
+              <th>Market Cap ($B)</th>
+              <th>Forward P/E</th>
+              <th>EV / Sales (TTM)</th>
+              <th>Rev Growth (YoY)</th>
+              <th>Gross Margin</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: rgba(59, 130, 246, 0.08); font-weight: 700;">
+              <td><span class="tip" title="Credo Technology Group (Subject)" data-tip="CRDO at $105.62 AH implies ~$19.85B market cap and ~10.9x annualized Q3 guided EPS ($650M rev run-rate)—deeply discounted vs ALAB/ANET despite 101.5% YoY growth.">Credo Technology Group (Post-Print AH)</span></td>
+              <td>CRDO</td>
+              <td style="color: #f87171;">$105.62</td>
+              <td style="color: #60a5fa;">$19.85B</td>
+              <td style="color: #34d399;">10.9x</td>
+              <td>10.7x</td>
+              <td style="color: #34d399;">+101.5%</td>
+              <td>67.6%</td>
+            </tr>
+            <tr>
+              <td>Astera Labs, Inc.</td>
+              <td>ALAB</td>
+              <td>$221.40</td>
+              <td>$37.45B</td>
+              <td>29.6x</td>
+              <td>22.4x</td>
+              <td>+153.7%</td>
+              <td>73.9%</td>
+            </tr>
+            <tr>
+              <td>Marvell Technology, Inc.</td>
+              <td>MRVL</td>
+              <td>$145.79</td>
+              <td>$131.18B</td>
+              <td>19.7x</td>
+              <td>13.2x</td>
+              <td>+52.1%</td>
+              <td>58.4%</td>
+            </tr>
+            <tr>
+              <td>Broadcom Inc.</td>
+              <td>AVGO</td>
+              <td>$328.50</td>
+              <td>$1,548.40B</td>
+              <td>16.8x</td>
+              <td>17.1x</td>
+              <td>+85.5%</td>
+              <td>75.5%</td>
+            </tr>
+            <tr>
+              <td>Arista Networks, Inc.</td>
+              <td>ANET</td>
+              <td>$182.10</td>
+              <td>$229.13B</td>
+              <td>30.0x</td>
+              <td>17.4x</td>
+              <td>+58.5%</td>
+              <td>62.9%</td>
+            </tr>
+            <tr>
+              <td>Coherent Corp.</td>
+              <td>COHR</td>
+              <td>$304.20</td>
+              <td>$47.06B</td>
+              <td>15.2x</td>
+              <td>5.9x</td>
+              <td>+49.9%</td>
+              <td>38.2%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size: 12px; color: var(--text-muted); margin-top: 10px; line-height: 1.5;">
+        <strong>Valuation Takeaway:</strong> Re-anchored to $105.62 after-hours (-9.74%), CRDO trades at ~10.9x forward P/E and ~10.7x trailing EV/Sales while growing revenue +101.5% YoY and guiding Q3 up +20.3% QoQ—a steep ~63% forward P/E discount to Astera Labs (29.6x) driven by copper-vs-optics mix fears and 50% single-customer concentration.
+      </div>
+    </section>
+
+    <!-- ROW 6: 4-PILLAR POST-EARNINGS SENTIMENT -->
+    <section class="card" id="sec-sentiment" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 6: Multi-Source 4-Pillar Post-Print Sentiment &amp; Social Pulse</div>
+        <span class="badge badge-warn">Beat-but-Sell-Off: Gross Margin Reset & 50% Customer Concentration Triggered -9.74% AH Flush</span>
+      </div>
+      <div class="sentiment-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 16px;">
+        <div style="background: rgba(255,255,255,0.03); padding: 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Institutional Positioning</div>
+          <div style="font-size: 20px; font-weight: 800; color: #fbbf24; margin: 4px 0;">52 / 100</div>
+          <div class="sentiment-meter-bar" style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-top: 6px;">
+            <div style="width: 52%; height: 100%; background: #f59e0b;"></div>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px;">Funds trimmed concentration &amp; GM dilution risk despite $650M Q3 guide.</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.03); padding: 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Retail Trader Pulse</div>
+          <div style="font-size: 20px; font-weight: 800; color: #f87171; margin: 4px 0;">44 / 100</div>
+          <div class="sentiment-meter-bar" style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-top: 6px;">
+            <div style="width: 44%; height: 100%; background: #ef4444;"></div>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px;">Reddit r/wallstreetbets &amp; Stocktwits frustrated by back-to-back post-beat sell-offs.</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.03); padding: 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Options IV Crush &amp; Skew</div>
+          <div style="font-size: 20px; font-weight: 800; color: #a855f7; margin: 4px 0;">68 / 100</div>
+          <div class="sentiment-meter-bar" style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-top: 6px;">
+            <div style="width: 68%; height: 100%; background: #a855f7;"></div>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px;">-9.74% AH drop remained inside ±15.38% ATM straddle; theta sellers profited.</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.03); padding: 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Sell-Side Revision Tone</div>
+          <div style="font-size: 20px; font-weight: 800; color: #34d399; margin: 4px 0;">76 / 100</div>
+          <div class="sentiment-meter-bar" style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-top: 6px;">
+            <div style="width: 76%; height: 100%; background: #10b981;"></div>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px;">19 covering analysts maintain Strong Buy ($269 mean PT) on Q3 $650M inflection.</div>
+        </div>
+      </div>
+      <div class="audit-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+        <div style="background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
+          <div style="font-weight: 700; font-size: 12.5px; color: #93c5fd; margin-bottom: 6px;">Retail &amp; FinTwit / Reddit Chatter (Frustrated Profit-Taking Despite Triple-Digit Growth)</div>
+          <ul style="font-size: 12px; color: #cbd5e1; padding-left: 16px; margin: 0; line-height: 1.55;">
+            <li>Traders on Reddit r/wallstreetbets and Stocktwits vented frustration as CRDO beat revenue ($540.2M) and EPS ($1.36) and guided Q3 to $650M yet sank -9.74% AH to $105.62 (mirroring Q1's -20% post-beat drop).</li>
+            <li>FinTwit semiconductor threads zeroed in on the 50% single-customer concentration (xAI) and Non-GAAP gross margin guidance dip to 65%-67% as the twin culprits behind algo selling.</li>
+            <li>Dip-buyers on X and Seeking Alpha noted CRDO now trades under ~11x forward earnings at $105.62 AH with $650M Q3 revenue (+20% QoQ) ahead.</li>
+          </ul>
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
+          <div style="font-weight: 700; font-size: 12.5px; color: #c4b5fd; margin-bottom: 6px;">Institutional &amp; Sell-Side Positioning (Multiple Compression Overhang vs. Optical Franchise Validation)</div>
+          <ul style="font-size: 12px; color: #cbd5e1; padding-left: 16px; margin: 0; line-height: 1.55;">
+            <li>Institutional desks welcomed the $645M-$655M Q3 revenue outlook (+20.3% QoQ) and ZeroFlap optics qualification milestones across 4 major accounts.</li>
+            <li>Buy-side PMs trimmed exposure into the print/AH reaction over lumpiness risk from a 50% single customer and 160 bps midpoint gross margin dilution as optics mix rises.</li>
+            <li>Options market makers captured massive theta: 1-week ATM straddle priced ±15.38% ($18.80), while the -9.74% AH drop stayed well inside the implied volatility band.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 7: HEDGE FUND PM TRADE EXECUTION MATRIX -->
+    <section class="card" id="sec-trade" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 7: T+1 Hedge Fund PM Trade Execution Playbook (Anchored to $105.62 AH)</div>
+        <span class="badge badge-purple">OPTIONS &amp; TACTICAL STRATEGY</span>
+      </div>
+      <div class="scenario-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+        <div class="scenario-bull" style="background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 16px;">
+          <div style="font-size: 13px; font-weight: 700; color: #34d399; margin-bottom: 6px;">Bull Case Target: $145.00 (+37.3%)</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Target Range: $135.00 - $160.00</div>
+          <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 12px;">
+            Buy-side steps into the post-print dip below 11x forward earnings as Q3's +20.3% sequential ramp ($645M–$655M), ZeroFlap optical qualifications, and broadening 3–5 &gt;10% customers drive valuation re-rating back toward 15x–18x.
+          </p>
+          <div class="trade-structure" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px; font-size: 12px; border-left: 3px solid #10b981;">
+            <strong>Options Structure:</strong> Buy Feb 2027 $110 / $145 Bull Call Spread, partially funded by selling $90 Cash-Secured Puts into post-earnings IV crush.
+          </div>
+        </div>
+        <div class="scenario-base" style="background: rgba(59, 130, 246, 0.04); border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 8px; padding: 16px;">
+          <div style="font-size: 13px; font-weight: 700; color: #60a5fa; margin-bottom: 6px;">Base Case Anchor: $112.00 (+6.0%)</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Target Range: $100.00 - $122.00</div>
+          <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 12px;">
+            CRDO consolidates between $100 and $120 as institutional desks balance 100%+ YoY top-line growth against Q3 optical gross margin dilution (65%–67%) and single-customer concentration digestion.
+          </p>
+          <div class="trade-structure" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px; font-size: 12px; border-left: 3px solid #3b82f6;">
+            <strong>Options Structure:</strong> Sell Jan 2027 $95 / $125 Strangle or Iron Condor to monetize residual 100%+ implied volatility during range-bound digestion.
+          </div>
+        </div>
+        <div class="scenario-bear" style="background: rgba(239, 68, 68, 0.04); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 8px; padding: 16px;">
+          <div style="font-size: 13px; font-weight: 700; color: #f87171; margin-bottom: 6px;">Bear Case Target: $88.00 (-16.7%)</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Target Range: $80.00 - $96.00</div>
+          <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 12px;">
+            Top-customer (50% share) order digestion stalls sequential AEC momentum, or ZeroFlap optical yields compress Non-GAAP gross margin below the 65.0% floor while high-beta AI interconnect multiples contract.
+          </p>
+          <div class="trade-structure" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px; font-size: 12px; border-left: 3px solid #ef4444;">
+            <strong>Options Structure:</strong> Collar existing equity with Jan 2027 $97.50 Protective Puts financed by selling $125.00 Covered Calls.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 8: SEC CITATIONS & AUDIT LEDGER FOOTER -->
+    <footer style="padding: 16px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 11.5px; color: var(--text-muted); line-height: 1.6;">
+      <div><strong>Filing Ledger &amp; Source Attributions:</strong> SEC Form 8-K filed December 1, 2026 (Item 2.02 Results of Operations and Financial Condition, Exhibit 99.1 Press Release for Q2 FY27 ended October 31, 2026). Cash flow figures ($152.70M OCF, $30.90M CapEx, $121.80M FCF) verified from Credo Q2 FY27 CFO earnings commentary; $101.97M SBC from Exhibit 99.1 Non-GAAP reconciliations. Regular close ($117.02) and 6:00 PM PST after-hours quote ($105.62) cross-validated across Yahoo Finance &amp; Google Finance.</div>
+      <div style="margin-top: 4px;">Zero-Hallucination T+0 Pipeline Standard: All 5-quarter financials, beat/miss deltas, options-implied moves, and forensic cash flow bridge figures are immutable deterministic ground truth from <code>ground_truth/CRDO_2026-12-01_post_truth.json</code>.</div>
+    </footer>
+
+  </div>
+</body>
+</html>

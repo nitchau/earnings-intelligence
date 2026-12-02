@@ -129,13 +129,13 @@ window.EARNINGS_HISTORY_CATALOG = {
   "CRDO": [
     {
       "date": "2026-12-01",
-      "quarter": "Q2 FY2027",
+      "quarter": "Q4 2026",
       "date_display": "Dec 1, 2026",
       "t1": "CRDO_T1_2026-12-01.html",
-      "t0": null,
-      "verdict": null,
-      "post_move_pct": null,
-      "rev_actual_m": null,
+      "t0": "CRDO_T0_POST_2026-12-01.html",
+      "verdict": "HEADLINE BEAT / GUIDANCE RESET",
+      "post_move_pct": -9.74,
+      "rev_actual_m": 540.19,
       "rev_consensus_m": 531.95,
       "currency": "$"
     }
@@ -269,13 +269,13 @@ window.EARNINGS_HISTORY_CATALOG = {
   "GTLB": [
     {
       "date": "2026-12-01",
-      "quarter": "Q3 FY2027",
+      "quarter": "Q4 2026",
       "date_display": "Dec 1, 2026",
       "t1": "GTLB_T1_2026-12-01.html",
-      "t0": null,
-      "verdict": null,
-      "post_move_pct": null,
-      "rev_actual_m": null,
+      "t0": "GTLB_T0_POST_2026-12-01.html",
+      "verdict": "BEAT & RAISE (CAPEX SURGE)",
+      "post_move_pct": 28.4,
+      "rev_actual_m": 293.61,
       "rev_consensus_m": 282.81,
       "currency": "$"
     }
@@ -395,13 +395,13 @@ window.EARNINGS_HISTORY_CATALOG = {
   "MDB": [
     {
       "date": "2026-12-01",
-      "quarter": "Q3 FY2027",
+      "quarter": "Q4 2026",
       "date_display": "Dec 1, 2026",
       "t1": "MDB_T1_2026-12-01.html",
-      "t0": null,
-      "verdict": null,
-      "post_move_pct": null,
-      "rev_actual_m": null,
+      "t0": "MDB_T0_POST_2026-12-01.html",
+      "verdict": "HEADLINE BEAT / GUIDANCE RESET",
+      "post_move_pct": -9.55,
+      "rev_actual_m": 781.7,
       "rev_consensus_m": 761.75,
       "currency": "$"
     }
@@ -423,13 +423,13 @@ window.EARNINGS_HISTORY_CATALOG = {
   "MRVL": [
     {
       "date": "2026-12-01",
-      "quarter": "Q3 FY2027",
+      "quarter": "Q4 2026",
       "date_display": "Dec 1, 2026",
       "t1": "MRVL_T1_2026-12-01.html",
-      "t0": null,
-      "verdict": null,
-      "post_move_pct": null,
-      "rev_actual_m": null,
+      "t0": "MRVL_T0_POST_2026-12-01.html",
+      "verdict": "HEADLINE BEAT / GUIDANCE RESET",
+      "post_move_pct": -5.13,
+      "rev_actual_m": 3155.2,
       "rev_consensus_m": 3152.21,
       "currency": "$"
     }

@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MDB T+0 Post-Earnings Forensic Tearsheet (2026-12-01)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-card: #111827;
+      --bg-card-elevated: #161f33;
+      --bg-table-row-alt: #0e1525;
+      --border-color: #1f2937;
+      --border-subtle: #283548;
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --accent-blue: #3b82f6;
+      --accent-blue-glow: rgba(59, 130, 246, 0.15);
+      --bull-green: #10b981;
+      --bull-green-bg: rgba(16, 185, 129, 0.14);
+      --bear-red: #ef4444;
+      --bear-red-bg: rgba(239, 68, 68, 0.14);
+      --warn-amber: #f59e0b;
+      --warn-amber-bg: rgba(245, 158, 11, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      font-size: 14px;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE HOVER TOOLTIP SYSTEM (FOR METRICS & ABBREVIATIONS)
+       ========================================================================== */
+    .tip {
+      position: relative;
+      display: inline-block;
+      border-bottom: 1px dotted #60a5fa;
+      cursor: help;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tip:hover {
+      color: #93c5fd;
+      border-bottom-color: #93c5fd;
+    }
+
+    .tip::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 0;
+      width: 290px;
+      padding: 10px 12px;
+      background-color: #1e293b;
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: normal;
+      white-space: normal;
+      border: 1px solid var(--accent-blue);
+      border-radius: 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Right-aligned tooltip modifier to prevent right-edge screen clipping */
+    .tip-right::after {
+      left: auto;
+      right: 0;
+    }
+
+    /* Bottom-aligned tooltip modifier for elements near top of page */
+    .tip-bottom::after {
+      bottom: auto;
+      top: calc(100% + 8px);
+    }
+
+    .tip:hover::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* UTILITY & BADGES */
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .badge-bull {
+      background-color: var(--bull-green-bg);
+      color: var(--bull-green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-bear {
+      background-color: var(--bear-red-bg);
+      color: var(--bear-red);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .badge-warn {
+      background-color: var(--warn-amber-bg);
+      color: var(--warn-amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .badge-neutral {
+      background-color: rgba(156, 163, 175, 0.12);
+      color: var(--text-secondary);
+      border: 1px solid rgba(156, 163, 175, 0.25);
+    }
+
+    .badge-blue {
+      background-color: var(--accent-blue-glow);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    /* CARD SYSTEM */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title-accent {
+      width: 4px;
+      height: 16px;
+      background-color: var(--accent-blue);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* HEADER BANNER */
+    .header-banner {
+      background: linear-gradient(135deg, #111827 0%, #0f172a 65%, #172554 100%);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .helper-bar {
+      background-color: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      color: #bfdbfe;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .ticker-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ticker-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ticker-symbol {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 2px 12px;
+      border-radius: 6px;
+    }
+
+    .company-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sector-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-price-block {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .price-box {
+      text-align: right;
+    }
+
+    .price-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .price-value {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .header-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .strip-item {
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .strip-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .strip-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ROW 1: 4 KPI CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-metric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kpi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+      gap: 8px;
+    }
+
+    .kpi-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .kpi-name {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .kpi-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .delta-pair {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* ROW 2: HISTORICAL TABLE */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th {
+      background-color: #161f33;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-align: right;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    th:first-child {
+      text-align: left;
+      font-family: var(--font-sans);
+      min-width: 265px;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background-color: #161f33;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: right;
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    td:first-child {
+      text-align: left;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      color: var(--text-secondary);
+      position: sticky;
+      left: 0;
+      background-color: var(--bg-card);
+      z-index: 1;
+    }
+
+    tr:nth-child(even) td {
+      background-color: var(--bg-table-row-alt);
+    }
+
+    tr:nth-child(even) td:first-child {
+      background-color: var(--bg-table-row-alt);
+    }
+
+    tr.section-divider td {
+      background-color: rgba(59, 130, 246, 0.09);
+      color: #93c5fd;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 7px 12px;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .col-q0 {
+      background-color: rgba(59, 130, 246, 0.06) !important;
+      font-weight: 700;
+    }
+
+    .col-est {
+      background-color: rgba(245, 158, 11, 0.05) !important;
+      color: #fde68a;
+    }
+
+    /* OUTLIER CELL BORDERS */
+    .outlier-red {
+      border: 1.5px solid var(--bear-red) !important;
+      background-color: rgba(239, 68, 68, 0.12) !important;
+      color: #fca5a5 !important;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .outlier-amber {
+      border: 1.5px solid var(--warn-amber) !important;
+      background-color: rgba(245, 158, 11, 0.12) !important;
+      color: #fcd34d !important;
+      font-weight: 700;
+      position: relative;
+    }
+
+    /* ROW 3: FORENSIC CALLOUT */
+    .forensic-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1080px) {
+      .forensic-grid,
+      .split-2col,
+      .sentiment-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    .forensic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .forensic-item {
+      background-color: rgba(11, 15, 25, 0.6);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--warn-amber);
+      border-radius: 6px;
+      padding: 13px 15px;
+    }
+
+    .forensic-item.critical {
+      border-left-color: var(--bear-red);
+    }
+
+    .forensic-item-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .forensic-item p {
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .fcf-bridge-box {
+      background-color: #0d1322;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ROW 4 & ROW 5: 2-COLUMN SPLIT CARDS */
+    .split-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .audit-point {
+      padding: 12px 14px;
+      border-radius: 6px;
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+    }
+
+    .audit-point-bull {
+      border-left: 3px solid var(--bull-green);
+    }
+
+    .audit-point-bear {
+      border-left: 3px solid var(--bear-red);
+    }
+
+    .audit-point-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audit-point-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .audit-point p {
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* CATALYST ITEMS */
+    .catalyst-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .catalyst-card {
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    /* SENTIMENT ANALYSIS CARD */
+    .sentiment-overview-banner {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.12) 0%, rgba(245, 158, 11, 0.12) 50%, rgba(16, 185, 129, 0.12) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .sentiment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .sentiment-source-card {
+      background-color: #0d1322;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sentiment-meter-wrap {
+      display: flex;
+       flex-direction: column;
+      gap: 5px;
+      margin: 4px 0;
+    }
+
+    .sentiment-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: #1f2937;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .sentiment-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    /* ROW 7: TRADE MATRIX */
+    .playbook-setup-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+      background-color: rgba(11, 15, 25, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .scenario-card {
+      background-color: #0d1322;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scenario-bull {
+      border-top: 4px solid var(--bull-green);
+    }
+
+    .scenario-base {
+      border-top: 4px solid var(--warn-amber);
+    }
+
+    .scenario-bear {
+      border-top: 4px solid var(--bear-red);
+    }
+
+    .scenario-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .trigger-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.8px;
+      color: var(--text-secondary);
+    }
+
+    .trigger-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .trigger-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+      font-weight: bold;
+    }
+
+    .trade-structure {
+      margin-top: auto;
+      padding: 11px 12px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .trade-structure strong {
+      display: block;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .footer-meta {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      padding: 10px 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- HISTORICAL QUARTER ARCHIVE TOPBAR -->
+    <div class="archive-topbar" style="background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(59, 130, 246, 0.32); border-radius: 10px; padding: 10px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12.5px;">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a href="index.html" style="color: #93c5fd; text-decoration: none; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);">← Portal Home</a>
+        <span style="background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 9px; border-radius: 5px;">T+0 Post-Earnings Forensic</span>
+        <a id="archive-paired-stage-link" href="MDB_T1_2026-12-01.html" style="display: none; color: #cbd5e1; text-decoration: none; font-size: 11.5px; padding: 3px 9px; border-radius: 5px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);">Switch to T-1 Pre-Earnings Setup</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <label for="quarter-archive-select" style="color: #94a3b8; font-size: 12px; font-weight: 600;">📅 Historical Quarter:</label>
+        <select id="quarter-archive-select" data-ticker="MDB" data-date="2026-12-01" data-stage="t0" style="background: #090d16; color: #f8fafc; border: 1px solid rgba(59, 130, 246, 0.45); border-radius: 6px; padding: 5px 10px; font-size: 12px; font-family: 'Inter', sans-serif; font-weight: 600; cursor: pointer; outline: none;">
+          <option value="MDB_T0_POST_2026-12-01.html" selected>Q4 2026 (Dec 1, 2026) — Latest</option>
+          <option value="" disabled>No prior quarters archived yet (history initiated Q4 2026)</option>
+        </select>
+      </div>
+    </div>
+    <script src="history_catalog.js"></script>
+    <script>
+      (function() {
+        var sel = document.getElementById('quarter-archive-select');
+        if (!sel) return;
+        var tk = sel.getAttribute('data-ticker');
+        var curDate = sel.getAttribute('data-date');
+        var stage = sel.getAttribute('data-stage');
+        var cat = (window.EARNINGS_HISTORY_CATALOG || {})[tk];
+        if (Array.isArray(cat) && cat.length > 0) {
+          sel.innerHTML = '';
+          cat.forEach(function(entry, idx) {
+            var targetFile = (stage === 't0') ? (entry.t0 || entry.t1) : (entry.t1 || entry.t0);
+            if (!targetFile) return;
+            var opt = document.createElement('option');
+            opt.value = targetFile;
+            var suffix = (idx === 0) ? ' — Latest' : '';
+            var stageHint = (stage === 't0' && !entry.t0) ? ' [T-1 Only]' : ((stage === 't1' && !entry.t1) ? ' [T+0 Only]' : '');
+            opt.textContent = entry.quarter + ' (' + entry.date_display + ')' + stageHint + suffix;
+            if (entry.date === curDate) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          if (cat.length === 1) {
+            var note = document.createElement('option');
+            note.value = '';
+            note.disabled = true;
+            note.textContent = '── Prior quarters will appear here starting next quarter ──';
+            sel.appendChild(note);
+          }
+          var curEntry = cat.find(function(e) { return e.date === curDate; });
+          var pairedLink = document.getElementById('archive-paired-stage-link');
+          if (curEntry && pairedLink) {
+            var pairedHref = (stage === 't0') ? curEntry.t1 : curEntry.t0;
+            if (pairedHref) {
+              pairedLink.href = pairedHref;
+              pairedLink.style.display = 'inline-block';
+            }
+          }
+        }
+        sel.addEventListener('change', function() {
+          if (this.value && !window.location.pathname.endsWith('/' + this.value)) {
+            window.location.href = this.value;
+          }
+        });
+      })();
+    </script>
+
+    <!-- 1. HEADER BANNER & STRIP -->
+    <header class="header-banner" style="margin-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px;">
+            <span class="badge badge-purple" style="font-size: 12px; font-weight: 800; letter-spacing: 0.05em;">T+0 POST-EARNINGS FORENSIC TEARSHEET</span>
+            <span class="badge badge-warn" style="font-size: 12px; font-weight: 700;">HEADLINE BEAT / GUIDANCE RESET</span>
+            <span style="font-size: 12px; color: var(--text-muted);">SEC Form 8-K (Item 2.02 / Exhibit 99.1) Certified</span>
+          </div>
+          <h1 style="font-size: 26px; font-weight: 800; margin: 0; color: #ffffff; letter-spacing: -0.02em;">
+            MONGODB, INC. <span style="color: #60a5fa; font-weight: 700;">(NASDAQ: MDB)</span>
+          </h1>
+          <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
+            Q3 FY27 (Ended Oct 31, 2026) Post-Print Analysis | Release Date: 2026-12-01 | Regular Close: $336.00 | After-Hours: $303.92 (-9.55%)
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <a href="MDB_T1_2026-12-01.html" style="text-decoration: none;">
+            <span class="badge badge-blue" style="padding: 6px 12px; font-size: 12px; cursor: pointer;">View Paired T-1 Pre-Print Briefing</span>
+          </a>
+        </div>
+      </div>
+      <div class="header-strip" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Regular Close</div>
+          <div style="font-size: 16px; font-weight: 700; color: #ffffff;">$336.00</div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">After-Hours Reaction</div>
+          <div style="font-size: 16px; font-weight: 700; color: #f87171;">$303.92 (-9.55%)</div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Q3 FY27 Total Revenue</div>
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">$781.70M <span style="font-size: 11px; color: #34d399;">(+2.62% beat)</span></div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Non-GAAP Diluted EPS</div>
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">$1.76 <span style="font-size: 11px; color: #34d399;">(+$0.15 beat)</span></div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Operating Cash Flow</div>
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">$173.71M</div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">True Free Cash Flow</div>
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">$51.25M</div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">1-Wk Straddle Implied</div>
+          <div style="font-size: 16px; font-weight: 700; color: #38bdf8;">±16.17% ($53.02) [CONTAINED]</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. TRACK B STICKY JUMP-NAV -->
+    <nav class="post-jump-nav" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; padding: 10px 14px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; position: sticky; top: 10px; z-index: 100; backdrop-filter: blur(8px);">
+      <a href="#sec-scorecard" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">1. Beat / Miss Scorecard</a>
+      <a href="#sec-5q" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">2. Rolling 5Q Table (Q3 FY27 Actual + Q4E)</a>
+      <a href="#sec-fcf" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">3. Forensic True FCF Bridge</a>
+      <a href="#sec-audit" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">4. Wins/Drags &amp; Call Audit</a>
+      <a href="#sec-comps" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">5. Comps &amp; Multiples</a>
+      <a href="#sec-sentiment" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">6. 4-Pillar Sentiment</a>
+      <a href="#sec-trade" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">7. PM Trade Matrix</a>
+    </nav>
+
+    <!-- TRACK B THESIS AUDIT BANNER -->
+    <div class="t1-vs-t0-audit" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 24px; padding: 16px; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;">
+      <div style="border-left: 3px solid #3b82f6; padding-left: 12px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: #93c5fd; font-weight: 700;">T-1 Pre-Print Expectations</div>
+        <p style="font-size: 12.5px; color: #cbd5e1; margin: 4px 0 0 0; line-height: 1.5;">
+          Street consensus modeled $761.75M revenue (+21.2% YoY, vs $756M–$761M prior guide) and $1.61 Non-GAAP EPS, while buy-side whispers demanded ~$780M+ and Atlas growth holding or re-accelerating above 29% YoY. Options straddles priced ±16.17% ($53.02).
+        </p>
+      </div>
+      <div style="border-left: 3px solid #10b981; padding-left: 12px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: #6ee7b7; font-weight: 700;">T+0 Delivery &amp; Guidance Reset</div>
+        <p style="font-size: 12.5px; color: #cbd5e1; margin: 4px 0 0 0; line-height: 1.5;">
+          MongoDB beat Street cleanly with $781.70M revenue (+24.4% YoY), $1.76 Non-GAAP EPS ($1.68 fully diluted), +29% YoY Atlas ($605.4M), +55% YoY RPO ($1.54B), and raised FY27 revenue to $3.055B–$3.060B. Yet shares dropped -9.55% AH to $303.92 on Q4 Atlas deceleration (~26% YoY), Q4 GAAP operating loss guide, and $164M Firebolt cash deal.
+        </p>
+      </div>
+      <div style="border-left: 3px solid #f59e0b; padding-left: 12px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: #fcd34d; font-weight: 700;">T-1 Thesis Verdict: PARTIAL VALIDATION (ATLAS DECEL)</div>
+        <p style="font-size: 12.5px; color: #cbd5e1; margin: 4px 0 0 0; line-height: 1.5;">
+          Core platform resilience and RPO surge (+55% YoY) validated MongoDB's enterprise moat, but at 42x forward earnings the market punished Q4's guided Atlas slowdown to ~26% YoY and return to quarterly GAAP operating loss—confirming our T-1 high-bar caution.
+        </p>
+      </div>
+    </div>
+
+    <!-- ROW 1: EXECUTIVE KPI GRID -->
+    <section class="kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 24px;">
+      <div class="card kpi-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">MongoDB Atlas Revenue</div>
+        <div style="font-size: 22px; font-weight: 800; color: #34d399; margin: 4px 0;">$605.40M</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">
+          <span style="color: #34d399; font-weight: 700;">+29% YoY</span> | 77.4% Mix (Guided ~26% YoY in Q4)
+        </div>
+      </div>
+      <div class="card kpi-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Total RPO / cRPO Backlog</div>
+        <div style="font-size: 22px; font-weight: 800; color: #34d399; margin: 4px 0;">$1,539.4M</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">
+          <span style="color: #34d399; font-weight: 700;">+55% YoY RPO</span> | cRPO $831.4M (+52% YoY)
+        </div>
+      </div>
+      <div class="card kpi-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Q4 &amp; FY27 Revenue Outlook</div>
+        <div style="font-size: 22px; font-weight: 800; color: #60a5fa; margin: 4px 0;">$816.5M / $3.06B</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">
+          <span style="color: #60a5fa; font-weight: 700;">+$11.5M Q4 Beat</span> | FY27 Raised +$32.5M vs Street
+        </div>
+      </div>
+      <div class="card kpi-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Firebolt Analytics Deal</div>
+        <div style="font-size: 22px; font-weight: 800; color: #fbbf24; margin: 4px 0;">~$164.0M</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">
+          <span style="color: #fbbf24; font-weight: 700;">Net Cash M&amp;A</span> | Real-Time OLAP Rollout Q1 FY28
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 1B: SCORECARD SECTION -->
+    <section class="card scorecard" id="sec-scorecard" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 1B: Post-Release Expectations &amp; Guidance Scorecard</div>
+        <span class="badge badge-blue">TABLE 1B-1 / 1B-2 / 1B-3</span>
+      </div>
+
+      <!-- TABLE 1B-1 -->
+      <div style="margin-bottom: 20px;">
+        <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 8px;">
+          Table 1B-1: Headline &amp; Operational KPI Beat/Miss Scorecard vs. Street Consensus &amp; Whisper
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Financial / Operational KPI</th>
+                <th>Q2 FY27 (Q-1)</th>
+                <th>Q3 FY26 (Q-4 YoY)</th>
+                <th class="col-q0">Street Consensus</th>
+                <th>Reported Q0 Actual</th>
+                <th>vs. Consensus Surprise</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tip" title="Consolidated GAAP Revenue across Atlas, Enterprise Advanced, and Services." data-tip="Total GAAP Revenue: $781.70M ($781,702k) in Q3 FY27 (+24.4% YoY vs $628.31M, +1.3% QoQ vs $771.77M), beating $761.75M Street consensus by +$19.95M (+2.62%) and topping $780.0M whisper.">Total Consolidated Revenue ($M)</span></td>
+                <td>$771.77M</td>
+                <td>$628.31M</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$761.75M</td>
+                <td style="font-weight:700; color: #34d399;">$781.70M</td>
+                <td>
+                  <span class="badge badge-bull">+$19.95M (+2.62%)</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:91%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Non-GAAP Diluted EPS ($1.76 diluted; $1.68 fully diluted on 85.5M shares)." data-tip="Non-GAAP Diluted EPS: $1.76/sh diluted ($1.68/sh fully diluted on 85.5M shares, $143.72M non-GAAP net income), beating $1.61 consensus by +$0.15 (+9.32%).">Non-GAAP Diluted EPS ($/sh)</span></td>
+                <td>$1.90</td>
+                <td>$1.32</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$1.61</td>
+                <td style="font-weight:700; color: #34d399;">$1.76</td>
+                <td>
+                  <span class="badge badge-bull">+$0.15 (+9.32%)</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:95%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="GAAP Diluted EPS on 82.4M diluted shares." data-tip="GAAP Diluted EPS: $0.74/sh ($60.97M GAAP net income), marking MongoDB's fourth consecutive quarter of GAAP EPS profitability vs -$0.02 YoY.">GAAP Diluted EPS ($/sh)</span></td>
+                <td>$0.50</td>
+                <td>-$0.02</td>
+                <td class="col-q0" style="font-weight:700; color: #94a3b8;">N/A</td>
+                <td style="font-weight:700; color: #34d399;">$0.74</td>
+                <td>
+                  <span class="badge badge-bull">4th Straight GAAP Profit</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:92%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">REPORTED</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="MongoDB Atlas Cloud Revenue ($M) operational benchmark." data-tip="MongoDB Atlas Cloud Revenue ($M): MongoDB delivered $605.4M in Q3 FY27 vs $592.7M consensus (+2.14% (+29% YoY)), compared with $565.9M in Q2 FY27 and $470.4M YoY.">MongoDB Atlas Cloud Revenue ($M)</span></td>
+                <td>$565.9M</td>
+                <td>$470.4M</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$592.7M</td>
+                <td style="font-weight:700; color: #34d399;">$605.4M</td>
+                <td>
+                  <span class="badge badge-bull">+2.14% (+29% YoY)</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:91%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Enterprise Advanced & Other Sub ($M) operational benchmark." data-tip="Enterprise Advanced & Other Sub ($M): MongoDB delivered $152.3M in Q3 FY27 vs $147.1M consensus (+3.54% (+10% YoY)), compared with $181.2M in Q2 FY27 and $138.7M YoY.">Enterprise Advanced & Other Sub ($M)</span></td>
+                <td>$181.2M</td>
+                <td>$138.7M</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$147.1M</td>
+                <td style="font-weight:700; color: #34d399;">$152.3M</td>
+                <td>
+                  <span class="badge badge-bull">+3.54% (+10% YoY)</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:90%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Remaining Performance Obligations (RPO $M) operational benchmark." data-tip="Remaining Performance Obligations (RPO $M): MongoDB delivered $1,539.4M in Q3 FY27 vs $1,480.0M consensus (+55% YoY), compared with $1,519.2M in Q2 FY27 and $993.2M YoY.">Remaining Performance Obligations (RPO $M)</span></td>
+                <td>$1,519.2M</td>
+                <td>$993.2M</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$1,480.0M</td>
+                <td style="font-weight:700; color: #34d399;">$1,539.4M</td>
+                <td>
+                  <span class="badge badge-bull">+55% YoY</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:94%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Non-GAAP Operating Income ($M) operational benchmark." data-tip="Non-GAAP Operating Income ($M): MongoDB delivered $161.0M in Q3 FY27 vs $146.0M consensus (+10.27% (20.6% margin)), compared with $185.9M in Q2 FY27 and $123.1M YoY.">Non-GAAP Operating Income ($M)</span></td>
+                <td>$185.9M</td>
+                <td>$123.1M</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$146.0M</td>
+                <td style="font-weight:700; color: #34d399;">$161.0M</td>
+                <td>
+                  <span class="badge badge-bull">+10.27% (20.6% margin)</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:93%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Company Reported Free Cash Flow ($M) operational benchmark." data-tip="Company Reported Free Cash Flow ($M): MongoDB delivered $169.2M in Q3 FY27 vs $135.0M consensus (+25.3%), compared with $137.6M in Q2 FY27 and $140.1M YoY.">Company Reported Free Cash Flow ($M)</span></td>
+                <td>$137.6M</td>
+                <td>$140.1M</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$135.0M</td>
+                <td style="font-weight:700; color: #34d399;">$169.2M</td>
+                <td>
+                  <span class="badge badge-bull">+25.3%</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:95%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABLE 1B-2 -->
+      <div style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+          <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd;">
+            Table 1B-2: Management Guidance Credibility &amp; Prior-Quarter Accountability
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 12px; color: var(--text-muted);">Execution Credibility Score:</span>
+            <div class="credibility-gauge-bar" style="width: 100px; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+              <div class="credibility-gauge-fill" style="width: 85%; height: 100%; background: linear-gradient(90deg, #10b981, #059669);"></div>
+            </div>
+            <strong style="color: #34d399;">85 / 100 (5/5 BEATS)</strong>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Guided Metric</th>
+                <th>Prior Q2 Guidance (for Q3 FY27)</th>
+                <th>Actual Reported Delivery</th>
+                <th>Execution &amp; Sandbag Commentary</th>
+                <th>Credibility Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tip" title="Prior guidance accountability for Q3 FY27 Total Revenue ($M)." data-tip="Q3 FY27 Total Revenue ($M): Guided $756.0M - $761.0M ($758.5M midpoint) and delivered $781.70M (+$23.20M / +3.06% above midpoint).">Q3 FY27 Total Revenue ($M)</span></td>
+                <td>$756.0M - $761.0M ($758.5M midpoint)</td>
+                <td style="font-weight:700; color: #34d399;">$781.70M (+$23.20M / +3.06% above midpoint)</td>
+                <td>Beat the high end of prior management guidance by +$20.7M as both Atlas (+29% YoY) and Enterprise Advanced (+10% YoY) outperformed.</td>
+                <td><span class="badge badge-bull">CRUSHED OWN GUIDE</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Prior guidance accountability for Q3 FY27 Non-GAAP Operating Income ($M)." data-tip="Q3 FY27 Non-GAAP Operating Income ($M): Guided $152.0M - $156.0M ($154.0M midpoint) and delivered $161.00M (20.6% margin, +$7.0M above midpoint).">Q3 FY27 Non-GAAP Operating Income ($M)</span></td>
+                <td>$152.0M - $156.0M ($154.0M midpoint)</td>
+                <td style="font-weight:700; color: #34d399;">$161.00M (20.6% margin, +$7.0M above midpoint)</td>
+                <td>Expanded Non-GAAP operating margin by ~100 bps YoY on disciplined SG&A leverage ($268.58M GAAP S&M).</td>
+                <td><span class="badge badge-bull">BEAT OWN GUIDE</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Prior guidance accountability for Q3 FY27 Non-GAAP Diluted EPS ($/sh)." data-tip="Q3 FY27 Non-GAAP Diluted EPS ($/sh): Guided $1.57 - $1.61 ($1.59 midpoint) and delivered $1.76/sh diluted ($1.68/sh fully diluted).">Q3 FY27 Non-GAAP Diluted EPS ($/sh)</span></td>
+                <td>$1.57 - $1.61 ($1.59 midpoint)</td>
+                <td style="font-weight:700; color: #34d399;">$1.76/sh diluted ($1.68/sh fully diluted)</td>
+                <td>Delivered fourth straight quarter of positive GAAP EPS ($0.74) while beating Non-GAAP EPS consensus ($1.61) by +9.32%.</td>
+                <td><span class="badge badge-bull">CRUSHED OWN GUIDE</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Prior guidance accountability for Atlas YoY Growth Rate (%)." data-tip="Atlas YoY Growth Rate (%): Guided High-20s % YoY stability and delivered +29.0% YoY ($605.40M).">Atlas YoY Growth Rate (%)</span></td>
+                <td>High-20s % YoY stability</td>
+                <td style="font-weight:700; color: #34d399;">+29.0% YoY ($605.40M)</td>
+                <td>Sixth consecutive quarter of ~29% Atlas growth, though buy-side whispers wanted 30%+ re-acceleration.</td>
+                <td><span class="badge badge-blue">MET GUIDE</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABLE 1B-3 -->
+      <div>
+        <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 8px;">
+          Table 1B-3: Forward Q4 FY27E &amp; Full-Year FY27 Guidance Reset vs. Street Pre-Print Consensus
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Forward Metric</th>
+                <th>Pre-Print Street Consensus</th>
+                <th>New Management Guidance</th>
+                <th>Delta vs. Street</th>
+                <th>Action Badge</th>
+                <th>Strategic PM Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tip" title="Forward guidance reset for Q4 FY27 Revenue Guidance ($M)." data-tip="Q4 FY27 Revenue Guidance ($M): Guided $814.0M - $819.0M ($816.5M midpoint, +17.5% YoY) vs $805.0M Street / ~$820M+ Buy-Side Whisper Street expectation (+$11.5M (+1.43%) above Street, slight miss vs whisper).">Q4 FY27 Revenue Guidance ($M)</span></td>
+                <td>$805.0M Street / ~$820M+ Buy-Side Whisper</td>
+                <td style="font-weight:700; color: #34d399;">$814.0M - $819.0M ($816.5M midpoint, +17.5% YoY)</td>
+                <td>+$11.5M (+1.43%) above Street, slight miss vs whisper</td>
+                <td><span class="badge badge-bull">RAISED</span></td>
+                <td>Implies Q4 Atlas growth slowing from +29% YoY to ~26% YoY, triggering profit-taking at 42x forward P/E.</td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Forward guidance reset for FY27 Full-Year Revenue Guidance ($M)." data-tip="FY27 Full-Year Revenue Guidance ($M): Guided $3,055.0M - $3,060.0M ($3,057.5M midpoint, +24% YoY) vs $3,025.0M Street (Prior guide $2.99B-$3.03B) Street expectation (+$32.5M full-year revenue raise).">FY27 Full-Year Revenue Guidance ($M)</span></td>
+                <td>$3,025.0M Street (Prior guide $2.99B-$3.03B)</td>
+                <td style="font-weight:700; color: #34d399;">$3,055.0M - $3,060.0M ($3,057.5M midpoint, +24% YoY)</td>
+                <td>+$32.5M full-year revenue raise</td>
+                <td><span class="badge badge-bull">RAISED</span></td>
+                <td>Full-year Atlas projection raised by +100 bps to ~28% YoY on broad enterprise & early AI retrieval demand.</td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Forward guidance reset for Q4 FY27 GAAP & Non-GAAP Operating Income ($M)." data-tip="Q4 FY27 GAAP & Non-GAAP Operating Income ($M): Guided GAAP $(9.7)M-$(5.7)M loss; Non-GAAP $171.7M-$175.7M vs GAAP Profitable / ~$168M Non-GAAP Street expectation (Non-GAAP +$5.7M beat; GAAP swings back to operating loss).">Q4 FY27 GAAP & Non-GAAP Operating Income ($M)</span></td>
+                <td>GAAP Profitable / ~$168M Non-GAAP</td>
+                <td style="font-weight:700; color: #fbbf24;">GAAP $(9.7)M-$(5.7)M loss; Non-GAAP $171.7M-$175.7M</td>
+                <td>Non-GAAP +$5.7M beat; GAAP swings back to operating loss</td>
+                <td><span class="badge badge-warn">MIXED / RESET</span></td>
+                <td>Sequential GAAP operating income swing from +$34.15M to ~$(7.7)M on $175.5M SBC and Firebolt integration costs spooked GAAP-focused investors.</td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Forward guidance reset for Q4 & FY27 Non-GAAP Diluted EPS ($/sh)." data-tip="Q4 & FY27 Non-GAAP Diluted EPS ($/sh): Guided Q4 $1.75-$1.79; FY27 $6.64-$6.68 vs $1.72 Q4E / $6.52 FY27E Street expectation (+$0.05 Q4 / +$0.14 FY27 raise).">Q4 & FY27 Non-GAAP Diluted EPS ($/sh)</span></td>
+                <td>$1.72 Q4E / $6.52 FY27E</td>
+                <td style="font-weight:700; color: #34d399;">Q4 $1.75-$1.79; FY27 $6.64-$6.68</td>
+                <td>+$0.05 Q4 / +$0.14 FY27 raise</td>
+                <td><span class="badge badge-bull">RAISED</span></td>
+                <td>Supported by $125M Q3 buybacks ($1.27B remaining authorization) and Non-GAAP operating margin of ~21% for FY27.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 2: ROLLING 5-QUARTER TABLE -->
+    <section class="card" id="sec-5q" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 2: 5-Quarter Stitched Financial Performance &amp; Dynamic Segment Breakdown</div>
+        <span class="badge badge-purple">ROLLING 5Q ACTUALS + Q4 FY27E</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Financial Metric ($M except EPS)</th>
+              <th>Q4 2025<br><span style="font-size:10px;opacity:0.75;">Q3 FY26 (Oct 31)</span></th>
+              <th>Q1 2026<br><span style="font-size:10px;opacity:0.75;">Q4 FY26 (Jan 31)</span></th>
+              <th>Q2 2026<br><span style="font-size:10px;opacity:0.75;">Q1 FY27 (Apr 30)</span></th>
+              <th>Q3 2026<br><span style="font-size:10px;opacity:0.75;">Q2 FY27 (Jul 31)</span></th>
+              <th class="col-q0">Q4 2026 (Actual)<br><span style="font-size:10px;opacity:0.85;">Q3 FY27 (Oct 31)</span></th>
+              <th class="col-est">Q1 2027E (Guided / Street)<br><span style="font-size:10px;opacity:0.85;">Q4 FY27E Guide</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tip" title="Total Consolidated GAAP Revenue" data-tip="Total Consolidated Revenue: $781.70M in Q3 FY27 (+24.4% YoY vs $628.31M), beating $761.75M Street consensus by +$19.95M.">Total Revenue ($M)</span></td>
+              <td>$628.31M</td>
+              <td>$695.07M</td>
+              <td>$687.62M</td>
+              <td>$771.77M</td>
+              <td class="col-q0" style="font-weight:700; color: #34d399;">$781.70M</td>
+              <td class="col-est" style="font-weight:700; color: #60a5fa;">$816.50M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="MongoDB Atlas Cloud Revenue" data-tip="MongoDB Atlas: $605.40M in Q3 FY27 (+28.7% / ~29% YoY, 77.4% mix). Guided to moderate to ~26% YoY growth in Q4 FY27.">↳ MongoDB Atlas-Related Cloud (77.4% Mix)</span></td>
+              <td>$470.40M</td>
+              <td>$502.60M</td>
+              <td>$512.47M</td>
+              <td>$565.92M</td>
+              <td class="col-q0" style="font-weight:700; color: #34d399;">$605.40M</td>
+              <td class="col-est" style="font-weight:700; color: #60a5fa;">$637.00M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="Enterprise Advanced &amp; Other Subscription Revenue" data-tip="Enterprise Advanced &amp; Other Sub: $152.30M in Q3 FY27 (+9.8% / ~10% YoY, 19.5% mix), normalizing sequentially from Q2's multi-year upfront EA renewals.">↳ Enterprise Advanced &amp; Other Sub (19.5% Mix)</span></td>
+              <td>$138.67M</td>
+              <td>$170.50M</td>
+              <td>$153.67M</td>
+              <td>$181.23M</td>
+              <td class="col-q0">$152.30M</td>
+              <td class="col-est">$155.50M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="Professional Services Revenue" data-tip="Professional Services: $24.00M in Q3 FY27 (+24.7% YoY, 3.1% mix), supporting enterprise Atlas migrations.">↳ Professional Services (3.1% Mix)</span></td>
+              <td>$19.24M</td>
+              <td>$21.97M</td>
+              <td>$21.48M</td>
+              <td>$24.62M</td>
+              <td class="col-q0">$24.00M</td>
+              <td class="col-est">$24.00M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Cost of Revenue" data-tip="Cost of Revenue: $214.81M ($214,805k) in Q3 FY27 ($189.33M Subscription + $25.47M Services).">Cost of Revenue ($M)</span></td>
+              <td>$179.18M</td>
+              <td>$187.41M</td>
+              <td>$191.44M</td>
+              <td>$202.01M</td>
+              <td class="col-q0">$214.81M</td>
+              <td class="col-est">$224.50M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Gross Profit" data-tip="GAAP Gross Profit: $566.90M ($566,897k) in Q3 FY27 (72.52% GAAP GM vs 71.5% YoY; Non-GAAP GM 74.6% / ~75%).">Gross Profit ($M)</span></td>
+              <td>$449.13M</td>
+              <td>$507.66M</td>
+              <td>$496.18M</td>
+              <td>$569.76M</td>
+              <td class="col-q0" style="font-weight:700; color: #34d399;">$566.90M</td>
+              <td class="col-est" style="font-weight:700; color: #60a5fa;">$592.00M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Total GAAP Operating Expenses" data-tip="Total GAAP OpEx: $532.75M ($532,749k) in Q3 FY27, down -$8.62M QoQ as G&amp;A dropped -19.3% QoQ.">Total Operating Expenses ($M)</span></td>
+              <td>$467.56M</td>
+              <td>$507.36M</td>
+              <td>$520.98M</td>
+              <td>$541.37M</td>
+              <td class="col-q0">$532.75M</td>
+              <td class="col-est">$599.70M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="Sales &amp; Marketing Expense" data-tip="Sales &amp; Marketing: $268.58M ($268,582k) in Q3 FY27 (+16.3% YoY), driving +55% YoY RPO expansion.">↳ Sales &amp; Marketing (S&amp;M)</span></td>
+              <td>$230.86M</td>
+              <td>$250.20M</td>
+              <td>$260.40M</td>
+              <td>$268.10M</td>
+              <td class="col-q0">$268.58M</td>
+              <td class="col-est">$295.00M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="Research &amp; Development Expense" data-tip="R&amp;D: $216.25M ($216,252k) in Q3 FY27 (+22.4% YoY), funding MongoDB 9.0, Atlas Infinite, and Atlas Agent Engine.">↳ Research &amp; Development (R&amp;D)</span></td>
+              <td>$176.61M</td>
+              <td>$189.12M</td>
+              <td>$200.41M</td>
+              <td>$213.87M</td>
+              <td class="col-q0">$216.25M</td>
+              <td class="col-est">$248.00M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="General &amp; Administrative Expense" data-tip="G&amp;A: $47.91M ($47,915k) in Q3 FY27 (-20.3% YoY), reflecting tight corporate overhead discipline.">↳ General &amp; Administrative (G&amp;A)</span></td>
+              <td>$60.08M</td>
+              <td>$68.04M</td>
+              <td>$60.17M</td>
+              <td>$59.40M</td>
+              <td class="col-q0">$47.91M</td>
+              <td class="col-est">$56.70M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Operating Income (Loss)" data-tip="GAAP Operating Income: +$34.15M (+4.37% margin) in Q3 FY27 vs -$18.42M YoY. Q4 FY27 guided back to a GAAP operating loss of $(9.7)M-$(5.7)M on $175.5M SBC and Firebolt opex.">Operating Income ($M)</span></td>
+              <td>-$18.42M</td>
+              <td>$0.30M</td>
+              <td>-$24.80M</td>
+              <td>$28.40M</td>
+              <td class="col-q0" style="font-weight:700; color: #34d399;">$34.15M</td>
+              <td class="col-est" style="font-weight:700; color: #f87171;">-$7.70M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Net Income (Loss)" data-tip="GAAP Net Income: +$60.97M ($60,969k) in Q3 FY27 (+48.9% QoQ), supported by $29.63M interest/other income and a low $2.81M tax provision.">GAAP Net Income ($M)</span></td>
+              <td>-$2.01M</td>
+              <td>$15.53M</td>
+              <td>$4.43M</td>
+              <td>$40.94M</td>
+              <td class="col-q0" style="font-weight:700; color: #34d399;">$60.97M</td>
+              <td class="col-est" style="font-weight:700; color: #fbbf24;">$6.50M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Diluted EPS" data-tip="GAAP Diluted EPS: $0.74/sh on 82.4M diluted shares—4th consecutive quarter of GAAP profitability. Q4 FY27 guided $0.05–$0.10.">GAAP Diluted EPS ($)</span></td>
+              <td>-$0.02</td>
+              <td>$0.19</td>
+              <td>$0.05</td>
+              <td>$0.50</td>
+              <td class="col-q0" style="font-weight:700; color: #34d399;">$0.74</td>
+              <td class="col-est" style="font-weight:700; color: #fbbf24;">$0.08</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Non-GAAP Diluted EPS" data-tip="Non-GAAP Diluted EPS: $1.76/sh diluted ($1.68/sh fully diluted on 85.5M shares), beating $1.61 consensus by +9.32%. Q4 FY27 guided $1.75–$1.79.">Non-GAAP Diluted EPS ($)</span></td>
+              <td>$1.32</td>
+              <td>$1.65</td>
+              <td>$1.32</td>
+              <td>$1.90</td>
+              <td class="col-q0" style="font-weight:700; color: #34d399;">$1.76</td>
+              <td class="col-est" style="font-weight:700; color: #60a5fa;">$1.77</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ROW 3: FORENSIC TRUE FCF BRIDGE -->
+    <section class="card" id="sec-fcf" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 3: Forensic Quality-of-Earnings &amp; True Free Cash Flow Bridge</div>
+        <span class="badge badge-purple">SEC CASH FLOW &amp; SBC AUDIT</span>
+      </div>
+      <div class="forensic-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+        <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 12px;">Q3 FY27 Quarterly Cash Flow Waterfall ($M)</div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px;">
+            <span class="tip" title="GAAP Operating Cash Flow." data-tip="Operating Cash Flow: $173.71M ($173,713k) in Q3 FY27 (+21.0% YoY vs $143.51M, +22.4% QoQ vs $141.88M).">(+) Operating Cash Flow (OCF)</span>
+            <span style="font-weight:700; color: #34d399;">$173.71M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px;">
+            <span class="tip" title="Capital expenditures." data-tip="CapEx: $3.42M ($3,423k) in Q3 FY27—cloud-native SaaS capital efficiency.">(−) Capital Expenditures (CapEx)</span>
+            <span style="font-weight:700; color: #f87171;">-$3.42M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 6px 6px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px; background: rgba(59, 130, 246, 0.08);">
+            <span style="font-weight:600;">(=) Reported Free Cash Flow (pre-lease)</span>
+            <span style="font-weight:700; color: #38bdf8;">$170.29M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px;">
+            <span class="tip" title="Stock-based compensation expense." data-tip="Stock-Based Compensation: $117.95M in Q3 FY27 (15.1% of revenue), down -20.8% QoQ from $148.94M, though guided back up to $175.5M in Q4 FY27.">(−) Stock-Based Compensation (SBC)</span>
+            <span style="font-weight:700; color: #f87171;">-$117.95M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px;">
+            <span class="tip" title="Principal payments of finance leases." data-tip="Principal Finance Leases: $1.09M ($1,088k) in Q3 FY27; company reported Free Cash Flow after leases was $169.20M ($169,202k).">(−) Principal Finance Leases</span>
+            <span style="font-weight:700; color: #f87171;">-$1.09M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 8px 6px; font-size: 13.5px; background: rgba(16, 185, 129, 0.12); border-radius: 6px; margin-top: 6px;">
+            <span style="font-weight:700; color: #34d399;">(=) Forensic True Free Cash Flow</span>
+            <span style="font-weight:800; color: #34d399;">$51.25M</span>
+          </div>
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: 8px; border: 1px solid var(--border-color); display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 10px;">Forensic Cash Quality &amp; Capital Allocation Audit</div>
+            <p style="font-size: 12.5px; color: #cbd5e1; line-height: 1.55; margin-bottom: 10px;">
+              MongoDB generated <strong>$173.71M</strong> in OCF and $169.20M in company-defined FCF (21.6% FCF margin, up from $140.12M YoY). Crucially, Forensic True Economic FCF turned solidly positive to <strong>+$51.25M</strong> (vs -$11.32M in Q2 FY27) as SBC moderated temporarily to $117.95M. However, Q4 guidance flags SBC jumping back to $175.5M.
+            </p>
+            <div style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
+              • <strong>Capital Deployment:</strong> Spent $125.0M on Q3 buybacks + $54.2M RSU tax net-settlements ($1.27B remaining buyback authorization) and ~$164M net cash in Nov 2026 to acquire Firebolt.<br>
+              • <strong>9M OCF Surge:</strong> Nine-month OCF reached $517.22M (+58.9% YoY vs $325.54M) and 9M FCF hit $504.37M.
+            </div>
+          </div>
+          <div style="padding: 10px; background: rgba(255,255,255,0.03); border-radius: 6px; border-left: 3px solid #10b981; font-size: 12px; color: #cbd5e1; margin-top: 12px;">
+            <strong>Balance Sheet Fortress:</strong> $2.38B ($2.4B) in cash, cash equivalents, and short-term investments as of Oct 31, 2026 ($900M cash + $1.48B ST investments) easily absorbs the $164M Firebolt outlay.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 4: OPERATIONAL AUDIT & CALL Q&A -->
+    <section class="card" id="sec-audit" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 4: Operational Execution Audit &amp; Analyst Questions (Analyst Q&amp;A Highlights)</div>
+        <span class="badge badge-blue">WINS / DRAGS &amp; CALL FORENSICS</span>
+      </div>
+      <div class="audit-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px;">
+        <div style="background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 16px;">
+          <div style="font-weight: 700; font-size: 13px; color: #34d399; margin-bottom: 8px;">What Management Did Right (Operational Wins)</div>
+          <ul style="font-size: 12.5px; color: #cbd5e1; padding-left: 18px; margin: 0; line-height: 1.6;">
+            <li><strong>Clean Beat &amp; Full-Year Raise:</strong> Beat Q3 revenue consensus by +$19.95M ($781.70M), beat Non-GAAP EPS by +$0.15 ($1.76), and raised FY27 revenue by +$32.5M ($3.055B–$3.060B).</li>
+            <li><strong>RPO &amp; cRPO Acceleration (+55% / +52% YoY):</strong> Total RPO jumped to $1,539.4M and cRPO to $831.4M, reflecting larger multi-year enterprise &amp; AI workload commitments.</li>
+            <li><strong>Product Innovation Velocity:</strong> Launched MongoDB 9.0 GA (2x throughput), Atlas Infinite (decoupled compute/storage), Atlas Agent Engine, and FedRAMP High authorization.</li>
+            <li><strong>Fourth Consecutive GAAP Profit &amp; $504M 9M FCF:</strong> Delivered $60.97M GAAP net income ($0.74/sh) and $169.2M quarterly FCF alongside $125M share repurchases.</li>
+          </ul>
+        </div>
+        <div style="background: rgba(239, 68, 68, 0.04); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 8px; padding: 16px;">
+          <div style="font-weight: 700; font-size: 13px; color: #f87171; margin-bottom: 8px;">What Went Wrong &amp; Execution Headwinds</div>
+          <ul style="font-size: 12.5px; color: #cbd5e1; padding-left: 18px; margin: 0; line-height: 1.6;">
+            <li><strong>Atlas Growth Decelerating (~29% Q3 → ~26% Q4E):</strong> Management guided Q4 Atlas growth down roughly 300 bps sequentially, disappointing momentum bulls at 42x P/E.</li>
+            <li><strong>Q4 Swings Back to GAAP Operating Loss ($(9.7)M–$(5.7)M):</strong> After +$34.15M GAAP EBIT in Q3, Q4 guidance implies negative GAAP EBIT on a spike to $175.5M SBC and Firebolt integration costs.</li>
+            <li><strong>$164M Cash Outlay for Firebolt Analytics:</strong> While strategically logical for OLTP+OLAP convergence, Firebolt adds near-term opex with minimal FY27 revenue until Q1 FY28 rollout.</li>
+            <li><strong>Interim CEO Transition Overhang:</strong> Dev Ittycheria remains Interim CEO while the Board continues its permanent CEO search, leaving leadership succession unresolved.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 10px;">
+        Institutional Conference Call Analyst Questions &amp; Executive Answers (Analyst Q&amp;A)
+      </div>
+        <div class="audit-point" style="background: rgba(11, 15, 25, 0.6); border: 1px solid var(--border-color); border-left: 3px solid #3b82f6; padding: 14px 16px; border-radius: 6px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+            <strong style="color: #93c5fd; font-size: 13px;">Raimo Lenschow (Barclays)</strong>
+            <span class="badge badge-blue">Atlas Growth Deceleration (~29% Q3 to ~26% Q4 Guide)</span>
+          </div>
+          <p style="font-size: 12.5px; color: #e2e8f0; margin-bottom: 6px; line-height: 1.55;"><strong>Analyst Question:</strong> Dev and Mike, Atlas held 29% YoY growth in Q3, yet Q4 guidance embeds a deceleration to roughly 26% YoY. Is that purely conservatism and tougher year-over-year comps, or are you seeing moderation in AI consumption ramp?</p>
+          <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 0; line-height: 1.55;"><strong>Executive Answer:</strong> Mike Berry (CFO) noted that Q4 faces tougher seasonal consumption comps and less upfront Enterprise Advanced multi-year lift compared to Q4 FY26, while raising full-year FY27 Atlas growth expectations by 100 bps to ~28%. Dev Ittycheria (Interim CEO) emphasized core enterprise workloads remain healthy and Atlas Infinite consumption pricing is only just entering public preview.</p>
+        </div>
+        <div class="audit-point" style="background: rgba(11, 15, 25, 0.6); border: 1px solid var(--border-color); border-left: 3px solid #3b82f6; padding: 14px 16px; border-radius: 6px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+            <strong style="color: #93c5fd; font-size: 13px;">Sanjit Singh (Morgan Stanley)</strong>
+            <span class="badge badge-blue">$164M Firebolt Acquisition Rationale & Margin Impact</span>
+          </div>
+          <p style="font-size: 12.5px; color: #e2e8f0; margin-bottom: 6px; line-height: 1.55;"><strong>Analyst Question:</strong> Can you walk us through the strategic rationale for acquiring Firebolt for ~$164M net cash, why Q4 GAAP operating income drops back into a loss, and when customers can actually deploy real-time analytics on MongoDB?</p>
+          <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 0; line-height: 1.55;"><strong>Executive Answer:</strong> Dev Ittycheria explained that AI agents and live operational apps increasingly require sub-second, high-concurrency analytical queries alongside OLTP data without fragile ETL pipelines. Firebolt runs natively in sync with MongoDB using open formats (including Apache Iceberg) and rolls out to customers in Q1 FY28. Berry confirmed Firebolt adds modest R&D/integration opex and minimal FY27 revenue.</p>
+        </div>
+        <div class="audit-point" style="background: rgba(11, 15, 25, 0.6); border: 1px solid var(--border-color); border-left: 3px solid #3b82f6; padding: 14px 16px; border-radius: 6px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+            <strong style="color: #93c5fd; font-size: 13px;">Brad Reback (Stifel)</strong>
+            <span class="badge badge-blue">CEO Transition & MongoDB 9.0 / Agentic Architecture</span>
+          </div>
+          <p style="font-size: 12.5px; color: #e2e8f0; margin-bottom: 6px; line-height: 1.55;"><strong>Analyst Question:</strong> Dev, as Interim CEO following the recent leadership transition, what is the Board's timeline for a permanent CEO, and how quickly is Atlas Agent Engine driving incremental consumption?</p>
+          <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 0; line-height: 1.55;"><strong>Executive Answer:</strong> Dev Ittycheria reiterated that MongoDB's strategy is firing on all cylinders—MongoDB 9.0 delivers up to 2x higher throughput, FedRAMP High opens federal workloads, and Atlas Agent Engine unifies Voyage AI retrieval with MCP/A2A agent memory—while the CEO search continues deliberately without disrupting go-to-market execution.</p>
+        </div>
+    </section>
+
+    <!-- ROW 5: PEER GROUP VALUATION BENCHMARK -->
+    <section class="card" id="sec-comps" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 5: Data Infrastructure &amp; Cloud Software Peer Comps (Re-Anchored to AH Price: $303.92)</div>
+        <span class="badge badge-purple">POST-PRINT VALUATION MATRIX</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Company Name</th>
+              <th>Ticker</th>
+              <th>Share Price</th>
+              <th>Market Cap ($B)</th>
+              <th>Forward P/E</th>
+              <th>EV / Sales (TTM)</th>
+              <th>Rev Growth (YoY)</th>
+              <th>Gross Margin</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: rgba(59, 130, 246, 0.08); font-weight: 700;">
+              <td><span class="tip" title="MongoDB, Inc. (Subject)" data-tip="MDB at $303.92 AH (-9.55%) trades at ~$24.48B market cap (~7.6x EV/Sales and ~45.6x FY27E Non-GAAP EPS of $6.66)—compressing toward historical trough EV/Sales multiples.">MongoDB, Inc. (Post-Print AH)</span></td>
+              <td>MDB</td>
+              <td style="color: #f87171;">$303.92</td>
+              <td style="color: #60a5fa;">$24.48B</td>
+              <td>45.6x</td>
+              <td>7.6x</td>
+              <td style="color: #34d399;">+24.4%</td>
+              <td>74.6%</td>
+            </tr>
+            <tr>
+              <td>Snowflake Inc.</td>
+              <td>SNOW</td>
+              <td>$298.40</td>
+              <td>$100.49B</td>
+              <td>92.2x</td>
+              <td>18.0x</td>
+              <td>+35.1%</td>
+              <td>67.0%</td>
+            </tr>
+            <tr>
+              <td>Datadog, Inc.</td>
+              <td>DDOG</td>
+              <td>$173.20</td>
+              <td>$59.22B</td>
+              <td>51.4x</td>
+              <td>13.1x</td>
+              <td>+35.2%</td>
+              <td>79.6%</td>
+            </tr>
+            <tr>
+              <td>Elastic N.V.</td>
+              <td>ESTC</td>
+              <td>$83.90</td>
+              <td>$8.81B</td>
+              <td>20.9x</td>
+              <td>4.3x</td>
+              <td>+17.1%</td>
+              <td>75.6%</td>
+            </tr>
+            <tr>
+              <td>Dynatrace, Inc.</td>
+              <td>DT</td>
+              <td>$43.80</td>
+              <td>$13.16B</td>
+              <td>21.4x</td>
+              <td>6.0x</td>
+              <td>+17.4%</td>
+              <td>81.3%</td>
+            </tr>
+            <tr>
+              <td>Oracle Corporation</td>
+              <td>ORCL</td>
+              <td>$124.60</td>
+              <td>$343.77B</td>
+              <td>10.0x</td>
+              <td>6.4x</td>
+              <td>+29.6%</td>
+              <td>64.0%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size: 12px; color: var(--text-muted); margin-top: 10px; line-height: 1.5;">
+        <strong>Valuation Takeaway:</strong> At $303.92 AH (-9.55%), MDB's EV/Sales compresses to ~7.6x—less than half Snowflake (18.0x) and a ~42% discount to Datadog (13.1x)—while generating $504M in 9M FCF and +55% YoY RPO growth, positioning the stock for a strong value-growth floor around $285–$300.
+      </div>
+    </section>
+
+    <!-- ROW 6: 4-PILLAR POST-EARNINGS SENTIMENT -->
+    <section class="card" id="sec-sentiment" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 6: Multi-Source 4-Pillar Post-Print Sentiment &amp; Social Pulse</div>
+        <span class="badge badge-warn">Beat-and-Raise Sold: Atlas 26% Q4 Guide, Firebolt Cash Deal & Q4 GAAP Loss Swing Drive -9.55% Drop</span>
+      </div>
+      <div class="sentiment-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 16px;">
+        <div style="background: rgba(255,255,255,0.03); padding: 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Institutional Positioning</div>
+          <div style="font-size: 20px; font-weight: 800; color: #fbbf24; margin: 4px 0;">56 / 100</div>
+          <div class="sentiment-meter-bar" style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-top: 6px;">
+            <div style="width: 56%; height: 100%; background: #f59e0b;"></div>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px;">High-multiple profit-taking on 26% Q4 Atlas guide &amp; Q4 GAAP loss swing.</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.03); padding: 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Retail Trader Pulse</div>
+          <div style="font-size: 20px; font-weight: 800; color: #f87171; margin: 4px 0;">45 / 100</div>
+          <div class="sentiment-meter-bar" style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-top: 6px;">
+            <div style="width: 45%; height: 100%; background: #ef4444;"></div>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px;">Reddit r/investing flagged $175.5M Q4 SBC &amp; Firebolt cash dilution; rotated to GTLB.</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.03); padding: 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Options IV Crush &amp; Skew</div>
+          <div style="font-size: 20px; font-weight: 800; color: #a855f7; margin: 4px 0;">71 / 100</div>
+          <div class="sentiment-meter-bar" style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-top: 6px;">
+            <div style="width: 71%; height: 100%; background: #a855f7;"></div>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px;">-9.55% AH drop remained inside ±16.17% ($53.02) ATM straddle band.</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.03); padding: 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Sell-Side Revision Tone</div>
+          <div style="font-size: 20px; font-weight: 800; color: #34d399; margin: 4px 0;">78 / 100</div>
+          <div class="sentiment-meter-bar" style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-top: 6px;">
+            <div style="width: 78%; height: 100%; background: #10b981;"></div>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px;">38 analysts maintain Buy ($445 mean PT) as FY27 EPS &amp; RPO beat expectations.</div>
+        </div>
+      </div>
+      <div class="audit-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+        <div style="background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
+          <div style="font-weight: 700; font-size: 12.5px; color: #93c5fd; margin-bottom: 6px;">Retail &amp; FinTwit / Reddit Chatter (Skeptical on GAAP Loss Swing & Valuation Multiple)</div>
+          <ul style="font-size: 12px; color: #cbd5e1; padding-left: 16px; margin: 0; line-height: 1.55;">
+            <li>Reddit r/investing and r/stocks threads dissected the 8-K, flagging Q4 guidance swinging back to a GAAP operating loss ($(9.7)M-$(5.7)M) on $175.5M quarterly SBC despite Q3's +$34.15M GAAP profit.</li>
+            <li>FinTwit and Stocktwits traders debated the $164M Firebolt cash acquisition—bulls praised OLTP+OLAP convergence, while bears saw M&A defensive spend against Snowflake/Databricks.</li>
+            <li>Retail momentum rotated out of MDB (-9.55% AH to $303.92) into GTLB (+28.40% AH) as traders favored accelerating Net ARR over moderating Atlas growth.</li>
+          </ul>
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">
+          <div style="font-weight: 700; font-size: 12.5px; color: #c4b5fd; margin-bottom: 6px;">Institutional &amp; Sell-Side Positioning (High-Multiple Profit-Taking at 42x Forward P/E)</div>
+          <ul style="font-size: 12px; color: #cbd5e1; padding-left: 16px; margin: 0; line-height: 1.55;">
+            <li>Institutional desks appreciated the +$19.95M Q3 revenue beat ($781.70M) and +55% YoY RPO surge ($1.54B), plus $125M share buybacks.</li>
+            <li>However, with MDB trading at >42x forward earnings into the print, guiding Q4 Atlas growth down to ~26% YoY (from 29%) failed to clear the buy-side re-acceleration bar.</li>
+            <li>1-week ATM straddles priced ±16.17% ($53.02), so the -9.55% AH drop remained comfortably inside implied volatility bands.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 7: HEDGE FUND PM TRADE EXECUTION MATRIX -->
+    <section class="card" id="sec-trade" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 7: T+1 Hedge Fund PM Trade Execution Playbook (Anchored to $303.92 AH)</div>
+        <span class="badge badge-purple">OPTIONS &amp; TACTICAL STRATEGY</span>
+      </div>
+      <div class="scenario-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+        <div class="scenario-bull" style="background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 16px;">
+          <div style="font-size: 13px; font-weight: 700; color: #34d399; margin-bottom: 6px;">Bull Case Target: $385.00 (+26.7%)</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Target Range: $365.00 - $410.00</div>
+          <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 12px;">
+            Long-only funds absorb the post-print flush near $300 as +55% YoY RPO ($1.54B), $1.27B buyback firepower, MongoDB 9.0, and Q1 FY28 Firebolt real-time analytics launch drive Atlas re-acceleration back above 28%+.
+          </p>
+          <div class="trade-structure" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px; font-size: 12px; border-left: 3px solid #10b981;">
+            <strong>Options Structure:</strong> Buy Mar 2027 $310 / $380 Bull Call Spread, partially financed by selling $270 Cash-Secured Puts.
+          </div>
+        </div>
+        <div class="scenario-base" style="background: rgba(59, 130, 246, 0.04); border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 8px; padding: 16px;">
+          <div style="font-size: 13px; font-weight: 700; color: #60a5fa; margin-bottom: 6px;">Base Case Anchor: $312.00 (+2.7%)</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Target Range: $290.00 - $335.00</div>
+          <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 12px;">
+            MDB stabilizes in a $290–$330 digestion band as buybacks support $300 while investors await permanent CEO naming and proof that Atlas stabilizes above 26% YoY in Q4.
+          </p>
+          <div class="trade-structure" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px; font-size: 12px; border-left: 3px solid #3b82f6;">
+            <strong>Options Structure:</strong> Sell Jan 2027 $280 / $345 Iron Condor or Short Strangle to harvest residual post-earnings volatility crush.
+          </div>
+        </div>
+        <div class="scenario-bear" style="background: rgba(239, 68, 68, 0.04); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 8px; padding: 16px;">
+          <div style="font-size: 13px; font-weight: 700; color: #f87171; margin-bottom: 6px;">Bear Case Target: $255.00 (-16.1%)</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Target Range: $240.00 - $275.00</div>
+          <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 12px;">
+            Postgres/Snowflake competitive encroachment and Firebolt integration drag push Atlas growth below 25% YoY while $175.5M quarterly SBC compresses multiple toward 6x EV/Sales.
+          </p>
+          <div class="trade-structure" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px; font-size: 12px; border-left: 3px solid #ef4444;">
+            <strong>Options Structure:</strong> Collar existing equity with Jan 2027 $290 Protective Puts financed by selling $345 Covered Calls.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 8: SEC CITATIONS & AUDIT LEDGER FOOTER -->
+    <footer style="padding: 16px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 11.5px; color: var(--text-muted); line-height: 1.6;">
+      <div><strong>Filing Ledger &amp; Source Attributions:</strong> SEC Form 8-K filed December 1, 2026 (Item 2.02 Results of Operations and Financial Condition, Exhibit 99.1 Press Release for Q3 FY27 ended October 31, 2026) and Form 10-Q. All GAAP P&amp;L, Cash Flow ($173.71M OCF, $3.42M CapEx, $1.09M Finance Leases, $117.95M SBC, $169.20M FCF), Non-GAAP reconciliations, RPO ($1,539.4M), Firebolt M&amp;A ($164M net cash), and Q4/FY27 guidance sourced directly from Exhibit 99.1. Regular close ($336.00) and 6:00 PM PST after-hours quote ($303.92) cross-validated across Yahoo Finance &amp; Google Finance.</div>
+      <div style="margin-top: 4px;">Zero-Hallucination T+0 Pipeline Standard: All 5-quarter financials, beat/miss deltas, options-implied moves, and forensic cash flow bridge figures are immutable deterministic ground truth from <code>ground_truth/MDB_2026-12-01_post_truth.json</code>.</div>
+    </footer>
+
+  </div>
+</body>
+</html>
