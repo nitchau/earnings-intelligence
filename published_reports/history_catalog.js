@@ -17,13 +17,13 @@ window.EARNINGS_HISTORY_CATALOG = {
   "AI": [
     {
       "date": "2026-12-02",
-      "quarter": "Q2 FY2027",
+      "quarter": "Q4 2026",
       "date_display": "Dec 2, 2026",
       "t1": "AI_T1_2026-12-02.html",
-      "t0": null,
-      "verdict": null,
-      "post_move_pct": null,
-      "rev_actual_m": null,
+      "t0": "AI_T0_POST_2026-12-02.html",
+      "verdict": "HEADLINE BEAT / GUIDANCE RESET",
+      "post_move_pct": -18.32,
+      "rev_actual_m": 53.24,
       "rev_consensus_m": 53.17,
       "currency": "$"
     }
