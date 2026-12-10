@@ -84,6 +84,20 @@ window.EARNINGS_HISTORY_CATALOG = {
       "currency": "$"
     }
   ],
+  "AVGO": [
+    {
+      "date": "2026-12-09",
+      "quarter": "Q4 2026",
+      "date_display": "Dec 9, 2026",
+      "t1": "AVGO_T1_2026-12-09.html",
+      "t0": "AVGO_T0_POST_2026-12-09.html",
+      "verdict": "CLEAN BEAT & RAISE",
+      "post_move_pct": 2.73,
+      "rev_actual_m": 35442.0,
+      "rev_consensus_m": 34892.39,
+      "currency": "$"
+    }
+  ],
   "CBRS": [
     {
       "date": "2026-11-12",
@@ -95,6 +109,20 @@ window.EARNINGS_HISTORY_CATALOG = {
       "post_move_pct": 18.34,
       "rev_actual_m": 210.81,
       "rev_consensus_m": 214.7,
+      "currency": "$"
+    }
+  ],
+  "CIEN": [
+    {
+      "date": "2026-12-10",
+      "quarter": "Q4 FY2026",
+      "date_display": "Dec 10, 2026",
+      "t1": "CIEN_T1_2026-12-10.html",
+      "t0": null,
+      "verdict": null,
+      "post_move_pct": null,
+      "rev_actual_m": null,
+      "rev_consensus_m": 1760.25,
       "currency": "$"
     }
   ],
