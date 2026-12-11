@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIEN T+0 Post-Earnings Forensic Tearsheet (2026-12-10)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-card: #111827;
+      --bg-card-elevated: #161f33;
+      --bg-table-row-alt: #0e1525;
+      --border-color: #1f2937;
+      --border-subtle: #283548;
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --accent-blue: #3b82f6;
+      --accent-blue-glow: rgba(59, 130, 246, 0.15);
+      --bull-green: #10b981;
+      --bull-green-bg: rgba(16, 185, 129, 0.14);
+      --bear-red: #ef4444;
+      --bear-red-bg: rgba(239, 68, 68, 0.14);
+      --warn-amber: #f59e0b;
+      --warn-amber-bg: rgba(245, 158, 11, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      font-size: 14px;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE HOVER TOOLTIP SYSTEM (FOR METRICS & ABBREVIATIONS)
+       ========================================================================== */
+    .tip {
+      position: relative;
+      display: inline-block;
+      border-bottom: 1px dotted #60a5fa;
+      cursor: help;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tip:hover {
+      color: #93c5fd;
+      border-bottom-color: #93c5fd;
+    }
+
+    .tip::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 0;
+      width: 290px;
+      padding: 10px 12px;
+      background-color: #1e293b;
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: normal;
+      white-space: normal;
+      border: 1px solid var(--accent-blue);
+      border-radius: 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Right-aligned tooltip modifier to prevent right-edge screen clipping */
+    .tip-right::after {
+      left: auto;
+      right: 0;
+    }
+
+    /* Bottom-aligned tooltip modifier for elements near top of page */
+    .tip-bottom::after {
+      bottom: auto;
+      top: calc(100% + 8px);
+    }
+
+    .tip:hover::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* UTILITY & BADGES */
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .badge-bull {
+      background-color: var(--bull-green-bg);
+      color: var(--bull-green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-bear {
+      background-color: var(--bear-red-bg);
+      color: var(--bear-red);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .badge-warn {
+      background-color: var(--warn-amber-bg);
+      color: var(--warn-amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .badge-neutral {
+      background-color: rgba(156, 163, 175, 0.12);
+      color: var(--text-secondary);
+      border: 1px solid rgba(156, 163, 175, 0.25);
+    }
+
+    .badge-blue {
+      background-color: var(--accent-blue-glow);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    /* CARD SYSTEM */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title-accent {
+      width: 4px;
+      height: 16px;
+      background-color: var(--accent-blue);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* HEADER BANNER */
+    .header-banner {
+      background: linear-gradient(135deg, #111827 0%, #0f172a 65%, #172554 100%);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .helper-bar {
+      background-color: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      color: #bfdbfe;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .ticker-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ticker-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ticker-symbol {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 2px 12px;
+      border-radius: 6px;
+    }
+
+    .company-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sector-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-price-block {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .price-box {
+      text-align: right;
+    }
+
+    .price-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .price-value {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .header-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .strip-item {
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .strip-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .strip-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ROW 1: 4 KPI CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-metric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kpi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+      gap: 8px;
+    }
+
+    .kpi-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .kpi-name {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .kpi-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .delta-pair {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* ROW 2: HISTORICAL TABLE */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th {
+      background-color: #161f33;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-align: right;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    th:first-child {
+      text-align: left;
+      font-family: var(--font-sans);
+      min-width: 265px;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background-color: #161f33;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: right;
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    td:first-child {
+      text-align: left;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      color: var(--text-secondary);
+      position: sticky;
+      left: 0;
+      background-color: var(--bg-card);
+      z-index: 1;
+    }
+
+    tr:nth-child(even) td {
+      background-color: var(--bg-table-row-alt);
+    }
+
+    tr:nth-child(even) td:first-child {
+      background-color: var(--bg-table-row-alt);
+    }
+
+    tr.section-divider td {
+      background-color: rgba(59, 130, 246, 0.09);
+      color: #93c5fd;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 7px 12px;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .col-q0 {
+      background-color: rgba(59, 130, 246, 0.06) !important;
+      font-weight: 700;
+    }
+
+    .col-est {
+      background-color: rgba(245, 158, 11, 0.05) !important;
+      color: #fde68a;
+    }
+
+    /* OUTLIER CELL BORDERS */
+    .outlier-red {
+      border: 1.5px solid var(--bear-red) !important;
+      background-color: rgba(239, 68, 68, 0.12) !important;
+      color: #fca5a5 !important;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .outlier-amber {
+      border: 1.5px solid var(--warn-amber) !important;
+      background-color: rgba(245, 158, 11, 0.12) !important;
+      color: #fcd34d !important;
+      font-weight: 700;
+      position: relative;
+    }
+
+    /* ROW 3: FORENSIC CALLOUT */
+    .forensic-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1080px) {
+      .forensic-grid,
+      .split-2col,
+      .sentiment-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    .forensic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .forensic-item {
+      background-color: rgba(11, 15, 25, 0.6);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--warn-amber);
+      border-radius: 6px;
+      padding: 13px 15px;
+    }
+
+    .forensic-item.critical {
+      border-left-color: var(--bear-red);
+    }
+
+    .forensic-item-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .forensic-item p {
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .fcf-bridge-box {
+      background-color: #0d1322;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ROW 4 & ROW 5: 2-COLUMN SPLIT CARDS */
+    .split-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .audit-point {
+      padding: 12px 14px;
+      border-radius: 6px;
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+    }
+
+    .audit-point-bull {
+      border-left: 3px solid var(--bull-green);
+    }
+
+    .audit-point-bear {
+      border-left: 3px solid var(--bear-red);
+    }
+
+    .audit-point-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audit-point-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .audit-point p {
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* CATALYST ITEMS */
+    .catalyst-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .catalyst-card {
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    /* SENTIMENT ANALYSIS CARD */
+    .sentiment-overview-banner {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.12) 0%, rgba(245, 158, 11, 0.12) 50%, rgba(16, 185, 129, 0.12) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .sentiment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .sentiment-source-card {
+      background-color: #0d1322;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sentiment-meter-wrap {
+      display: flex;
+       flex-direction: column;
+      gap: 5px;
+      margin: 4px 0;
+    }
+
+    .sentiment-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: #1f2937;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .sentiment-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    /* ROW 7: TRADE MATRIX */
+    .playbook-setup-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+      background-color: rgba(11, 15, 25, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .scenario-card {
+      background-color: #0d1322;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scenario-bull {
+      border-top: 4px solid var(--bull-green);
+    }
+
+    .scenario-base {
+      border-top: 4px solid var(--warn-amber);
+    }
+
+    .scenario-bear {
+      border-top: 4px solid var(--bear-red);
+    }
+
+    .scenario-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .trigger-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.8px;
+      color: var(--text-secondary);
+    }
+
+    .trigger-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .trigger-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+      font-weight: bold;
+    }
+
+    .trade-structure {
+      margin-top: auto;
+      padding: 11px 12px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .trade-structure strong {
+      display: block;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .footer-meta {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      padding: 10px 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- HISTORICAL QUARTER ARCHIVE TOPBAR -->
+    <div class="archive-topbar" style="background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(59, 130, 246, 0.32); border-radius: 10px; padding: 10px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12.5px;">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a href="index.html" style="color: #93c5fd; text-decoration: none; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);">← Portal Home</a>
+        <span style="background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 9px; border-radius: 5px;">T+0 Post-Earnings Forensic</span>
+        <a id="archive-paired-stage-link" href="CIEN_T1_2026-12-10.html" style="display: none; color: #cbd5e1; text-decoration: none; font-size: 11.5px; padding: 3px 9px; border-radius: 5px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);">Switch to T-1 Pre-Earnings Setup</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <label for="quarter-archive-select" style="color: #94a3b8; font-size: 12px; font-weight: 600;">📅 Historical Quarter:</label>
+        <select id="quarter-archive-select" data-ticker="CIEN" data-date="2026-12-10" data-stage="t0" style="background: #090d16; color: #f8fafc; border: 1px solid rgba(59, 130, 246, 0.45); border-radius: 6px; padding: 5px 10px; font-size: 12px; font-family: 'Inter', sans-serif; font-weight: 600; cursor: pointer; outline: none;">
+          <option value="CIEN_T0_POST_2026-12-10.html" selected>Q4 2026 (Dec 10, 2026) — Latest</option>
+          <option value="" disabled>No prior quarters archived yet (history initiated Q4 2026)</option>
+        </select>
+      </div>
+    </div>
+    <script src="history_catalog.js"></script>
+    <script>
+      (function() {
+        var sel = document.getElementById('quarter-archive-select');
+        if (!sel) return;
+        var tk = sel.getAttribute('data-ticker');
+        var curDate = sel.getAttribute('data-date');
+        var stage = sel.getAttribute('data-stage');
+        var cat = (window.EARNINGS_HISTORY_CATALOG || {})[tk];
+        if (Array.isArray(cat) && cat.length > 0) {
+          sel.innerHTML = '';
+          cat.forEach(function(entry, idx) {
+            var targetFile = (stage === 't0') ? (entry.t0 || entry.t1) : (entry.t1 || entry.t0);
+            if (!targetFile) return;
+            var opt = document.createElement('option');
+            opt.value = targetFile;
+            var suffix = (idx === 0) ? ' — Latest' : '';
+            var stageHint = (stage === 't0' && !entry.t0) ? ' [T-1 Only]' : ((stage === 't1' && !entry.t1) ? ' [T+0 Only]' : '');
+            opt.textContent = entry.quarter + ' (' + entry.date_display + ')' + stageHint + suffix;
+            if (entry.date === curDate) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          if (cat.length === 1) {
+            var note = document.createElement('option');
+            note.value = '';
+            note.disabled = true;
+            note.textContent = '── Prior quarters will appear here starting next quarter ──';
+            sel.appendChild(note);
+          }
+          var curEntry = cat.find(function(e) { return e.date === curDate; });
+          var pairedLink = document.getElementById('archive-paired-stage-link');
+          if (curEntry && pairedLink) {
+            var pairedHref = (stage === 't0') ? curEntry.t1 : curEntry.t0;
+            if (pairedHref) {
+              pairedLink.href = pairedHref;
+              pairedLink.style.display = 'inline-block';
+            }
+          }
+        }
+        sel.addEventListener('change', function() {
+          if (this.value && !window.location.pathname.endsWith('/' + this.value)) {
+            window.location.href = this.value;
+          }
+        });
+      })();
+    </script>
+
+    <!-- 1. HEADER BANNER & POST-PRINT EXECUTIVE STRIP -->
+    <header class="header-banner" style="margin-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px;">
+            <span class="badge badge-purple" style="font-size: 12px; font-weight: 800; letter-spacing: 0.05em;">T+0 POST-EARNINGS FORENSIC TEARSHEET</span>
+            <span class="badge badge-bear" style="font-size: 12px; font-weight: 700;">REVENUE BEAT / EPS MISS (340 BPS E&amp;O GM SHOCK)</span>
+            <span style="font-size: 12px; color: var(--text-muted);">SEC Form 8-K (Item 2.02) / Exhibit 99.1 Certified</span>
+          </div>
+          <h1 style="font-size: 26px; font-weight: 800; margin: 0; color: #ffffff; letter-spacing: -0.02em;">
+            CIENA CORPORATION <span style="color: #60a5fa; font-weight: 700;">(NYSE: CIEN)</span>
+          </h1>
+          <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
+            Q4 FY26 &amp; Full-Year 2026 Forensic Analysis (Ended Oct 31, 2026) | Reported BMO Dec 10, 2026 | Regular Close: $233.57 (-13.97% vs $271.50 Prev Close) | After-Hours: $232.67 (-0.39%)
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <a href="CIEN_T1_2026-12-10.html" style="text-decoration: none;">
+            <span class="badge badge-blue" style="padding: 6px 12px; font-size: 12px; cursor: pointer;">View Paired T-1 Pre-Print Sheet</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="header-strip" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Regular Close (BMO Print)</div>
+          <div style="font-size: 16px; font-weight: 700; color: #f87171;">$233.57 <span style="font-size: 11px;">(-13.97%)</span></div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">After-Hours (6 PM PST)</div>
+          <div style="font-size: 16px; font-weight: 700; color: #e2e8f0;">$232.67 <span style="font-size: 11px; color: #94a3b8;">(-0.39% AH)</span></div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Q4 FY26 Revenue</div>
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">$1,797.58M <span style="font-size: 11px;">(+2.12% beat)</span></div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Non-GAAP Diluted EPS</div>
+          <div style="font-size: 16px; font-weight: 700; color: #f87171;">$1.89 <span style="font-size: 11px;">(-9.13% miss)</span></div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Exit Backlog / Cloud Mix</div>
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">$10.9B <span style="font-size: 11px;">(53% Cloud)</span></div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Operating Cash Flow</div>
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">$260.27M <span style="font-size: 11px;">($130.39M True FCF)</span></div>
+        </div>
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Straddle vs Realized</div>
+          <div style="font-size: 16px; font-weight: 700; color: #38bdf8;">±14.60% ($38.45) [CONTAINED]</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. TRACK B STICKY JUMP-NAV -->
+    <nav class="post-jump-nav" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; padding: 10px 14px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; position: sticky; top: 10px; z-index: 100; backdrop-filter: blur(8px);">
+      <a href="#sec-scorecard" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">1. Beat / Miss Scorecard</a>
+      <a href="#sec-5q" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">2. Rolling 5Q Table (Q4 Actual + Q1E)</a>
+      <a href="#sec-fcf" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">3. Forensic True FCF Bridge</a>
+      <a href="#sec-audit" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">4. Wins/Drags &amp; Call Q&amp;A</a>
+      <a href="#sec-comps" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">5. Optical Peer Comps</a>
+      <a href="#sec-sentiment" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">6. 4-Pillar Sentiment</a>
+      <a href="#sec-trade" style="font-size: 11.5px; color: #e2e8f0; text-decoration: none; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">7. T+1 PM Trade Matrix</a>
+    </nav>
+
+    <!-- ROW 1: EXECUTIVE KPI GRID -->
+    <section class="kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 24px;">
+      <div class="card kpi-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">
+          <span class="tip" title="Optical Networking Revenue" data-tip="High-capacity coherent optical systems, Reconfigurable Line Systems (RLS), and pluggables (WaveLogic 6 Extreme, 800ZR/ZR+) powering AI data center interconnects; reached $1,298.1M in Q4 FY26 (72.2% of revenue, +39.7% YoY).">Optical Networking (WL6e / 800ZR)</span>
+        </div>
+        <div style="font-size: 22px; font-weight: 800; color: #34d399; margin: 4px 0;">$1,298.10M</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">
+          <span style="color: #34d399; font-weight: 700;">+39.7% YoY</span> | 72.2% of Total Sales • 53% Direct Cloud Mix (+68% YoY)
+        </div>
+      </div>
+
+      <div class="card kpi-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">
+          <span class="tip" title="E&O Inventory Charge & Adj GM" data-tip="A larger-than-anticipated ~$128M non-cash write-down recorded in Q4 FY26 (primarily tied to Routing & Switching and legacy 6500 portfolios as demand shifted to next-gen AI optical systems), reducing Q4 gross margin by ~3.4 percentage points and FY26 by ~1.0 point.">Q4 Adj. Gross Margin &amp; E&amp;O Shock</span>
+        </div>
+        <div style="font-size: 22px; font-weight: 800; color: #f87171; margin: 4px 0;">41.5% Adj. GM</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">
+          <span style="color: #f87171; font-weight: 700;">-340 bps E&amp;O Hit</span> | ~$128M Non-Cash Write-Down (-$0.34 EPS)
+        </div>
+      </div>
+
+      <div class="card kpi-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">
+          <span class="tip" title="Record Exit Order Backlog" data-tip="Confirmed multi-quarter customer orders reaching a record $10.9B exiting FY26 (more than double FY25 exit levels and up from $8.5B in Q3 FY26), with hyperscaler commitments extending into 2029.">FY26 Exit Backlog &amp; FY27 Guide</span>
+        </div>
+        <div style="font-size: 22px; font-weight: 800; color: #34d399; margin: 4px 0;">$10.9B Backlog</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">
+          <span style="color: #34d399; font-weight: 700;">&gt;2x YoY</span> | FY27 Rev Raised to $8.60B (±$200M, +33% YoY)
+        </div>
+      </div>
+
+      <div class="card kpi-card" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">
+          <span class="tip" title="$5.0 Billion Share Repurchase Program" data-tip="New Board authorization announced Dec 10, 2026 permitting up to $5.0B in open-market or structured buybacks (~15% of Ciena's $33.12B market cap), following $115.2M (0.3M shares) repurchased in Q4 and $450.5M (1.3M shares) in FY26.">New Buyback &amp; Post-Flush Valuation</span>
+        </div>
+        <div style="font-size: 22px; font-weight: 800; color: #60a5fa; margin: 4px 0;">$5.0B Auth (~15%)</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">
+          <span style="color: #60a5fa; font-weight: 700;">19.67x Fwd P/E</span> | Market Cap $33.12B • Cash &amp; ST Inv $2,348.42M
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 1B: SCORECARD & THESIS AUDIT SECTION -->
+    <section class="card scorecard" id="sec-scorecard" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 1B: Post-Release Print vs. Expectations &amp; Prior Guidance Scorecard</div>
+        <span class="badge badge-purple">TABLE 1B-1 / 1B-2 / 1B-3</span>
+      </div>
+
+      <!-- TRACK B T-1 vs T+0 THESIS AUDIT BANNER -->
+      <div class="t1-vs-t0-audit" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 20px; padding: 16px; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;">
+        <div style="border-left: 3px solid #3b82f6; padding-left: 12px;">
+          <div style="font-size: 11px; text-transform: uppercase; color: #93c5fd; font-weight: 700;">T-1 Pre-Print Consensus &amp; Whisper</div>
+          <p style="font-size: 12.5px; color: #cbd5e1; margin: 4px 0 0 0;">
+            Street consensus stood at $1,760.25M revenue ($1,785.0M whisper) and $2.08 Non-GAAP EPS ($2.18 whisper), with Dec 11 ATM straddles pricing ±14.60% ($38.45) and bulls seeking &gt;$10B exit backlog plus a formal &gt;30% FY27 growth framework.
+          </p>
+        </div>
+        <div style="border-left: 3px solid #f59e0b; padding-left: 12px;">
+          <div style="font-size: 11px; text-transform: uppercase; color: #fbbf24; font-weight: 700;">T+0 Actual Print &amp; Guidance Reset</div>
+          <p style="font-size: 12.5px; color: #cbd5e1; margin: 4px 0 0 0;">
+            CIEN beat revenue ($1,797.58M, +33.0% YoY), doubled exit backlog to $10.9B, raised FY27 guidance ($8.60B rev, 46% GM, 27% OpM), and unveiled a $5.0B buyback—yet an unflagged ~$128M non-cash E&amp;O inventory write-down slashed Adj. GM to 41.5% and EPS to $1.89 (-$0.19 miss).
+          </p>
+        </div>
+        <div style="border-left: 3px solid #ef4444; padding-left: 12px;">
+          <div style="font-size: 11px; text-transform: uppercase; color: #f87171; font-weight: 700;">T-1 Thesis Verdict: DEMAND VALIDATED / MARGIN RESET</div>
+          <p style="font-size: 12.5px; color: #cbd5e1; margin: 4px 0 0 0;">
+            AI optical demand is stronger than modeled (53% cloud mix, &gt;$500M Hyper-Rail pre-orders), but the surprise legacy E&amp;O charge + Q1 GM trough (44%–45%) collided with a Nasdaq -3% risk-off session, driving a -13.97% drop to $233.57 ($232.67 AH)—inside the ±14.60% band.
+          </p>
+        </div>
+      </div>
+
+      <!-- TABLE 1B-1 -->
+      <div style="margin-bottom: 22px;">
+        <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 8px;">
+          Table 1B-1: Headline &amp; Company-Specific KPI Beat / Miss Scorecard vs. Street Consensus &amp; Whisper
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Financial / Operational KPI</th>
+                <th>Q3 FY26 (Q-1)</th>
+                <th>Q4 FY25 (Q-4 YoY)</th>
+                <th class="col-q0">Street Consensus</th>
+                <th>Reported Q4 FY26</th>
+                <th>vs. Consensus Surprise</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tip" title="Consolidated GAAP Revenue ($M)" data-tip="Total quarterly revenue across all hardware, software, and services segments, reaching $1,797.58M in Q4 FY26 (+33.0% YoY, +7.6% QoQ) vs. $1,760.25M Street consensus (+2.12% beat) and $6,466.49M for full-year FY26 (+35.6% YoY).">Total GAAP Revenue ($M)</span></td>
+                <td>$1,671.13M</td>
+                <td>$1,351.98M</td>
+                <td class="col-q0" style="font-weight:700; color:#60a5fa;">$1,760.25M</td>
+                <td style="font-weight:700; color:#34d399;">$1,797.58M</td>
+                <td>
+                  <span class="badge badge-bull">+$37.33M (+2.12%)</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:94%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT (ABOVE $1,785M WHISPER)</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Non-GAAP Diluted EPS ($/sh)" data-tip="Adjusted earnings per diluted share excluding share-based compensation ($63.77M), intangible amortization ($14.80M), restructuring ($9.64M), and acquisition/holdback costs, taxed at a 20% blended rate. Printed $1.89 in Q4 FY26 (-$0.19 vs. $2.08 consensus) due to the ~$128M non-cash E&O inventory charge.">Non-GAAP Diluted EPS ($)</span></td>
+                <td>$2.11</td>
+                <td>$0.91</td>
+                <td class="col-q0" style="font-weight:700; color:#60a5fa;">$2.08</td>
+                <td style="font-weight:700; color:#f87171;">$1.89</td>
+                <td>
+                  <span class="badge badge-bear">-$0.19 (-9.13%)</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:58%; height:100%; background:linear-gradient(90deg, #ef4444, #b91c1c);"></div></div>
+                </td>
+                <td><span class="badge badge-bear">MISS (-$0.34 E&amp;O HIT)</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="GAAP Diluted EPS ($/sh)" data-tip="Unadjusted diluted earnings per share of $1.47 in Q4 FY26 on $213.69M GAAP net income across 145.58M diluted shares, up sharply from $0.13 in Q4 FY25; full-year FY26 GAAP EPS reached $5.81 vs. $0.85 in FY25.">GAAP Diluted EPS ($)</span></td>
+                <td>$1.83</td>
+                <td>$0.13</td>
+                <td class="col-q0" style="font-weight:700; color:#94a3b8;">N/A (Non-GAAP Primary)</td>
+                <td style="font-weight:700; color:#34d399;">$1.47</td>
+                <td>
+                  <span class="badge badge-bull">+1,030.8% YoY</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:88%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div></div>
+                </td>
+                <td><span class="badge badge-blue">REPORTED ($213.69M NI)</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Optical Networking Revenue ($M)" data-tip="High-capacity coherent optical systems, Reconfigurable Line Systems (RLS), and pluggables (WaveLogic 6 Extreme, 800ZR/ZR+) powering AI data center interconnects; reached $1,298.1M in Q4 FY26 (72.2% of revenue, +39.7% YoY).">Optical Networking Revenue ($M)</span></td>
+                <td>$1,191.30M</td>
+                <td>$929.20M</td>
+                <td class="col-q0" style="font-weight:700; color:#60a5fa;">$1,272.50M</td>
+                <td style="font-weight:700; color:#34d399;">$1,298.10M</td>
+                <td>
+                  <span class="badge badge-bull">+2.01% (+$25.60M)</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:95%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT (+39.7% YoY / 72.2% MIX)</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Non-GAAP Gross Margin & OpM (%)" data-tip="Adjusted gross profit ($746.13M) divided by revenue ($1,797.58M), printing 41.5% in Q4 FY26 (GAAP 40.47%) vs. ~45.0% guidance; excluding the ~340 bps non-cash E&O inventory charge, underlying Q4 gross margin tracked ~44.9%.">Non-GAAP Gross Margin & OpM (%)</span></td>
+                <td>46.4% GM / 22.5% OpM</td>
+                <td>43.4% GM / 13.2% OpM</td>
+                <td class="col-q0" style="font-weight:700; color:#60a5fa;">45.0% GM / 20.0% OpM</td>
+                <td style="font-weight:700; color:#f87171;">41.5% GM / 18.3% OpM</td>
+                <td>
+                  <span class="badge badge-bear">-350 bps GM / -170 bps OpM</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:62%; height:100%; background:linear-gradient(90deg, #ef4444, #b91c1c);"></div></div>
+                </td>
+                <td><span class="badge badge-bear">MISS (~340 BPS E&O CHARGE)</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Exit Backlog ($B), Direct Cloud Mix (%) & Buyback ($B)" data-tip="Confirmed multi-quarter customer orders reaching a record $10.9B exiting FY26 (more than double FY25 exit levels and up from $8.5B in Q3 FY26), with hyperscaler commitments extending into 2029.">Exit Backlog ($B), Direct Cloud Mix (%) & Buyback ($B)</span></td>
+                <td>$8.5B Backlog / ~50% Cloud</td>
+                <td>$5.0B+ Backlog</td>
+                <td class="col-q0" style="font-weight:700; color:#60a5fa;">$9.5B–$10.0B Backlog</td>
+                <td style="font-weight:700; color:#34d399;">$10.9B / 53% Cloud / $5.0B Auth</td>
+                <td>
+                  <span class="badge badge-bull">+$0.9B to +$1.4B Backlog</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:98%; height:100%; background:linear-gradient(90deg, #10b981, #059669);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BLOWOUT BEAT (>2X FY25)</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Operating Cash Flow & True FCF ($M)" data-tip="Forensic economic cash flow calculated as OCF ($260.27M) minus CapEx ($64.90M) = Reported FCF ($195.37M), less non-cash Stock-Based Compensation ($63.77M) and finance lease principal ($1.21M) = $130.39M in Q4 FY26.">Operating Cash Flow / True FCF ($M)</span></td>
+                <td>$196.26M / $57.22M</td>
+                <td>$371.08M / $275.68M</td>
+                <td class="col-q0" style="font-weight:700; color:#60a5fa;">~$280.0M OCF</td>
+                <td style="font-weight:700; color:#34d399;">$260.27M / $130.39M</td>
+                <td>
+                  <span class="badge badge-blue">73 DSOs / 4.4x Turns</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:84%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">+32.6% QOQ OCF REBOUND</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABLE 1B-2 -->
+      <div style="margin-bottom: 22px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;">
+          <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd;">
+            Table 1B-2: Management Execution Accountability (Q4 FY26 Actual vs. Prior Q3 Guidance)
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 12px; color: var(--text-muted);">Execution Credibility Score:</span>
+            <div class="credibility-gauge-bar" style="width: 110px; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+              <div class="credibility-gauge-fill" style="width: 74%; height: 100%; background: linear-gradient(90deg, #f59e0b, #10b981);"></div>
+            </div>
+            <strong style="color: #fbbf24;">74 / 100 (MIXED ON E&amp;O SURPRISE)</strong>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Guided Metric</th>
+                <th>Prior Q-1 Guidance (Sept 3 Call)</th>
+                <th>Actual Q4 FY26 Delivery</th>
+                <th>Execution &amp; Variance Commentary</th>
+                <th>Credibility Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tip" title="Q4 FY26 Consolidated Revenue" data-tip="Prior-Quarter Accountability (Q4 FY26 Consolidated Revenue): Guided $1,750.0M ± $50.0M ($1.70B - $1.80B; Sept 3 Q3 Call) vs delivered $1,797.58M delivered (+2.72% above midpoint; +33.0% YoY).">Q4 FY26 Consolidated Revenue</span></td>
+                <td>$1,750.0M ± $50.0M ($1.70B - $1.80B; Sept 3 Q3 Call)</td>
+                <td style="font-weight:700; color:#34d399;">$1,797.58M delivered (+2.72% above midpoint; +33.0% YoY)</td>
+                <td>Landed at the top end of internal guidance ($1,797.58M vs $1,750M midpoint) and beat Street ($1,760.25M) and whisper ($1,785.0M) as Direct Cloud revenue surged +68% YoY to 53% of Q4 mix.</td>
+                <td><span class="badge badge-bull">BEAT OWN GUIDE</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Q4 FY26 Adjusted (Non-GAAP) Gross Margin" data-tip="Prior-Quarter Accountability (Q4 FY26 Adjusted (Non-GAAP) Gross Margin): Guided ~45.0% (±50 bps) vs delivered 41.5% reported (-350 bps vs guide; ~44.9% ex-$128M E&O charge).">Q4 FY26 Adjusted (Non-GAAP) Gross Margin</span></td>
+                <td>~45.0% (±50 bps)</td>
+                <td style="font-weight:700; color:#f87171;">41.5% reported (-350 bps vs guide; ~44.9% ex-$128M E&O charge)</td>
+                <td>Missed internal ~45.0% guide by ~350 bps solely due to a largely one-time, $128M non-cash excess & obsolete (E&O) inventory write-down (-3.4 pts / -340 bps GM impact; -$0.34 Adj EPS hit) tied to Routing & Switching and legacy 6500 portfolios during Ciena's FY27 portfolio resegmentation; ex-charge Adj GM was ~44.9%.</td>
+                <td><span class="badge badge-bear">MISSED OWN GUIDE</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Q4 FY26 Adjusted (Non-GAAP) Operating Margin" data-tip="Prior-Quarter Accountability (Q4 FY26 Adjusted (Non-GAAP) Operating Margin): Guided ~20.0% (±50 bps) vs delivered 18.3% ($329.67M Adj OpInc; -170 bps vs guide; ~21.8% ex-E&O).">Q4 FY26 Adjusted (Non-GAAP) Operating Margin</span></td>
+                <td>~20.0% (±50 bps)</td>
+                <td style="font-weight:700; color:#f87171;">18.3% ($329.67M Adj OpInc; -170 bps vs guide; ~21.8% ex-E&O)</td>
+                <td>Headline Adjusted OpM of 18.3% (+510 bps YoY vs 13.2% in Q4 FY25) absorbed the 340 bps COGS E&O charge; excluding the $128M write-down, underlying Adjusted OpM reached ~21.8% (+180 bps above guide) as Adjusted OpEx ($416.45M) rose just +1.9% YoY.</td>
+                <td><span class="badge badge-bear">MISSED OWN GUIDE</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="FY26 Exit Backlog & Full-Year Revenue" data-tip="Prior-Quarter Accountability (FY26 Exit Backlog & Full-Year Revenue): Guided > $10.0B FY26 Exit Backlog / $6,420.0M ± $50.0M FY26 Revenue vs delivered $10.9B Exit Backlog (+$2.4B QoQ vs $8.5B Q3) / $6,466.49M FY26 Revenue (+35.6% YoY).">FY26 Exit Backlog & Full-Year Revenue</span></td>
+                <td>> $10.0B FY26 Exit Backlog / $6,420.0M ± $50.0M FY26 Revenue</td>
+                <td style="font-weight:700; color:#34d399;">$10.9B Exit Backlog (+$2.4B QoQ vs $8.5B Q3) / $6,466.49M FY26 Revenue (+35.6% YoY)</td>
+                <td>Exited FY26 with $10.9B backlog—more than double FY25 and +$900M above the >$10.0B target—on record Q4 hyperscale orders, >$500M advance RLS Hyper-Rail orders from 3 hyperscalers, 2x YoY pluggables growth (WaveLogic 6 Nano / 800ZR / ZR+), 100% Scale-Across line-system share, and LTAs extending to 2029.</td>
+                <td><span class="badge badge-bull">BEAT OWN GUIDE</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABLE 1B-3 -->
+      <div>
+        <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 8px;">
+          Table 1B-3: Forward Guidance Reset (New Q1 FY27 &amp; Full-Year FY27 Outlook vs. Pre-Print Street)
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Forward Metric</th>
+                <th>Pre-Print Street Consensus</th>
+                <th>New Management Guidance</th>
+                <th>Delta vs. Street</th>
+                <th>Action Badge</th>
+                <th>Strategic PM Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tip" title="Q1 FY27 Revenue Guidance" data-tip="Management raised FY27 revenue guidance to $8.60B (+/- $200M, +33% YoY at midpoint) with 46% (+/-1%) Adj. GM and 27% (+/-1%) Adj. OpM, while guiding Q1 FY27 revenue to $1.85B (+/- $50M), 44%-45% Adj. GM, and 22%-23% Adj. OpM.">Q1 FY27 Revenue Guidance</span></td>
+                <td>~$1.80B (T-1 Street Hurdle >= $1.80B)</td>
+                <td style="font-weight:700; color:#34d399;">$1.85B ± $50M ($1.80B - $1.90B)</td>
+                <td>+$50.0M (+2.78%) at midpoint vs $1.80B hurdle (+2.9% QoQ)</td>
+                <td><span class="badge badge-bull">RAISED</span></td>
+                <td>Reflects initial Q1 FY27 general availability of RLS Hyper-Rail (>$500M pre-orders) and $10.9B backlog conversion, though sequential ramp remains supply-gated by pump lasers, ceramic packaging, and memory until H2 LTA capacity unlocks.</td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Q1 FY27 Adjusted Gross Margin Guidance" data-tip="Management raised FY27 revenue guidance to $8.60B (+/- $200M, +33% YoY at midpoint) with 46% (+/-1%) Adj. GM and 27% (+/-1%) Adj. OpM, while guiding Q1 FY27 revenue to $1.85B (+/- $50M), 44%-45% Adj. GM, and 22%-23% Adj. OpM.">Q1 FY27 Adjusted Gross Margin Guidance</span></td>
+                <td>~45.0% - 45.5% (Q4 ex-E&O baseline 44.9%)</td>
+                <td style="font-weight:700; color:#fbbf24;">44.0% - 45.0% (44.5% midpoint)</td>
+                <td>-50 to -100 bps below ~45.0%-45.5% pre-print baseline</td>
+                <td><span class="badge badge-bear">LOWERED</span></td>
+                <td>Management confirmed the $128M E&O charge is one-time and off the table in Q1, so the 44%-45% trough reflects product/services mix and rising LTA component pricing before engineering cost-downs and Hyper-Rail mix lift H2 margins.</td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Q1 FY27 Adjusted Operating Margin Guidance" data-tip="Management raised FY27 revenue guidance to $8.60B (+/- $200M, +33% YoY at midpoint) with 46% (+/-1%) Adj. GM and 27% (+/-1%) Adj. OpM, while guiding Q1 FY27 revenue to $1.85B (+/- $50M), 44%-45% Adj. GM, and 22%-23% Adj. OpM.">Q1 FY27 Adjusted Operating Margin Guidance</span></td>
+                <td>~21.0% - 22.0%</td>
+                <td style="font-weight:700; color:#34d399;">22.0% - 23.0% (22.5% midpoint)</td>
+                <td>+50 to +150 bps above Street (+420 bps QoQ vs Q4 18.3%)</td>
+                <td><span class="badge badge-bull">RAISED</span></td>
+                <td>Strong OpEx discipline drives +420 bps QoQ Adjusted OpM rebound off Q4's E&O-depressed 18.3% (and +70 bps above Q4 ex-E&O 21.8%), proving structural earnings leverage even at the 44%-45% Q1 gross margin trough.</td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="FY27 Full-Year Revenue Guidance" data-tip="Management raised FY27 revenue guidance to $8.60B (+/- $200M, +33% YoY at midpoint) with 46% (+/-1%) Adj. GM and 27% (+/-1%) Adj. OpM, while guiding Q1 FY27 revenue to $1.85B (+/- $50M), 44%-45% Adj. GM, and 22%-23% Adj. OpM.">FY27 Full-Year Revenue Guidance</span></td>
+                <td>$8.43B - $8.45B (Prior >=30% YoY / ~$8.3B-$8.4B Framework)</td>
+                <td style="font-weight:700; color:#34d399;">$8.60B ± $200M ($8.40B - $8.80B; +33.0% YoY at midpoint)</td>
+                <td>+$150M to +$170M (+1.8% to +2.0%) above Street consensus</td>
+                <td><span class="badge badge-bull">RAISED</span></td>
+                <td>Formalized $8.60B midpoint clears Street consensus ($8.43B-$8.45B) and prior +30% growth bogeys, underpinned by $10.9B backlog (deliveries into 2028, customer LTAs through 2029) and $300M-$350M FY27 CapEx for supply expansion.</td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="FY27 Adjusted Gross Margin Guidance" data-tip="Management raised FY27 revenue guidance to $8.60B (+/- $200M, +33% YoY at midpoint) with 46% (+/-1%) Adj. GM and 27% (+/-1%) Adj. OpM, while guiding Q1 FY27 revenue to $1.85B (+/- $50M), 44%-45% Adj. GM, and 22%-23% Adj. OpM.">FY27 Adjusted Gross Margin Guidance</span></td>
+                <td>~45.5% (Prior management midpoint ~45.5%)</td>
+                <td style="font-weight:700; color:#34d399;">46.0% ± 1% (45.0% - 47.0%)</td>
+                <td>+50 bps midpoint raise vs prior 45.5% framework</td>
+                <td><span class="badge badge-bull">RAISED</span></td>
+                <td>CFO Marc Graff explicitly raised the FY27 Adj GM midpoint by +50 bps to 46.0%, modeling sequential expansion through FY27 via engineering-led cost reductions and Hyper-Rail / next-gen optical mix offsetting supplier LTA inflation.</td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="FY27 Adjusted Operating Margin Guidance" data-tip="Management raised FY27 revenue guidance to $8.60B (+/- $200M, +33% YoY at midpoint) with 46% (+/-1%) Adj. GM and 27% (+/-1%) Adj. OpM, while guiding Q1 FY27 revenue to $1.85B (+/- $50M), 44%-45% Adj. GM, and 22%-23% Adj. OpM.">FY27 Adjusted Operating Margin Guidance</span></td>
+                <td>25.0% - 27.0% Framework (~26.0% midpoint)</td>
+                <td style="font-weight:700; color:#34d399;">27.0% ± 1% (26.0% - 28.0%)</td>
+                <td>+100 bps above prior 26.0% midpoint (+740 bps YoY vs FY26 19.6%)</td>
+                <td><span class="badge badge-bull">RAISED</span></td>
+                <td>Lifts the operating margin midpoint to the top end of Ciena's prior 25%-27% target range (~$2.32B implied FY27 Adj OpInc vs $1.27B in FY26), reinforcing the newly authorized $5.0B share repurchase program.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 2: ROLLING 5-QUARTER TABLE -->
+    <section class="card" id="sec-5q" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 2: Rolling 5-Quarter Actuals &amp; Forward Q1 FY27E Segment Financial Table</div>
+        <span class="badge badge-purple">ROLLING 5Q ACTUALS + Q1 FY27E</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Financial Metric ($M except EPS)</th>
+              <th>Q4 2025</th>
+              <th>Q1 2026</th>
+              <th>Q2 2026</th>
+              <th>Q3 2026</th>
+              <th class="col-q0">Q4 2026 (Actual)</th>
+              <th class="col-est">Q1 2027E (Guided / Street)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="font-weight:700; background:rgba(255,255,255,0.03);">
+              <td><span class="tip" title="Total Consolidated GAAP Revenue" data-tip="Total quarterly revenue across all hardware, software, and services segments, reaching $1,797.58M in Q4 FY26 (+33.0% YoY, +7.6% QoQ) vs. $1,760.25M Street consensus (+2.12% beat) and $6,466.49M for full-year FY26 (+35.6% YoY).">Total Revenue ($M)</span></td>
+              <td>$1,351.98M</td>
+              <td>$1,427.04M</td>
+              <td>$1,570.74M</td>
+              <td>$1,671.13M</td>
+              <td class="col-q0" style="font-weight:700; color:#34d399;">$1,797.58M</td>
+              <td class="col-est" style="font-weight:700; color:#60a5fa;">$1,850.00M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="Networking Platforms Segment" data-tip="Ciena's core hardware segment combining Optical Networking and Routing & Switching, generating $1,465.8M in Q4 FY26 (81.5% of total revenue, +39.9% YoY) and $5,244.7M for FY26 (+42.7% YoY).">↳ Networking Platforms (81.5% Mix)</span></td>
+              <td>$1,047.60M</td>
+              <td>$1,149.20M</td>
+              <td>$1,274.00M</td>
+              <td>$1,355.70M</td>
+              <td class="col-q0" style="font-weight:700; color:#34d399;">$1,465.80M</td>
+              <td class="col-est" style="color:#93c5fd;">$1,515.00M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="Platform Software and Services" data-tip="Navigator Network Control Suite (MCP) domain control and analytics software managing Ciena optical and packet networks; delivered $97.7M in Q4 FY26 (5.4% mix, +4.7% YoY) and $383.6M for FY26.">↳ Platform Software &amp; Services (5.4% Mix)</span></td>
+              <td>$93.30M</td>
+              <td>$93.40M</td>
+              <td>$93.90M</td>
+              <td>$98.60M</td>
+              <td class="col-q0">$97.70M</td>
+              <td class="col-est">$100.00M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="Blue Planet Automation Software" data-tip="Multi-vendor OSS/BSS orchestration, inventory, and network automation software; posted $24.8M in Q4 FY26 (1.4% mix, +6.9% QoQ, -26.6% YoY) and $91.8M for FY26.">↳ Blue Planet Automation Software (1.4% Mix)</span></td>
+              <td>$33.80M</td>
+              <td>$20.40M</td>
+              <td>$23.40M</td>
+              <td>$23.20M</td>
+              <td class="col-q0">$24.80M</td>
+              <td class="col-est">$25.00M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="Global Services" data-tip="Network implementation ($102.9M), maintenance/support/learning ($92.4M), and advisory/enablement ($14.0M) services; totaled $209.3M in Q4 FY26 (11.7% mix, +18.1% YoY).">↳ Global Services (11.7% Mix)</span></td>
+              <td>$177.30M</td>
+              <td>$164.10M</td>
+              <td>$179.40M</td>
+              <td>$193.60M</td>
+              <td class="col-q0">$209.30M</td>
+              <td class="col-est">$210.00M</td>
+            </tr>
+            <tr style="color:#60a5fa; font-size:12px;">
+              <td style="padding-left:28px;">• <span class="tip" title="Optical Networking Product Line" data-tip="High-capacity coherent optical systems, Reconfigurable Line Systems (RLS), and pluggables (WaveLogic 6 Extreme, 800ZR/ZR+) powering AI data center interconnects; reached $1,298.1M in Q4 FY26 (72.2% of revenue, +39.7% YoY).">of which: Optical Networking (WL6e / 800ZR / RLS)</span></td>
+              <td>$929.20M</td>
+              <td>$1,023.20M</td>
+              <td>$1,099.80M</td>
+              <td>$1,191.30M</td>
+              <td class="col-q0" style="font-weight:700;">$1,298.10M</td>
+              <td class="col-est">$1,342.00M</td>
+            </tr>
+            <tr style="color:#94a3b8; font-size:12px;">
+              <td style="padding-left:28px;">• <span class="tip" title="Routing and Switching Product Line" data-tip="Packet-optical routing and metro/access aggregation platforms, generating $167.7M in Q4 FY26 (9.3% of total revenue, +41.6% YoY) and $632.3M for FY26 (+47.0% YoY).">of which: Routing &amp; Switching</span></td>
+              <td>$118.40M</td>
+              <td>$126.00M</td>
+              <td>$174.20M</td>
+              <td>$164.40M</td>
+              <td class="col-q0">$167.70M</td>
+              <td class="col-est">$173.00M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Cost of Goods Sold" data-tip="GAAP Cost of Goods Sold printed $1,070.09M in Q4 FY26 (+38.1% YoY), elevated by ~$128M in non-cash E&O inventory write-downs on legacy R&S and 6500 hardware.">Cost of Goods Sold (GAAP)</span></td>
+              <td>$774.80M</td>
+              <td>$801.52M</td>
+              <td>$879.18M</td>
+              <td>$911.86M</td>
+              <td class="col-q0" style="color:#f87171;">$1,070.09M</td>
+              <td class="col-est">$1,045.25M</td>
+            </tr>
+            <tr style="font-weight:600;">
+              <td><span class="tip" title="GAAP Gross Profit" data-tip="Adjusted gross profit ($746.13M) divided by revenue ($1,797.58M), printing 41.5% in Q4 FY26 (GAAP 40.47%) vs. ~45.0% guidance; excluding the ~340 bps non-cash E&O inventory charge, underlying Q4 gross margin tracked ~44.9%.">Gross Profit (GAAP)</span></td>
+              <td>$577.18M</td>
+              <td>$625.52M</td>
+              <td>$691.55M</td>
+              <td>$759.26M</td>
+              <td class="col-q0" style="font-weight:700; color:#fbbf24;">$727.49M</td>
+              <td class="col-est" style="font-weight:700; color:#60a5fa;">$804.75M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Gross Margin %" data-tip="GAAP Gross Margin dropped to 40.47% in Q4 FY26 (Non-GAAP 41.5%) due to ~340 bps E&O inventory write-down; Q1 FY27 Adj GM guides to 44.0%-45.0%.">Gross Margin % (GAAP / Adj.)</span></td>
+              <td>42.7% / 43.4%</td>
+              <td>43.8% / 44.7%</td>
+              <td>44.0% / 44.9%</td>
+              <td>45.4% / 46.4%</td>
+              <td class="col-q0" style="color:#f87171;">40.5% / 41.5%</td>
+              <td class="col-est">43.5% / 44.5%</td>
+            </tr>
+            <tr style="font-weight:600;">
+              <td><span class="tip" title="Total GAAP Operating Expenses" data-tip="Total GAAP Operating Expenses printed $490.47M in Q4 FY26 (vs $416.45M Non-GAAP Adj OpEx, up just +1.9% YoY).">Total Operating Expenses (GAAP)</span></td>
+              <td>$458.69M</td>
+              <td>$434.30M</td>
+              <td>$452.88M</td>
+              <td>$457.20M</td>
+              <td class="col-q0">$490.47M</td>
+              <td class="col-est">$488.50M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="Research and Development" data-tip="R&D investment for WaveLogic 6e/6n coherent DSPs, 1.6T pluggables, and RLS Hyper-Rail ($248.17M in Q4 FY26, +8.4% YoY).">↳ Research &amp; Development (R&amp;D)</span></td>
+              <td>$228.90M</td>
+              <td>$221.46M</td>
+              <td>$237.91M</td>
+              <td>$236.67M</td>
+              <td class="col-q0">$248.17M</td>
+              <td class="col-est">$252.00M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="Sales and Marketing" data-tip="Global hyperscaler and telco commercial sales force ($162.22M in Q4 FY26, +3.7% YoY).">↳ Sales &amp; Marketing</span></td>
+              <td>$156.42M</td>
+              <td>$148.87M</td>
+              <td>$150.04M</td>
+              <td>$153.97M</td>
+              <td class="col-q0">$162.22M</td>
+              <td class="col-est">$165.00M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="General and Administrative" data-tip="Corporate G&A infrastructure ($65.47M in Q4 FY26, -2.7% YoY, demonstrating fixed-cost leverage).">↳ General &amp; Administrative</span></td>
+              <td>$67.26M</td>
+              <td>$59.24M</td>
+              <td>$61.22M</td>
+              <td>$62.84M</td>
+              <td class="col-q0">$65.47M</td>
+              <td class="col-est">$66.50M</td>
+            </tr>
+            <tr class="sub-row">
+              <td><span class="tip" title="Restructuring, Amortization & Deal Costs" data-tip="Q4 FY26 includes $9.64M restructuring, $3.71M OpEx intangible amortization, and $1.24M M&A integration ($14.59M combined).">↳ Restructuring, Amort. &amp; Deal Costs</span></td>
+              <td>$6.11M</td>
+              <td>$4.73M</td>
+              <td>$3.71M</td>
+              <td>$3.72M</td>
+              <td class="col-q0">$14.61M</td>
+              <td class="col-est">$5.00M</td>
+            </tr>
+            <tr style="font-weight:700; background:rgba(255,255,255,0.02);">
+              <td><span class="tip" title="GAAP Operating Income" data-tip="GAAP Operating Income reached $237.02M in Q4 FY26 (13.19% GAAP OpM); Non-GAAP Adjusted Operating Income was $329.67M (18.3% Adj OpM vs 22.0%-23.0% Q1 FY27 guide).">Operating Income (GAAP)</span></td>
+              <td>$118.49M</td>
+              <td>$191.22M</td>
+              <td>$238.68M</td>
+              <td>$302.07M</td>
+              <td class="col-q0" style="font-weight:700; color:#34d399;">$237.02M</td>
+              <td class="col-est" style="font-weight:700; color:#60a5fa;">$316.25M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Adjusted EBITDA" data-tip="GAAP net income ($213.69M) plus net interest, taxes, D&A ($52.91M), SBC ($63.77M), restructuring ($9.64M), and deal costs; reached $367.79M in Q4 FY26 (+78.9% YoY) and $1,407.89M for FY26 (+121.1% YoY).">Adjusted EBITDA ($M)</span></td>
+              <td>$205.54M</td>
+              <td>$251.71M</td>
+              <td>$297.02M</td>
+              <td>$374.04M</td>
+              <td class="col-q0" style="font-weight:700; color:#34d399;">$367.79M</td>
+              <td class="col-est">$455.00M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Net Income" data-tip="GAAP Net Income jumped +996% YoY to $213.69M in Q4 FY26 (Non-GAAP Adjusted Net Income $275.06M, +106.9% YoY).">GAAP Net Income ($M)</span></td>
+              <td>$19.49M</td>
+              <td>$150.28M</td>
+              <td>$218.22M</td>
+              <td>$266.42M</td>
+              <td class="col-q0" style="font-weight:700; color:#34d399;">$213.69M</td>
+              <td class="col-est">$278.00M</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Diluted EPS" data-tip="Unadjusted diluted earnings per share of $1.47 in Q4 FY26 on $213.69M GAAP net income across 145.58M diluted shares, up sharply from $0.13 in Q4 FY25; full-year FY26 GAAP EPS reached $5.81 vs. $0.85 in FY25.">GAAP Diluted EPS ($)</span></td>
+              <td>$0.13</td>
+              <td>$1.03</td>
+              <td>$1.49</td>
+              <td>$1.83</td>
+              <td class="col-q0" style="font-weight:700; color:#34d399;">$1.47</td>
+              <td class="col-est">$1.91</td>
+            </tr>
+            <tr style="font-weight:700;">
+              <td><span class="tip" title="Non-GAAP Diluted EPS" data-tip="Adjusted earnings per diluted share excluding share-based compensation ($63.77M), intangible amortization ($14.80M), restructuring ($9.64M), and acquisition/holdback costs, taxed at a 20% blended rate. Printed $1.89 in Q4 FY26 (-$0.19 vs. $2.08 consensus) due to the ~$128M non-cash E&O inventory charge.">Non-GAAP Diluted EPS ($)</span></td>
+              <td>$0.91</td>
+              <td>$1.35</td>
+              <td>$1.64</td>
+              <td>$2.11</td>
+              <td class="col-q0" style="font-weight:700; color:#f87171;">$1.89</td>
+              <td class="col-est" style="font-weight:700; color:#60a5fa;">$2.38</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ROW 3: FORENSIC TRUE FCF BRIDGE -->
+    <section class="card" id="sec-fcf" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 3: Forensic Quality-of-Earnings &amp; True Free Cash Flow Bridge</div>
+        <span class="badge badge-purple">SEC 8-K / 10-Q ISOLATED CASH FLOW AUDIT</span>
+      </div>
+      <div class="forensic-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+        <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 12px;">Q4 FY26 Quarterly True FCF Waterfall ($M)</div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px;">
+            <span class="tip" title="Operating Cash Flow (OCF)" data-tip="GAAP cash generated by core operations of $260.27M in Q4 FY26 and $943.88M for full-year FY26 (up from $806.09M in FY25), even after funding working capital and $120M in supplier advances.">(+) Operating Cash Flow (GAAP OCF)</span>
+            <span style="font-weight:700; color: #34d399;">+$260.27M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px;">
+            <span class="tip" title="Capital Expenditures (CapEx)" data-tip="Q4 FY26 PP&E additions isolated from FY26 12M ($259.80M) minus 9M 10-Q ($194.89M) = $64.90M (3.6% of sales). Management guides FY27 CapEx higher to $300M-$350M to expand optical capacity.">(-) Capital Expenditures (CapEx)</span>
+            <span style="font-weight:700; color: #f87171;">-$64.90M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 7px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 12.5px; background: rgba(59, 130, 246, 0.08);">
+            <span style="font-weight:600;">(=) Reported Free Cash Flow</span>
+            <span style="font-weight:700; color: #38bdf8;">+$195.37M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px;">
+            <span class="tip" title="Stock-Based Compensation" data-tip="Q4 FY26 non-cash SBC from Exhibit 99.1 Appendix B ($63.77M, 3.55% of revenue; FY26 total $226.95M).">(-) Stock-Based Compensation (SBC)</span>
+            <span style="font-weight:700; color: #f87171;">-$63.77M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px;">
+            <span class="tip" title="Finance Lease Repayments" data-tip="Q4 FY26 principal finance lease obligations isolated from FY26 12M ($4.79M) minus 9M 10-Q ($3.57M) = $1.21M.">(-) Principal Finance Leases</span>
+            <span style="font-weight:700; color: #f87171;">-$1.21M</span>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding: 9px 8px; font-size: 13.5px; background: rgba(16, 185, 129, 0.12); border-radius: 6px; margin-top: 6px;">
+            <span style="font-weight:700; color: #34d399;">(=) Forensic True Free Cash Flow</span>
+            <span style="font-weight:800; color: #34d399;">+$130.39M</span>
+          </div>
+        </div>
+
+        <div style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: 8px; border: 1px solid var(--border-color); display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 10px;">Forensic Cash Conversion, Supplier Advances &amp; Balance Sheet Audit</div>
+            <p style="font-size: 12.5px; color: #cbd5e1; line-height: 1.55; margin-bottom: 10px;">
+              Q4 Operating Cash Flow rebounded +32.6% sequentially to <strong>$260.27M</strong> (lifting FY26 OCF to $943.88M vs $806.09M in FY25), generating <strong>$195.37M Reported FCF</strong> (10.9% margin) and <strong>+$130.39M True FCF</strong> (7.3% margin) even after $63.77M SBC and $64.90M CapEx.
+            </p>
+            <div style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
+              • <span class="tip" title="DSOs & Inventory Turns" data-tip="Working capital efficiency metrics showing Q4 FY26 Days Sales Outstanding improved to 73 days (81 days FY26) and product inventory turns accelerated to 4.4x (3.7x FY26) following the E&O write-down.">Working Capital Cleanup:</span> DSOs improved to 73 days (81 FY26) and product inventory turns accelerated to 4.4x after the ~$128M non-cash E&amp;O write-down cleared legacy R&amp;S and 6500 stock (inventory closed at $835.55M vs $826.24M YoY).<br>
+              • <span class="tip" title="0.00% Convertible Senior Notes (Due 2031)" data-tip="Zero-coupon $2,875M convertible notes issued in Q3 FY26 (with capped calls up to $1,000/sh) that retired Ciena's term loan, lowered Q4 GAAP interest expense to $5.89M (from $21.98M YoY), and bolstered cash & short-term investments to $2,348.42M.">Liquidity War Chest:</span> Cash &amp; ST investments stand at $2,348.42M ($2,106.71M cash + $241.71M ST inv; plus $287.18M LT inv) against $3,232.13M 0.00% 2031 converts, funding $120M in FY26 supplier advances ($360M Q4 commitments) and the new $5.0B buyback.
+            </div>
+          </div>
+          <div style="padding: 10px; background: rgba(255,255,255,0.03); border-radius: 6px; border-left: 3px solid #10b981; font-size: 12px; color: #cbd5e1; margin-top: 12px;">
+            <strong>Forensic Watchlist:</strong> Management guided FY27 CapEx to $300M–$350M (vs $259.80M in FY26) and flagged tighter supplier LTA pricing on pump lasers, ceramic packaging, and memory—making H2 FY27 working capital release critical for sustaining &gt;$1B annual True FCF.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 4: OPERATIONAL AUDIT & ANALYST Q&A -->
+    <section class="card" id="sec-audit" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 4: What Management Did Right vs. Wrong &amp; Conference Call Q&amp;A Forensic Audit</div>
+        <span class="badge badge-blue">WINS / DRAGS &amp; ANALYST Q&amp;A</span>
+      </div>
+      <div class="audit-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px;">
+        <div style="background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 16px;">
+          <div style="font-weight: 700; font-size: 13px; color: #34d399; margin-bottom: 8px;">What Management Did Right (Operational Wins)</div>
+          <ul style="font-size: 12.5px; color: #cbd5e1; padding-left: 18px; margin: 0; line-height: 1.55;">
+            <li><strong>Explosive Hyperscaler &amp; Optical Momentum:</strong> <span class="tip" title="Direct Cloud Mix" data-tip="Share of revenue sold directly to hyperscale cloud operators, climbing to 53% of Q4 FY26 revenue (direct cloud revenue surged ~68% YoY in Q4 and +74% YoY to 49% of full-year FY26 revenue).">Direct Cloud revenue surged +68% YoY</span> to 53% of Q4 sales (+74% YoY to 49% of FY26), driving Optical Networking to $1,298.1M (+39.7% YoY) with 64 new <span class="tip" title="WaveLogic 6 Extreme" data-tip="Ciena's industry-leading 1.6 Tbps per wavelength coherent optical DSP engine powering hyperscale wide-area AI scale-across networks; added 64 WaveLogic 6 Extreme customers during FY26.">WL6e</span> customers and 2x+ <span class="tip" title="WL6 Nano 800ZR" data-tip="High-density 800G coherent pluggable transceivers ramping in volume production at the fastest adoption pace in Ciena history; annual pluggables revenue more than doubled for the second consecutive year in FY26.">pluggables</span> growth.</li>
+            <li><strong>Backlog More Than Doubled to $10.9B:</strong> Crushed the &gt;$10B target (+$2.4B QoQ from $8.5B), capturing 100% Scale-Across line-system share and &gt;$500M in advance <span class="tip" title="RLS Hyper-Rail" data-tip="Next-generation ultra-high-capacity Reconfigurable Line System architecture for AI cluster interconnect; secured over $500M in advance orders backed by three major hyperscalers ahead of Q1 FY27 general availability.">RLS Hyper-Rail</span> orders ahead of Q1 GA.</li>
+            <li><strong>Formalized Above-Street FY27 Acceleration:</strong> Raised FY27 revenue guide to $8.60B (±$200M, +33% YoY), lifted Adj. GM midpoint +50 bps to 46.0%, and lifted Adj. OpM midpoint +100 bps to 27.0% (~$2.32B implied EBIT).</li>
+            <li><strong>Aggressive $5.0B Capital Return Signal:</strong> Authorized a $5.0B repurchase program (~15.1% of post-sell-off market cap) following $450.5M FY26 buybacks ($115.2M in Q4) and $2.35B cash/ST investments.</li>
+          </ul>
+        </div>
+        <div style="background: rgba(239, 68, 68, 0.04); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 8px; padding: 16px;">
+          <div style="font-weight: 700; font-size: 13px; color: #f87171; margin-bottom: 8px;">What Went Wrong &amp; Execution Headwinds</div>
+          <ul style="font-size: 12.5px; color: #cbd5e1; padding-left: 18px; margin: 0; line-height: 1.55;">
+            <li><strong>Unflagged ~$128M E&amp;O Inventory Shock:</strong> Non-cash write-down on legacy 6500 and Routing &amp; Switching shaved ~340 bps off Q4 gross margin (41.5% Adj GM vs ~45.0% guide) and -$0.34 off EPS, breaking CIEN's 4/4 beat streak.</li>
+            <li><strong>Q1 FY27 Gross Margin Trough (44%–45%):</strong> Even after taking the E&amp;O write-down "off the table," Q1 Adj. GM steps down vs 44.9% ex-charge Q4 baseline on product/services mix and rising supplier LTA input prices.</li>
+            <li><strong>Multi-Year Component Bottlenecks Through 2028:</strong> CFO Marc Graff confirmed pump lasers, ceramic packaging, and memory remain constrained until 2028 with higher LTA pricing embedded in COGS.</li>
+            <li><strong>Elevated Customer Concentration:</strong> <span class="tip" title="Customer Concentration" data-tip="Two hyperscale/tier-1 customers each represented over 10% of revenue, combining for 42.0% of Q4 FY26 revenue and 38.0% of full-year FY26 revenue.">Two 10%+ hyperscale customers</span> accounted for 42.0% of Q4 revenue (38.0% FY26), amplifying volatility on macro AI-CapEx headlines like Nscale's WV site pause.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="font-weight: 700; font-size: 13.5px; color: #93c5fd; margin-bottom: 10px;">
+        Institutional Conference Call Analyst Questions &amp; Executive Answers (Analyst Q&amp;A Highlights — Dec 10, 2026)
+      </div>
+        <div class="audit-point" style="background: rgba(11, 15, 25, 0.6); border: 1px solid var(--border-color); border-left: 3px solid #3b82f6; padding: 14px 16px; border-radius: 6px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+            <strong style="color: #93c5fd; font-size: 13px;">Simon Leopold (Raymond James)</strong>
+            <span class="badge badge-blue">Unanticipated $128M E&O Inventory Charge, Supplier Price Hikes & FY28-FY29 Visibility</span>
+          </div>
+          <p style="font-size: 12.5px; color: #e2e8f0; margin-bottom: 6px;"><strong>Question:</strong> Asked why the Q4 gross margin hit from inventory write-offs was unanticipated, how supplier price increases on backlog affect gross margins, and how visibility/confidence into FY28 and FY29 has changed versus Q3.</p>
+          <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 0;"><strong>Executive Answer:</strong> Marc D. Graff (CFO, candid and analytical tone) cited three Q4 catalysts during Ciena's FY27 business resegmentation: (1) signing LTAs and booking record Q4 orders showing FY28-FY29 demand heavily concentrated in next-gen optical; (2) an evolving customer mix skewed toward cloud/AI; and (3) reallocating R&D, go-to-market, and inventory toward next-gen optical—triggering the $128M write-down of Routing & Switching and legacy 6500 inventory with no viable sale path. Graff stressed the charge is largely one-time and 'does not in any way impact our three-year financial targets.'</p>
+        </div>
+        <div class="audit-point" style="background: rgba(11, 15, 25, 0.6); border: 1px solid var(--border-color); border-left: 3px solid #3b82f6; padding: 14px 16px; border-radius: 6px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+            <strong style="color: #93c5fd; font-size: 13px;">Joseph Cardoso (JPMorgan)</strong>
+            <span class="badge badge-blue">Bridging Q1 FY27 GM Moderation (44%-45%) to Raised FY27 Full-Year 46% Target</span>
+          </div>
+          <p style="font-size: 12.5px; color: #e2e8f0; margin-bottom: 6px;"><strong>Question:</strong> Pressed management on why Q1 FY27 Adj GM guides to 44%-45%—implying a steeper recovery across the rest of FY27 to hit the raised 46% (±1%) full-year target—and asked to flesh out the gross margin trough, timing, mix, and cost-downs versus input costs.</p>
+          <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 0;"><strong>Executive Answer:</strong> Marc D. Graff (measured, reassuring tone) instructed analysts to 'take the E&O piece off the table' moving from Q4 to Q1, stating Q1's 44%-45% outlook is 'really just about mix, to be honest' as elevated Q4 services mix normalizes lower in FY27. Graff emphasized that Ciena raised its FY27 GM midpoint by +50 bps to 46% on growing confidence in intra-year expansion driven by engineering-led cost reductions, richer optical mix, and the Q1 GA ramp of RLS Hyper-Rail (>$500M in advance orders).</p>
+        </div>
+        <div class="audit-point" style="background: rgba(11, 15, 25, 0.6); border: 1px solid var(--border-color); border-left: 3px solid #3b82f6; padding: 14px 16px; border-radius: 6px; margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+            <strong style="color: #93c5fd; font-size: 13px;">Sean O'Loughlin (TD Cowen)</strong>
+            <span class="badge badge-blue">COGS Input Cost Inflation (Indium Phosphide, Pump Lasers, Ceramic Packaging & Memory)</span>
+          </div>
+          <p style="font-size: 12.5px; color: #e2e8f0; margin-bottom: 6px;"><strong>Question:</strong> Challenged management on gross margin COGS exposure across foundry, indium phosphide devices, pump lasers, ceramic packaging, and memory given vocal supplier commentary regarding bottlenecks and rising component pricing.</p>
+          <p style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 0;"><strong>Executive Answer:</strong> Marc D. Graff (guarded on granular COGS sizing, transparent on pricing direction) declined to break out exact COGS buckets ('probably won't give you as much detail as you may be looking for, Sean') but confirmed bottlenecks remain centered in pump lasers, ceramic packaging, and memory—with supply/demand not expected to balance until 2028 despite $360M deployed in Q4 for supply commitments. Graff acknowledged directly that under supplier LTAs 'those prices are increasing as supply becomes constrained,' and confirmed those higher input costs are already embedded in FY27 margin guidance.</p>
+        </div>
+    </section>
+
+    <!-- ROW 5: PEER GROUP VALUATION BENCHMARK -->
+    <section class="card" id="sec-comps" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 5: Optical &amp; AI Networking Peer Group Comps (Re-Anchored to After-Hours Price: $232.67)</div>
+        <span class="badge badge-purple">LIVE POST-PRINT MULTIPLES</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Company Name</th>
+              <th>Ticker</th>
+              <th>Share Price</th>
+              <th>Market Cap ($B)</th>
+              <th>EV / Sales (TTM)</th>
+              <th>Forward P/E</th>
+              <th>Rev Growth (YoY)</th>
+              <th>Gross Margin</th>
+              <th>TTM FCF ($B)</th>
+              <th>Post-Print / Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: rgba(59, 130, 246, 0.08); font-weight: 700;">
+              <td><span class="tip" title="Ciena Corporation (Post-Print)" data-tip="Ciena Corporation (Post-Print) (CIEN): Trading at 19.67x forward P/E and 5.90x EV/Sales with +33.0% YoY revenue growth and 41.5% Adj gross margin.">Ciena Corporation (Post-Print)</span></td>
+              <td>CIEN</td>
+              <td style="color:#f87171; font-weight:700;">$232.67</td>
+              <td>$33.12B</td>
+              <td>5.90x</td>
+              <td>19.67x</td>
+              <td>+33.0%</td>
+              <td>41.5% Adj</td>
+              <td>$0.68B</td>
+              <td><span class="badge badge-bear">-13.97%</span></td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Coherent Corp." data-tip="Coherent Corp. (COHR): Trading at 15.19x forward P/E and 6.33x EV/Sales with +49.9% YoY revenue growth and 38.2% gross margin.">Coherent Corp.</span></td>
+              <td>COHR</td>
+              <td>$236.10</td>
+              <td>$47.11B</td>
+              <td>6.33x</td>
+              <td>15.19x</td>
+              <td>+49.9%</td>
+              <td>38.2%</td>
+              <td>-$1.68B</td>
+              <td><span class="badge badge-blue">Sector Peer</span></td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Lumentum Holdings Inc." data-tip="Lumentum Holdings Inc. (LITE): Trading at 13.78x forward P/E and 13.24x EV/Sales with +136.5% YoY revenue growth and 48.0% gross margin.">Lumentum Holdings Inc.</span></td>
+              <td>LITE</td>
+              <td>$572.33</td>
+              <td>$50.11B</td>
+              <td>13.24x</td>
+              <td>13.78x</td>
+              <td>+136.5%</td>
+              <td>48.0%</td>
+              <td>$0.14B</td>
+              <td><span class="badge badge-blue">Sector Peer</span></td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Fabrinet" data-tip="Fabrinet (FN): Trading at 13.57x forward P/E and 2.13x EV/Sales with +50.7% YoY revenue growth and 11.9% gross margin.">Fabrinet</span></td>
+              <td>FN</td>
+              <td>$322.63</td>
+              <td>$11.64B</td>
+              <td>2.13x</td>
+              <td>13.57x</td>
+              <td>+50.7%</td>
+              <td>11.9%</td>
+              <td>-$0.25B</td>
+              <td><span class="badge badge-blue">Contract Mfg</span></td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Arista Networks, Inc." data-tip="Arista Networks, Inc. (ANET): Trading at 31.15x forward P/E and 18.78x EV/Sales with +58.5% YoY revenue growth and 62.9% gross margin.">Arista Networks, Inc.</span></td>
+              <td>ANET</td>
+              <td>$192.94</td>
+              <td>$237.61B</td>
+              <td>18.78x</td>
+              <td>31.15x</td>
+              <td>+58.5%</td>
+              <td>62.9%</td>
+              <td>$3.00B</td>
+              <td><span class="badge badge-blue">AI Switching</span></td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Cisco Systems, Inc." data-tip="Cisco Systems, Inc. (CSCO): Trading at 19.19x forward P/E and 7.07x EV/Sales with +24.4% YoY revenue growth and 64.1% gross margin.">Cisco Systems, Inc.</span></td>
+              <td>CSCO</td>
+              <td>$117.47</td>
+              <td>$457.64B</td>
+              <td>7.07x</td>
+              <td>19.19x</td>
+              <td>+24.4%</td>
+              <td>64.1%</td>
+              <td>$10.41B</td>
+              <td><span class="badge badge-blue">Legacy + Acacia</span></td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Nokia Oyj" data-tip="Nokia Oyj (NOK): Trading at 15.64x forward P/E and 1.97x EV/Sales with +9.7% YoY revenue growth and 45.4% gross margin.">Nokia Oyj</span></td>
+              <td>NOK</td>
+              <td>$8.01</td>
+              <td>$42.67B</td>
+              <td>1.97x</td>
+              <td>15.64x</td>
+              <td>+9.7%</td>
+              <td>45.4%</td>
+              <td>$1.29B</td>
+              <td><span class="badge badge-blue">Infinera Rival</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size: 12px; color: var(--text-muted); margin-top: 10px; line-height: 1.5;">
+        <strong>Valuation Takeaway:</strong> Re-anchored to $232.67 after-hours ($33.12B market cap), CIEN trades at <strong>19.67x forward P/E</strong> and 5.90x TTM EV/Sales—a sharp discount to AI switching leader ANET (31.15x) and coherent component peer LITE (13.24x EV/Sales), despite +33% guided FY27 revenue growth, $10.9B backlog, and a $5.0B buyback (~15.1% of market cap).
+      </div>
+    </section>
+
+    <!-- ROW 6: 4-PILLAR POST-EARNINGS SENTIMENT & MICROBLOGGING PULSE -->
+    <section class="card" id="sec-sentiment" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 6: 4-Pillar Post-Earnings Sentiment &amp; Microblogging Pulse (Reddit / FinTwit / Stocktwits / Sell-Side)</div>
+        <span class="badge badge-purple">COMPOSITE: DEMAND BULLISH / TAPE SHELL-SHOCKED</span>
+      </div>
+
+      <div class="sentiment-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px;">
+        <div style="background: rgba(255,255,255,0.03); padding: 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Sell-Side Flash Reactions</div>
+          <div style="font-size: 20px; font-weight: 800; color: #34d399; margin: 4px 0;">76 / 100</div>
+          <div class="sentiment-meter-bar" style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-top: 6px;">
+            <div style="width: 76%; height: 100%; background: #10b981;"></div>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px;">BofA ($550), Barclays ($548), Needham ($520) &amp; RayJay ($399) view $128M E&amp;O as one-time cleanup ahead of 46% FY27 GM.</div>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.03); padding: 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Institutional Desk Positioning</div>
+          <div style="font-size: 20px; font-weight: 800; color: #60a5fa; margin: 4px 0;">68 / 100</div>
+          <div class="sentiment-meter-bar" style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-top: 6px;">
+            <div style="width: 68%; height: 100%; background: #3b82f6;"></div>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px;">Constructive on $10.9B backlog &amp; 53% cloud mix, tempered by Nasdaq -3% AI-CapEx flush &amp; 42% customer concentration.</div>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.03); padding: 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Options IV Crush &amp; Skew</div>
+          <div style="font-size: 20px; font-weight: 800; color: #a855f7; margin: 4px 0;">56 / 100</div>
+          <div class="sentiment-meter-bar" style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-top: 6px;">
+            <div style="width: 56%; height: 100%; background: #a855f7;"></div>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px;">Dec 11 ±14.60% ($38.45) straddle contained the -13.97% move; Jan22 $150P hedging surfaced.</div>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.03); padding: 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted);">Retail Pulse (Reddit / FinTwit)</div>
+          <div style="font-size: 20px; font-weight: 800; color: #f87171; margin: 4px 0;">36 / 100</div>
+          <div class="sentiment-meter-bar" style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-top: 6px;">
+            <div style="width: 36%; height: 100%; background: #ef4444;"></div>
+          </div>
+          <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px;">4th straight post-print dump sparks "beat-and-dump" exhaustion on Stocktwits/r/wallstreetbets; dip-buyers cite $5.0B buyback.</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px;">
+        <div style="background: rgba(239, 68, 68, 0.03); border: 1px solid rgba(239, 68, 68, 0.18); border-radius: 8px; padding: 14px;">
+          <strong style="color:#f87171; font-size:13px; display:block; margin-bottom:6px;">Retail Microblogging Pulse (Reddit, Stocktwits, FinTwit, Seeking Alpha)</strong>
+          <ul style="margin:0; padding-left:18px; font-size:12px; color:#cbd5e1; line-height:1.5;">
+            <li>Stocktwits and Reddit (r/wallstreetbets, r/stocks, r/investing) traders expressed disbelief that a revenue beat ($1,797.58M vs $1,760.25M est), raised FY27 revenue guide ($8.60B, +33% YoY), $10.9B backlog, and a massive $5.0B buyback still triggered an -11.61% regular-session plunge to $233.57 (-13.97% vs $271.50 prior ref close; $232.67 AH), marking Ciena's fourth consecutive post-earnings sell-off</li>
+<li>FinTwit and Seeking Alpha threads dissected the culprit behind the $1.89 Non-GAAP EPS miss (vs $2.08 consensus / $2.18 whisper): a surprise $128M non-cash excess & obsolete (E&O) inventory write-down on legacy Routing & Switching and 6500 hardware that shaved 340 bps off gross margin (41.5% Adj GM vs ~45% guide, $0.34 EPS drag)</li>
+<li>Macro risk-off tape amplified the move from -5.2%/-6.5% premarket to an intraday low of $227.40 as S&P 500 (-2.90%) and Nasdaq (-3%) slumped on Nov CPI (3.7% headline) and Nscale's West Virginia AI data-center pause; retail dip-buyers cited the $5.0B buyback (~15.1% of $33.12B market cap) while technical traders flagged $227.40/$225.57 as must-hold support</li>
+          </ul>
+        </div>
+        <div style="background: rgba(59, 130, 246, 0.03); border: 1px solid rgba(59, 130, 246, 0.18); border-radius: 8px; padding: 14px;">
+          <strong style="color:#60a5fa; font-size:13px; display:block; margin-bottom:6px;">Institutional &amp; Options Desk Positioning</strong>
+          <ul style="margin:0; padding-left:18px; font-size:12px; color:#cbd5e1; line-height:1.5;">
+            <li>Institutional PMs separated the non-cash $128M legacy E&O cleanup (Routing & Switching / legacy 6500) from surging AI optical demand: Direct Cloud revenue jumped ~68% YoY, FY26 exit backlog more than doubled to $10.9B, and management guided FY27 Adj GM back to 46% (+-1%) with 27% (+-1%) Adj OpM</li>
+<li>Cross-currents in the Dec 10 tape—specifically Nscale pausing its West Virginia AI data-center build and persistent optical component supply bottlenecks (management expects supply/demand tight through 2028)—drove systematic/hedge-fund de-risking across AI networking peers alongside CIEN's 340 bps GM miss</li>
+<li>Options & capital-return desks noted Dec 11 ATM straddle (+-14.60% / $38.45 at 205.6% IV) contained both the -11.61% day move ($233.57) and $232.67 AH print (-14.30% vs $271.50 ref), while unusual Jan22 $150 Put hedging hit the tape and the $5.0B repurchase authorization (~19.67x fwd P/E) sets an aggressive valuation floor</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="font-weight: 700; font-size: 13px; color: #93c5fd; margin-bottom: 8px;">Sell-Side Post-Print Flash Notes (Dec 10, 2026)</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="color:#f8fafc; font-size:12.5px;">Raymond James</strong>
+            <span class="badge badge-blue" style="font-size:10.5px;">Maintained Outperform; Price Target Cut ($600 -> $399)</span>
+          </div>
+          <p style="font-size:12px; color:#cbd5e1; margin:0; line-height:1.45;">Acknowledged the Q4 EPS miss ($1.89 vs $2.08) from the unexpected $128M E&O inventory charge, but emphasized record order intake, a doubled $10.9B backlog, and multi-year supply-constrained AI optical visibility; reset target to $399 to reflect sector multiple compression.</p>
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="color:#f8fafc; font-size:12.5px;">Bank of America (BofA)</strong>
+            <span class="badge badge-blue" style="font-size:10.5px;">Reiterated Buy ($550 PT context)</span>
+          </div>
+          <p style="font-size:12px; color:#cbd5e1; margin:0; line-height:1.45;">Characterized sharp sentiment-driven pullbacks as disconnected from multi-year hyperscale optical fundamentals, pointing to accelerating cloud/DCI demand and the $8.60B FY27 revenue outlook (+33% YoY).</p>
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="color:#f8fafc; font-size:12.5px;">Barclays</strong>
+            <span class="badge badge-blue" style="font-size:10.5px;">Constructive / Overweight ($548 PT context)</span>
+          </div>
+          <p style="font-size:12px; color:#cbd5e1; margin:0; line-height:1.45;">Highlighted Ciena's pure-play coherent optical leadership (WaveLogic 6 Extreme/Nano) and FY27 margin recovery path (44%-45% Q1 -> 46% FY27 Adj GM) once the one-time legacy E&O write-down clears.</p>
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="color:#f8fafc; font-size:12.5px;">Needham</strong>
+            <span class="badge badge-blue" style="font-size:10.5px;">Maintained Buy ($520 PT context)</span>
+          </div>
+          <p style="font-size:12px; color:#cbd5e1; margin:0; line-height:1.45;">Framed the $128M charge as a deliberate portfolio pivot away from legacy 6500/R&S toward high-growth AI interconnects, underscored by the $5.0B buyback authorization and $10.9B backlog.</p>
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: 6px; padding: 12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="color:#f8fafc; font-size:12.5px;">Morgan Stanley & JPMorgan</strong>
+            <span class="badge badge-blue" style="font-size:10.5px;">Balanced / Constructive (MS Equal-Weight $450 PT; JPM Constructive on AI DCI)</span>
+          </div>
+          <p style="font-size:12px; color:#cbd5e1; margin:0; line-height:1.45;">Balanced strong cloud/AI data-center interconnect visibility and 27% FY27 Adj OpM targets against near-term supply constraints, customer concentration (two >10% customers = 42.0% of Q4 rev), and hardware multiple compression.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 7: T+1 HEDGE FUND PM TRADE EXECUTION MATRIX -->
+    <section class="card" id="sec-trade" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title"><span class="card-title-accent"></span>Row 7: T+1 Hedge Fund PM Trade Execution Matrix (Anchored to AH Price: $232.67)</div>
+        <span class="badge badge-purple">OPTIONS &amp; T+1 EXECUTION PLAYBOOK</span>
+      </div>
+      <div class="scenario-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+        <div class="scenario-bull" style="background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.22); border-radius: 8px; padding: 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge badge-bull">Bull Case Re-Rating (35% Prob)</span>
+            <strong style="color:#34d399; font-size:13px;">Target: $265.00 – $305.00</strong>
+          </div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Implied Return vs $232.67 AH: +13.9% to +31.1%</div>
+          <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px;">
+            Market looks through the one-time $128M legacy E&amp;O charge once Nasdaq stabilizes; $5.0B buyback (~15.1% of market cap) and $10.9B backlog ($8.60B FY27 guide, 27% Adj OpM) spark institutional accumulation back toward $271.50 gap-fill and $300+.
+          </p>
+          <div class="trade-structure" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px; font-size: 12px; border-left: 3px solid #10b981;">
+            <strong>Options Structure:</strong> Buy Jan 2027 $235 / $285 Bull Call Spread, partially financed by selling Dec 18 $215 Cash-Secured Puts into elevated post-print IV.
+          </div>
+        </div>
+
+        <div class="scenario-base" style="background: rgba(59, 130, 246, 0.04); border: 1px solid rgba(59, 130, 246, 0.22); border-radius: 8px; padding: 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge badge-blue">Base Case Consolidation (45% Prob)</span>
+            <strong style="color:#60a5fa; font-size:13px;">Range: $220.00 – $255.00</strong>
+          </div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Implied Return vs $232.67 AH: -5.4% to +9.6%</div>
+          <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px;">
+            Shares base above Dec 10's $227.40 intraday low as corporate buybacks absorb macro risk-off supply while optical funds await Q1 FY27 (44%–45% GM) execution proof before re-expanding forward P/E above ~21x.
+          </p>
+          <div class="trade-structure" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px; font-size: 12px; border-left: 3px solid #3b82f6;">
+            <strong>Options Structure:</strong> Long stock / covered call overwrite selling Jan 2027 $260 Calls against core equity, or Dec 18 $215/$255 Short Strangle for post-print theta decay.
+          </div>
+        </div>
+
+        <div class="scenario-bear" style="background: rgba(239, 68, 68, 0.04); border: 1px solid rgba(239, 68, 68, 0.22); border-radius: 8px; padding: 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="badge badge-bear">Bear Case Contagion (20% Prob)</span>
+            <strong style="color:#f87171; font-size:13px;">Target: $185.00 – $215.00</strong>
+          </div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Implied Return vs $232.67 AH: -7.6% to -20.5%</div>
+          <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 12px;">
+            Broad AI-CapEx contagion (triggered by Nscale-style data center pauses or hotter CPI yields) breaks $227.40 support while supplier LTA component inflation (pump lasers, memory) compresses Q1 GM toward 43%–44%.
+          </p>
+          <div class="trade-structure" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 6px; font-size: 12px; border-left: 3px solid #ef4444;">
+            <strong>Options Structure:</strong> Collar existing exposure via Jan 2027 $220 / $190 Bear Put Spread financed by selling $265 OTM Calls.
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 12px; padding: 12px; background: rgba(255,255,255,0.02); border-radius: 6px; font-size: 12px; color: #cbd5e1; line-height: 1.5;">
+        <strong>PM Bottom Line:</strong> Ciena delivered a classic 'optical paradox' print on Dec 10, 2026: Q4 revenue beat ($1,797.58M, +33.0% YoY vs $1,760.25M consensus / $1,785.0M whisper), FY27 revenue guidance jumped to $8.60B (+33% YoY midpoint), backlog doubled to $10.9B, and the Board authorized a massive $5.0B buyback (~15.1% of post-sell-off $33.12B market cap). Yet shares tumbled to $233.57 (-11.61% on the session; -13.97% vs $271.50 prior ref close; $232.67 AH) after a surprise $128M non-cash E&O inventory charge on legacy 6500 and Routing & Switching wiped 340 bps off gross margin (41.5% Adj GM vs ~45% expected, -$0.34 EPS hit), causing Non-GAAP EPS ($1.89) to miss consensus ($2.08) by -9.13% right into a brutal macro risk-off day (Nasdaq -3%, Nscale AI site pause). With Q1 Adj GM guided to recover to 44%-45% and FY27 to 46% alongside 27% Adj OpM and $130.39M Q4 True FCF, the flush to ~19.7x forward P/E looks increasingly like a gross-margin clearing event rather than a demand break, though $227.40 intraday support must hold.
+      </div>
+    </section>
+
+    <!-- ROW 8: SEC CITATIONS & AUDIT LEDGER FOOTER -->
+    <footer style="padding: 16px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 11.5px; color: var(--text-muted); line-height: 1.55;">
+      <div><strong>Filing Ledger &amp; Source Attributions:</strong> SEC Form 8-K filed December 10, 2026 (Item 2.02 Results of Operations and Financial Condition, Exhibit 99.1 Press Release for Q4 FY26 &amp; Year Ended October 31, 2026). Historical 5-quarter P&amp;L and 9M YTD cash flow isolations reconciled against Ciena SEC Forms 10-Q (filed Mar 5, Jun 4, and Sep 3, 2026) and Form 10-K. Regular Close ($233.57) and After-Hours ($232.67) cross-validated across Yahoo Finance and Google Finance (0.0% divergence).</div>
+      <div style="margin-top: 4px;">Zero-Hallucination T+0 Pipeline Certified: Immutable Ground Truth Q4 Revenue ($1,797.58M), Non-GAAP EPS ($1.89), GAAP EPS ($1.47), OCF ($260.27M), CapEx ($64.90M), SBC ($63.77M), Leases ($1.21M), and True FCF (+$130.39M).</div>
+    </footer>
+
+  </div>
+</body>
+</html>

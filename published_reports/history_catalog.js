@@ -115,13 +115,13 @@ window.EARNINGS_HISTORY_CATALOG = {
   "CIEN": [
     {
       "date": "2026-12-10",
-      "quarter": "Q4 FY2026",
+      "quarter": "Q4 2026",
       "date_display": "Dec 10, 2026",
       "t1": "CIEN_T1_2026-12-10.html",
-      "t0": null,
-      "verdict": null,
-      "post_move_pct": null,
-      "rev_actual_m": null,
+      "t0": "CIEN_T0_POST_2026-12-10.html",
+      "verdict": "REVENUE BEAT / EPS MISS",
+      "post_move_pct": -0.39,
+      "rev_actual_m": 1797.58,
       "rev_consensus_m": 1760.25,
       "currency": "$"
     }
