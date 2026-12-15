@@ -532,6 +532,20 @@ window.EARNINGS_HISTORY_CATALOG = {
       "currency": "$"
     }
   ],
+  "ORCL": [
+    {
+      "date": "2026-12-14",
+      "quarter": "Q4 2026",
+      "date_display": "Dec 14, 2026",
+      "t1": "ORCL_T1_2026-12-14.html",
+      "t0": "ORCL_T0_POST_2026-12-14.html",
+      "verdict": "BEAT & RAISE (CAPEX SURGE)",
+      "post_move_pct": 1.37,
+      "rev_actual_m": 22089.0,
+      "rev_consensus_m": 21320.37,
+      "currency": "$"
+    }
+  ],
   "PACB": [
     {
       "date": "2026-11-04",

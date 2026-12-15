@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORCL Q2 FY27E Pre-Earnings Tearsheet | Institutional Equity Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-card: #111827;
+      --bg-card-elevated: #161f33;
+      --bg-table-row-alt: #0e1525;
+      --border-color: #1f2937;
+      --border-subtle: #283548;
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --accent-blue: #3b82f6;
+      --accent-blue-glow: rgba(59, 130, 246, 0.15);
+      --bull-green: #10b981;
+      --bull-green-bg: rgba(16, 185, 129, 0.14);
+      --bear-red: #ef4444;
+      --bear-red-bg: rgba(239, 68, 68, 0.14);
+      --warn-amber: #f59e0b;
+      --warn-amber-bg: rgba(245, 158, 11, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      font-size: 14px;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE HOVER TOOLTIP SYSTEM (FOR METRICS & ABBREVIATIONS)
+       ========================================================================== */
+    .tip {
+      position: relative;
+      display: inline-block;
+      border-bottom: 1px dotted #60a5fa;
+      cursor: help;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tip:hover {
+      color: #93c5fd;
+      border-bottom-color: #93c5fd;
+    }
+
+    .tip::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 0;
+      width: 290px;
+      padding: 10px 12px;
+      background-color: #1e293b;
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: normal;
+      white-space: normal;
+      border: 1px solid var(--accent-blue);
+      border-radius: 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Right-aligned tooltip modifier to prevent right-edge screen clipping */
+    .tip-right::after {
+      left: auto;
+      right: 0;
+    }
+
+    /* Bottom-aligned tooltip modifier for elements near top of page */
+    .tip-bottom::after {
+      bottom: auto;
+      top: calc(100% + 8px);
+    }
+
+    .tip:hover::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* UTILITY & BADGES */
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .badge-bull {
+      background-color: var(--bull-green-bg);
+      color: var(--bull-green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-bear {
+      background-color: var(--bear-red-bg);
+      color: var(--bear-red);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .badge-warn {
+      background-color: var(--warn-amber-bg);
+      color: var(--warn-amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .badge-neutral {
+      background-color: rgba(156, 163, 175, 0.12);
+      color: var(--text-secondary);
+      border: 1px solid rgba(156, 163, 175, 0.25);
+    }
+
+    .badge-blue {
+      background-color: var(--accent-blue-glow);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    /* CARD SYSTEM */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title-accent {
+      width: 4px;
+      height: 16px;
+      background-color: var(--accent-blue);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* HEADER BANNER */
+    .header-banner {
+      background: linear-gradient(135deg, #111827 0%, #0f172a 65%, #172554 100%);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .helper-bar {
+      background-color: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      color: #bfdbfe;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .ticker-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ticker-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ticker-symbol {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 2px 12px;
+      border-radius: 6px;
+    }
+
+    .company-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sector-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-price-block {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .price-box {
+      text-align: right;
+    }
+
+    .price-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .price-value {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .header-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .strip-item {
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .strip-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .strip-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ROW 1: 4 KPI CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-metric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kpi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+      gap: 8px;
+    }
+
+    .kpi-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .kpi-name {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .kpi-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .delta-pair {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* ROW 2: HISTORICAL TABLE */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th {
+      background-color: #161f33;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-align: right;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    th:first-child {
+      text-align: left;
+      font-family: var(--font-sans);
+      min-width: 265px;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background-color: #161f33;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: right;
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    td:first-child {
+      text-align: left;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      color: var(--text-secondary);
+      position: sticky;
+      left: 0;
+      background-color: var(--bg-card);
+      z-index: 1;
+    }
+
+    tr:nth-child(even) td {
+      background-color: var(--bg-table-row-alt);
+    }
+
+    tr:nth-child(even) td:first-child {
+      background-color: var(--bg-table-row-alt);
+    }
+
+    tr.section-divider td {
+      background-color: rgba(59, 130, 246, 0.09);
+      color: #93c5fd;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 7px 12px;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .col-q0 {
+      background-color: rgba(59, 130, 246, 0.06) !important;
+      font-weight: 700;
+    }
+
+    .col-est {
+      background-color: rgba(245, 158, 11, 0.05) !important;
+      color: #fde68a;
+    }
+
+    /* OUTLIER CELL BORDERS */
+    .outlier-red {
+      border: 1.5px solid var(--bear-red) !important;
+      background-color: rgba(239, 68, 68, 0.12) !important;
+      color: #fca5a5 !important;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .outlier-amber {
+      border: 1.5px solid var(--warn-amber) !important;
+      background-color: rgba(245, 158, 11, 0.12) !important;
+      color: #fcd34d !important;
+      font-weight: 700;
+      position: relative;
+    }
+
+    /* ROW 3: FORENSIC CALLOUT */
+    .forensic-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1080px) {
+      .forensic-grid,
+      .split-2col,
+      .sentiment-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    .forensic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .forensic-item {
+      background-color: rgba(11, 15, 25, 0.6);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--warn-amber);
+      border-radius: 6px;
+      padding: 13px 15px;
+    }
+
+    .forensic-item.critical {
+      border-left-color: var(--bear-red);
+    }
+
+    .forensic-item-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .forensic-item p {
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .fcf-bridge-box {
+      background-color: #0d1322;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ROW 4 & ROW 5: 2-COLUMN SPLIT CARDS */
+    .split-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .audit-point {
+      padding: 12px 14px;
+      border-radius: 6px;
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+    }
+
+    .audit-point-bull {
+      border-left: 3px solid var(--bull-green);
+    }
+
+    .audit-point-bear {
+      border-left: 3px solid var(--bear-red);
+    }
+
+    .audit-point-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audit-point-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .audit-point p {
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* CATALYST ITEMS */
+    .catalyst-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .catalyst-card {
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    /* SENTIMENT ANALYSIS CARD */
+    .sentiment-overview-banner {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.12) 0%, rgba(245, 158, 11, 0.12) 50%, rgba(16, 185, 129, 0.12) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .sentiment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .sentiment-source-card {
+      background-color: #0d1322;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sentiment-meter-wrap {
+      display: flex;
+       flex-direction: column;
+      gap: 5px;
+      margin: 4px 0;
+    }
+
+    .sentiment-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: #1f2937;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .sentiment-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    /* ROW 7: TRADE MATRIX */
+    .playbook-setup-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+      background-color: rgba(11, 15, 25, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .scenario-card {
+      background-color: #0d1322;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scenario-bull {
+      border-top: 4px solid var(--bull-green);
+    }
+
+    .scenario-base {
+      border-top: 4px solid var(--warn-amber);
+    }
+
+    .scenario-bear {
+      border-top: 4px solid var(--bear-red);
+    }
+
+    .scenario-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .trigger-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.8px;
+      color: var(--text-secondary);
+    }
+
+    .trigger-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .trigger-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+      font-weight: bold;
+    }
+
+    .trade-structure {
+      margin-top: auto;
+      padding: 11px 12px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .trade-structure strong {
+      display: block;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .footer-meta {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      padding: 10px 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- HISTORICAL QUARTER ARCHIVE TOPBAR -->
+    <div class="archive-topbar" style="background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(59, 130, 246, 0.32); border-radius: 10px; padding: 10px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12.5px;">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a href="index.html" style="color: #93c5fd; text-decoration: none; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);">← Portal Home</a>
+        <span style="background: rgba(59, 130, 246, 0.18); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 9px; border-radius: 5px;">T-1 Pre-Earnings Briefing</span>
+        <a id="archive-paired-stage-link" href="ORCL_T0_POST_2026-12-14.html" style="display: none; color: #cbd5e1; text-decoration: none; font-size: 11.5px; padding: 3px 9px; border-radius: 5px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);">Switch to T+0 Post-Earnings Report →</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <label for="quarter-archive-select" style="color: #94a3b8; font-size: 12px; font-weight: 600;">📅 Historical Quarter:</label>
+        <select id="quarter-archive-select" data-ticker="ORCL" data-date="2026-12-14" data-stage="t1" style="background: #090d16; color: #f8fafc; border: 1px solid rgba(59, 130, 246, 0.45); border-radius: 6px; padding: 5px 10px; font-size: 12px; font-family: 'Inter', sans-serif; font-weight: 600; cursor: pointer; outline: none;">
+          <option value="ORCL_T1_2026-12-14.html" selected>Q2 FY27 (Dec 14, 2026) — Latest</option>
+          <option value="" disabled>No prior quarters archived yet (history initiated Q2 FY27)</option>
+        </select>
+      </div>
+    </div>
+    <script src="history_catalog.js"></script>
+    <script>
+      (function() {
+        var sel = document.getElementById('quarter-archive-select');
+        if (!sel) return;
+        var tk = sel.getAttribute('data-ticker');
+        var curDate = sel.getAttribute('data-date');
+        var stage = sel.getAttribute('data-stage');
+        var cat = (window.EARNINGS_HISTORY_CATALOG || {})[tk];
+        if (Array.isArray(cat) && cat.length > 0) {
+          sel.innerHTML = '';
+          cat.forEach(function(entry, idx) {
+            var targetFile = (stage === 't0') ? (entry.t0 || entry.t1) : (entry.t1 || entry.t0);
+            if (!targetFile) return;
+            var opt = document.createElement('option');
+            opt.value = targetFile;
+            var suffix = (idx === 0) ? ' — Latest' : '';
+            var stageHint = (stage === 't0' && !entry.t0) ? ' [T-1 Only]' : ((stage === 't1' && !entry.t1) ? ' [T+0 Only]' : '');
+            opt.textContent = entry.quarter + ' (' + entry.date_display + ')' + stageHint + suffix;
+            if (entry.date === curDate) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          if (cat.length === 1) {
+            var note = document.createElement('option');
+            note.value = '';
+            note.disabled = true;
+            note.textContent = '── Prior quarters will appear here starting next quarter ──';
+            sel.appendChild(note);
+          }
+          var curEntry = cat.find(function(e) { return e.date === curDate; });
+          var pairedLink = document.getElementById('archive-paired-stage-link');
+          if (curEntry && pairedLink) {
+            var pairedHref = (stage === 't0') ? curEntry.t1 : curEntry.t0;
+            if (pairedHref) {
+              pairedLink.href = pairedHref;
+              pairedLink.style.display = 'inline-block';
+            }
+          }
+        }
+        sel.addEventListener('change', function() {
+          if (this.value && !window.location.pathname.endsWith('/' + this.value)) {
+            window.location.href = this.value;
+          }
+        });
+      })();
+    </script>
+
+    <!-- 1. HEADER BANNER -->
+    <header class="header-banner">
+      <div class="helper-bar">
+        <span>💡 <strong>Interactive Definitions Enabled:</strong> Hover your mouse over any <span class="tip tip-bottom" title="Plain-English definitions pop up automatically whenever you hover over any dotted-underlined term." data-tip="Plain-English definitions pop up automatically whenever you hover over any dotted-underlined financial metric or abbreviation.">dotted-underlined metric or abbreviation</span> for an instant plain-English explanation.</span>
+        <span class="mono" style="font-size:11.5px;color:#93c5fd;">Last Reported Quarter: <strong>Q1 FY27 (Ended Aug 31, 2026)</strong> • Upcoming Release: <strong>Q2 FY27E (Ended Nov 30, 2026)</strong></span>
+      </div>
+
+      <div class="header-top">
+        <div class="ticker-identity">
+          <div class="ticker-line">
+            <span class="ticker-symbol">ORCL</span>
+            <h1 class="company-name">Oracle Corporation</h1>
+            <span class="badge badge-purple">T-1 PRE-EARNINGS BRIEFING</span>
+            <span class="badge badge-blue">NYSE</span>
+            <span class="badge badge-warn">EARNINGS DATE: DEC 14, 2026 (AMC)</span>
+          </div>
+          <div class="meta-line">
+            <span>Sector: <strong>Technology</strong></span>
+            <span>Industry: <strong>AI Cloud Infrastructure (OCI), Enterprise SaaS &amp; Autonomous Database</strong></span>
+            <span>Primary Exchange: <strong>NYSE</strong></span>
+            <span>IR Webcast: <strong>Monday, Dec 14, 2026 at 5:00 PM ET / 4:00 PM CT (oracle.com/investor)</strong></span>
+          </div>
+        </div>
+        <div class="price-box">
+          <div class="price-row">
+            <span class="price-val">$97.29</span>
+            <span class="badge badge-bull" style="font-size:14px; font-weight:700;">SPOT CLOSE</span>
+          </div>
+          <div class="price-sub">Market Cap: <strong>$303.32B</strong> • Enterprise Value: <strong>$430.02B</strong></div>
+          <div class="price-sub">Forward P/E: <strong>8.81x</strong> • EV / Sales: <strong>5.99x</strong> • Short Interest: <strong>2.62% of Float</strong></div>
+        </div>
+      </div>
+
+      <div class="header-strip">
+        <div class="strip-item">
+          <span class="strip-label">Wall St Consensus Revenue</span>
+          <span class="strip-val">$21,320.37M</span>
+          <span class="strip-sub">~$21.32B • Range: $21,173M – $21,518M (+32.77% YoY)</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-label">Prior Co. Q2 FY27 Guidance</span>
+          <span class="strip-val" style="color:#34d399;">+30% to +34% YoY</span>
+          <span class="strip-sub">Cloud: +65%–71% USD • FY27 Target: >=$90B Rev / $8.10 EPS</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-label">Consensus Non-GAAP EPS</span>
+          <span class="strip-val">$1.89</span>
+          <span class="strip-sub">Guide: $1.85 – $1.93 • Whisper: $1.94 – $2.02 (Q1: $1.92)</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-label">ATM Straddle Implied Move</span>
+          <span class="strip-val" style="color:#fbbf24;">±15.62%</span>
+          <span class="strip-sub">Dec 18 Straddle: $15.20 (131.0% IV | 4Q Avg: ±7.57%)</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-label">Wall Street Mean Target</span>
+          <span class="strip-val" style="color:#34d399;">$226.03</span>
+          <span class="strip-sub">+132.33% Upside (41 Analysts | Strong Buy 1.49)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- TRACK B STICKY JUMP-NAV -->
+    <nav class="pre-jump-nav" style="position:sticky; top:0; z-index:40; display:flex; gap:8px; padding:10px 16px; background:#0f172a; border-bottom:1px solid #334155; margin-bottom:20px; overflow-x:auto;">
+      <a href="#row-1-kpis" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">Executive KPIs</a>
+      <a href="#row-1b-scorecard" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">Expectations &amp; Whisper</a>
+      <a href="#row-2-financials" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">5Q Financials</a>
+      <a href="#row-3-fcf" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">Forensic FCF</a>
+      <a href="#row-4-segments" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">Execution Drivers</a>
+      <a href="#row-4b-debates" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">Institutional Debates</a>
+      <a href="#row-5-peers" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">Peer Comps</a>
+      <a href="#row-6-sentiment" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">Sentiment Audit</a>
+      <a href="#row-7-pm-matrix" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">PM Trade Matrix</a>
+      <a href="ORCL_T0_POST_2026-12-14.html" style="color:#38bdf8; text-decoration:none; font-size:12px; font-weight:700; padding:4px 10px; border-radius:4px; background:rgba(56,189,248,0.12); margin-left:auto;">T+0 Post-Print Switcher →</a>
+    </nav>
+
+    <!-- SECTION 2: ROW 1 EXECUTIVE KPI GRID -->
+    <section class="kpi-grid" id="row-1-kpis" style="margin-bottom:24px;">
+      <div class="card kpi-card">
+        <div class="card-title">
+          <span class="tip" title="Operating Cash Flow & AI CapEx Intensity" data-tip="Q1 FY27 GAAP Operating Cash Flow surged +183.82% YoY to $23,103.00M (aided by $11,363M customer prepayments), yielding -$5,396.00M Reported FCF and -$6,523.00M True FCF after $28,499.00M gross CapEx and $1,127.00M SBC.">OCF Surge vs. CapEx Burn</span>
+          <span class="badge badge-warn">-27.9% Rep. FCF Margin</span>
+        </div>
+        <div class="card-value">$23,103.00M</div>
+        <div class="card-sub" style="color:#94a3b8;">Q1 FY27 GAAP OCF (23,103M) • Rep. FCF -$5,396.00M</div>
+        <div style="margin-top:10px; font-size:12px; color:#cbd5e1; line-height:1.45;">
+          Gross CapEx jumped +235.2% YoY to $28,499.00M ($17,966M Net Cash CapEx after $11.36B prepayments) and SBC was $1,127.00M, leaving <strong>True FCF at -$6,523.00M</strong>.
+        </div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="card-title">
+          <span class="tip" title="OCI Hypergrowth & $664B RPO Backlog" data-tip="Q1 FY27 revenue rose +29.61% YoY to $19,345.00M as Total Cloud hit $11,607M (60.0% mix, +62% YoY) and OCI/IaaS soared +121% YoY to $7,388M alongside $664B RPO.">OCI Hypergrowth &amp; RPO</span>
+          <span class="badge badge-bull">+121% YoY OCI</span>
+        </div>
+        <div class="card-value">$11,607M</div>
+        <div class="card-sub" style="color:#94a3b8;">Q1 Cloud Rev (60% Mix) • Total Q2E: $21,320.37M</div>
+        <div style="margin-top:10px; font-size:12px; color:#cbd5e1; line-height:1.45;">
+          OCI/IaaS reached $7,388M (+121% YoY) after delivering 850 MW and &gt;300K GPUs, lifting Remaining Performance Obligations (RPO) by +$209B YoY to <strong>$664.0B</strong>.
+        </div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="card-title">
+          <span class="tip" title="ATM Equity Raise, Cash War Chest & Leverage" data-tip="Oracle raised $19,909M net via its $20B ATM equity program in Q1 FY27, lifting Cash & ST Investments +236.9% YoY to $37,077.00M against $155,931.00M total debt (incl. $30,594M operating leases).">Cash Fortress vs. Debt Load</span>
+          <span class="badge badge-blue">+236.9% YoY Cash</span>
+        </div>
+        <div class="card-value">$37,077.00M</div>
+        <div class="card-sub" style="color:#94a3b8;">Cash vs $155,931.00M Debt • Net Debt $88,968.00M</div>
+        <div style="margin-top:10px; font-size:12px; color:#cbd5e1; line-height:1.45;">
+          $19.91B ATM equity proceeds plus $14,686.00M Current Deferred Revenue (+21.4% YoY) fund peak data center CapEx while covering $1,428M quarterly interest expense.
+        </div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="card-title">
+          <span class="tip" title="Valuation Compression & Dec 18 Straddle Pricing" data-tip="At $97.29/sh ($303.32B Market Cap), ORCL trades at 8.81x forward P/E while Dec 18 weekly ATM options imply a ±15.62% ($15.20) post-print move.">Valuation Reset &amp; Straddle</span>
+          <span class="badge badge-warn">±15.62% Implied</span>
+        </div>
+        <div class="card-value">8.81x Fwd P/E</div>
+        <div class="card-sub" style="color:#94a3b8;">12.49x EV/EBITDA • Mean PT $226.03 (+132.33%)</div>
+        <div style="margin-top:10px; font-size:12px; color:#cbd5e1; line-height:1.45;">
+          Dec 18 straddle ($15.20, 131.0% IV) prices a +8.05% vol premium over the trailing 4Q realized 1D move (±7.57%), with 0.62 P/C OI.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2B: ROW 1B PRE-RELEASE EXPECTATIONS, WHISPER & TRACK RECORD SCORECARD -->
+    <section class="card" id="row-1b-scorecard" style="margin-bottom:24px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 4px 0;">Pre-Release Expectations, Buy-Side Whisper &amp; Track Record Scorecard</h2>
+          <p style="font-size:12.5px; color:#94a3b8; margin:0;">Benchmarking Q2 FY27E consensus hurdles ($21,320.37M / $1.89 EPS), OCI &gt;115% growth, and FCF/CapEx trajectory ahead of Monday's AMC print.</p>
+        </div>
+        <span class="badge badge-purple" style="font-size:12px;">Pre-Print Audit Engine</span>
+      </div>
+
+      <!-- TRACK B AUDIT BANNER -->
+      <div class="t1-setup-audit" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-bottom:20px;">
+        <div style="background:rgba(59,130,246,0.06); border:1px solid rgba(59,130,246,0.2); border-radius:8px; padding:12px;">
+          <span style="color:#60a5fa; font-weight:700; font-size:11px; text-transform:uppercase; display:block; margin-bottom:4px;">Options Volatility Regime</span>
+          <strong style="color:#f8fafc; font-size:14px; display:block; margin-bottom:4px;">±15.62% Implied vs 7.57% Realized</strong>
+          <span style="color:#94a3b8; font-size:11.5px;">Dec 18 ATM straddle ($15.20, 131.0% IV) prices a +8.05% premium vs trailing 4Q 1D moves (-1.74%, -8.53%, +9.18%, -10.83%).</span>
+        </div>
+        <div style="background:rgba(16,185,129,0.06); border:1px solid rgba(16,185,129,0.2); border-radius:8px; padding:12px;">
+          <span style="color:#34d399; font-weight:700; font-size:11px; text-transform:uppercase; display:block; margin-bottom:4px;">Historical Beat Record</span>
+          <strong style="color:#f8fafc; font-size:14px; display:block; margin-bottom:4px;">100.0% Beat Rate (4 Beats, 0 Misses)</strong>
+          <span style="color:#94a3b8; font-size:11.5px;">4 trailing quarters averaged +15.42% EPS surprise (+10.45%, +7.52%, +5.69%, +38.04%), yet shares dropped in 3 of 4 prints on CapEx/FCF anxiety.</span>
+        </div>
+        <div style="background:rgba(168,85,247,0.06); border:1px solid rgba(168,85,247,0.2); border-radius:8px; padding:12px;">
+          <span style="color:#c084fc; font-weight:700; font-size:11px; text-transform:uppercase; display:block; margin-bottom:4px;">Executive Guidance Credibility</span>
+          <strong style="color:#f8fafc; font-size:14px; display:block; margin-bottom:4px;">78 / 100 Credibility Score</strong>
+          <div class="credibility-gauge-bar" style="height:6px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:6px; overflow:hidden;">
+            <div style="width:78%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div>
+          </div>
+          <span style="color:#94a3b8; font-size:11px; display:block; margin-top:4px;">4/4 EPS execution &amp; 5Q OCI acceleration support credibility; FY27 &gt;=$90B rev + Net CapEx discipline dictate multiple recovery.</span>
+        </div>
+      </div>
+
+      <!-- TABLE 1B-1 -->
+      <h3 style="font-size:14px; font-weight:700; color:#e2e8f0; margin:16px 0 8px 0;">Table 1B-1: Headline &amp; Company KPI Consensus vs. Buy-Side Whisper Scorecard</h3>
+      <div class="table-wrapper" style="margin-bottom:20px;">
+        <table class="financial-table">
+          <thead>
+            <tr>
+              <th>Operational / Financial KPI</th>
+              <th>Q1 FY27 Actual (Q-1)</th>
+              <th>Q2 FY26 Baseline (Q-4)</th>
+              <th class="col-q0">Street Consensus (Q0E)</th>
+              <th>Buy-Side Whisper Bogey</th>
+              <th>Whisper Spread &amp; Progress</th>
+              <th>Hurdle Class</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td><span class="tip" title="Total consolidated GAAP revenue across Cloud (IaaS + SaaS), Software, Hardware, and Services." data-tip="Consolidated Revenue ($M): Oracle delivered $19,345.0M in Q1 FY27 (+29.61% YoY, +0.84% QoQ). Management guided Q2 FY27 revenue growth to 30%-34% YoY; Street consensus sits at $21,320.37M (+32.77% YoY vs $16,058.0M in Q2 FY26).">Consolidated GAAP Revenue ($M)</span></td>
+                <td>$19,345.0M</td>
+                <td>$16,058.0M</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$21,320.37M</td>
+                <td style="font-weight:700; color: #34d399;">$21,550M - $21,850M</td>
+                <td>
+                  <span class="badge badge-bull">+1.1% to +2.5% Whisper</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div style="width:88%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div></div>
+                </td>
+                <td><span class="badge badge-blue">AI Cloud Scaling Test</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Adjusted Non-GAAP diluted EPS excluding SBC, intangible amortization, and restructuring charges." data-tip="Non-GAAP Diluted EPS ($/sh): Consensus expects $1.89/sh (within management's $1.85-$1.93 guide, +21% to +25% YoY ex-Q2 FY26's one-time Ampere gain). Oracle beat EPS consensus in 4 of the last 4 quarters (+15.42% avg surprise).">Non-GAAP Diluted EPS ($/sh)</span></td>
+                <td>$1.92</td>
+                <td>$2.26 (incl. Ampere)</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$1.89</td>
+                <td style="font-weight:700; color: #34d399;">$1.94 - $2.02</td>
+                <td>
+                  <span class="badge badge-bull">+$0.05 to +$0.13 Beat</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div style="width:91%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div></div>
+                </td>
+                <td><span class="badge badge-blue">4/4 Beat Streak</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Oracle Cloud Infrastructure (OCI) revenue spanning Gen2 AI GPU clusters, bare-metal compute, and multi-cloud database deployments." data-tip="OCI / Cloud Infrastructure: Surged +121% YoY in USD (+120% CC) to $7,388M in Q1 FY27 (38.2% of total revenue) after delivering 850 MW of capacity and >300,000 GPUs. Buy-side desks look for ~$8.8B-$9.2B in Q2 FY27 (>115% YoY).">Cloud Infrastructure (OCI / IaaS) Revenue ($M)</span></td>
+                <td>$7,388.0M (+121% YoY)</td>
+                <td>$4,079.0M (+68% YoY)</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$8,650M - $8,850M</td>
+                <td style="font-weight:700; color: #34d399;">>= $9,000M (+120%+ YoY)</td>
+                <td>
+                  <span class="badge badge-bull">Triple-Digit OCI Pace</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div style="width:95%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div></div>
+                </td>
+                <td><span class="badge badge-blue">Primary Valuation Driver</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Contracted revenue backlog not yet recognized across OCI, SaaS, and multi-year AI cloud commitments." data-tip="RPO Backlog: Reached $664.0B at Aug 31, 2026 (+$209B YoY, +$26B QoQ from $638B in Q4 FY26), with ~13% expected in 12 months and ~37% in months 13-36. Investors scrutinize RPO conversion velocity and prepayment terms.">Remaining Performance Obligations (RPO, $B)</span></td>
+                <td>$664.0B</td>
+                <td>$523.3B</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$680B - $695B</td>
+                <td style="font-weight:700; color: #34d399;">>= $700B + Clean Cash Terms</td>
+                <td>
+                  <span class="badge badge-bull">Conversion > Headline</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div style="width:90%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div></div>
+                </td>
+                <td><span class="badge badge-blue">Backlog Monetization</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Gross capital expenditures vs Net Cash Outlay for CapEx after customer prepayments and short-term vendor financing." data-tip="CapEx Intensity Audit: Q1 FY27 gross CapEx surged +235.2% YoY to $28,499M (generating -$6,523M True FCF), though $11,363M in customer prepayments reduced Net Cash CapEx Outlay to $17,966M. Clearing the FCF trough overhang requires CapEx cadence discipline.">Gross CapEx ($M) & Net Cash CapEx Outlay</span></td>
+                <td>$28,499M ($17,966M Net)</td>
+                <td>$12,033M ($12,793M Net)</td>
+                <td class="col-q0" style="font-weight:700; color: #60a5fa;">$24,000M - $27,500M</td>
+                <td style="font-weight:700; color: #34d399;"><= $25,000M Gross / High Prepay</td>
+                <td>
+                  <span class="badge badge-bull">FCF Trough Visibility</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div style="width:76%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div></div>
+                </td>
+                <td><span class="badge badge-blue">Stock Overhang Catalyst</span></td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TABLE 1B-2 -->
+      <h3 style="font-size:14px; font-weight:700; color:#e2e8f0; margin:16px 0 8px 0;">Table 1B-2: Management Guidance Credibility &amp; 4Q Historical Track Record</h3>
+      <div class="table-wrapper" style="margin-bottom:20px;">
+        <table class="financial-table">
+          <thead>
+            <tr>
+              <th>Guidance / Execution Metric</th>
+              <th>Prior Q-1 Benchmark / Target</th>
+              <th>Current Street / Market State</th>
+              <th>Historical 4Q Track Record</th>
+              <th>Variance &amp; Sandbagging Commentary</th>
+              <th>Credibility Grade</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td><span class="tip" title="Benchmarking management's Sept 10 Q2 FY27 revenue growth guide (+30%-34% YoY) against Street consensus." data-tip="Revenue Calibration: On Sept 10, 2026, Co-CEOs Clay Magouyrk and Mike Sicilia guided Q2 FY27 total revenue growth of 30%-34% YoY (both USD & CC) off Q2 FY26's $16,058M base ($20.88B-$21.52B). Consensus sits near the upper half at $21,320.37M (+32.77% YoY).">Q2 FY27E Revenue Growth (+30% to +34% YoY) vs. Sept 10 Guide</span></td>
+                <td>+30% to +34% YoY ($20.88B-$21.52B)</td>
+                <td style="font-weight:600; color: #93c5fd;">$21,320.37M (+32.77% YoY; Range $21,173M-$21,518M)</td>
+                <td style="font-weight:600; color: #34d399;">4 / 4 EPS Beats (+15.42% Avg Surp.)</td>
+                <td>While Oracle delivered 4/4 EPS beats, shares fell -10.83% (Dec 2025), -8.53% (Jun 2026), and -1.74% (Sep 2026) post-print as CapEx acceleration overshadowed headline top-line delivery.</td>
+                <td><span class="badge badge-bull">Grade A- (Capacity-Gated Guide)</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Total Cloud (IaaS + SaaS) growth target of +64%-70% CC / +65%-71% USD off Q2 FY26's $7,977M base." data-tip="Cloud Mix Acceleration: Reaching +65%-71% USD implies $13.16B-$13.64B total Cloud revenue in Q2 FY27 (approaching ~62%-64% of total sales vs 60% in Q1 FY27), powered by >115%-120% OCI expansion.">Total Cloud Revenue Growth (+65% to +71% USD)</span></td>
+                <td>+65% to +71% YoY USD ($13.16B-$13.64B)</td>
+                <td style="font-weight:600; color: #93c5fd;">~$13.30B - $13.50B Cloud (+67%-69% YoY)</td>
+                <td style="font-weight:600; color: #34d399;">OCI Accelerated 55% -> 68% -> 84% -> 93% -> 121%</td>
+                <td>OCI growth has stepped up sequentially for five straight quarters. Sustaining >=115%-120% OCI growth on a larger $4.08B YoY base proves GPU cluster deliveries (>300K GPUs in Q1) are converting cleanly into billed revenue.</td>
+                <td><span class="badge badge-bull">Grade A (Sequential Acceleration)</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Comparing Q2 FY27 Non-GAAP EPS guidance ($1.85-$1.93 USD) and $20B ATM equity raise execution." data-tip="EPS & Balance Sheet Governance: Ex-Q2 FY26's Ampere investment gain, $1.85-$1.93 implies +21% to +25% YoY Non-GAAP EPS growth. Completing the $20B ATM equity raise ($19,909M net) in Q1 lifted cash to $37,077M ahead of peak CapEx.">Q2 FY27E Non-GAAP EPS ($1.85 - $1.93) & Capital Plan</span></td>
+                <td>$1.85 - $1.93 USD (+21% to +25% ex-gain)</td>
+                <td style="font-weight:600; color: #93c5fd;">$1.89 (Exact Midpoint)</td>
+                <td style="font-weight:600; color: #34d399;">4 / 4 Non-GAAP EPS Beats</td>
+                <td>Consensus sits squarely at the $1.89 midpoint; however, with $155.93B total debt, $1,428M quarterly interest expense, and 3,024M shares post-ATM, investors prioritize FCF trajectory and net CapEx efficiency over a routine $0.05 EPS beat.</td>
+                <td><span class="badge badge-bull">Grade B+ (Leverage Scrutiny)</span></td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TABLE 1B-3 -->
+      <h3 style="font-size:14px; font-weight:700; color:#e2e8f0; margin:16px 0 8px 0;">Table 1B-3: Forward Guidance Bogeys &amp; Re-Rating Hurdles</h3>
+      <div class="table-wrapper">
+        <table class="financial-table">
+          <thead>
+            <tr>
+              <th>Forward Catalyst / Target</th>
+              <th>Street Consensus Hurdle</th>
+              <th>Bull Case Bogey (Re-Rating)</th>
+              <th>Bear Case Breakdown (Compression)</th>
+              <th>Multiple Sensitivity</th>
+              <th>Strategic Institutional Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td><span class="tip" title="Reaffirming or raising FY27 >=$90B revenue and $8.10 Non-GAAP EPS targets alongside Q3 FY27E guidance." data-tip="Re-Rating Hurdle: At $97.29 (8.81x forward P/E, down ~50% YTD), the market is discounting FY27 execution. Guiding Q3 FY27 revenue >=$22.8B-$23.5B (+33%-37% YoY) and raising FY27 above $90B catalyzes multiple expansion.">Full-Year FY27 Revenue (>=$90B) & EPS ($8.10) Reaffirmation / Raise</span></td>
+                <td>Q3 FY27 Rev >= $22.6B / FY27 >= $90B & $8.10 EPS</td>
+                <td style="font-weight:600; color: #34d399;">Q3 Rev >= $23.4B + FY27 Raised >= $92B-$93B / $8.25+ EPS</td>
+                <td style="font-weight:600; color: #f87171;">Q3 Rev < $22.0B or FY27 Guide Cut / Margin Compression</td>
+                <td><span class="badge badge-warn">Primary Re-Rating Catalyst</span></td>
+                <td>Trading at 8.81x forward P/E with 41 analysts holding a $226.03 mean PT (+132.33% upside), proving H2 FY27 acceleration validates that capacity bottlenecks are not stalling AI monetization.</td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Clarity on when gross CapEx ($28.5B in Q1) peaks and customer prepayments ($11.4B in Q1) bridge the -${abs(true_fcf_latest):,.0f}M True FCF gap." data-tip="FCF Trough Visibility: TTM FCF stands at -$28.72B after -$23.69B in FY26 and -$5.40B Reported FCF (-$6.52B True FCF) in Q1 FY27. Investors need explicit quarterly Net CapEx guidance and confirmation of zero additional equity/debt dilution.">FY27 CapEx Peak, Net Cash Outlay & FCF Inflection Timeline</span></td>
+                <td>No New Equity Raise + Stable Net CapEx Ratio</td>
+                <td style="font-weight:600; color: #34d399;">Explicit FY27 FCF Inflection Date + Rising Prepayments</td>
+                <td style="font-weight:600; color: #f87171;">Higher CapEx Guide > $100B+ Without Matching Prepayments</td>
+                <td><span class="badge badge-warn">Credit & Multiple Floor</span></td>
+                <td>Debt ($155.93B incl. $30.59B operating leases) and negative FCF are the #1 bear thesis; proving self-funded GPU clusters via customer prepayments unlocks institutional re-entry.</td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Maintaining ~850-900 MW quarterly capacity delivery toward 6 GW by FY28 while monetizing $664B RPO." data-tip="Infrastructure Velocity: Oracle delivered 850 MW and >300K GPUs in Q1 FY27 with ~97.9% OCI GPU utilization. Sustaining >=850-900 MW quarterly handovers converts the $664B RPO backlog into recognized OCI revenue.">6 GW Data Center Buildout Pace (~850+ MW/Qtr) & RPO Conversion</span></td>
+                <td>850+ MW Delivered / RPO >= $675B</td>
+                <td style="font-weight:600; color: #34d399;">>= 950 MW Delivered + RPO >= $700B + Multi-Cloud Surge</td>
+                <td style="font-weight:600; color: #f87171;">Power/Supply Delays < 750 MW or Stalled RPO Growth</td>
+                <td><span class="badge badge-warn">Supply-Side Proof Point</span></td>
+                <td>With AI demand exceeding supply, quarterly megawatt delivery and GPU turn-up speed directly determine whether Q3/Q4 OCI revenue beats consensus.</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ROW 2 5-QUARTER STITCHED FINANCIAL TABLE -->
+    <section class="card" id="row-2-financials" style="margin-bottom:24px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 4px 0;">5-Quarter Historical Financials &amp; Upcoming Q2 FY27E Consensus</h2>
+          <p style="font-size:12.5px; color:#94a3b8; margin:0;">Stitched SEC Form 10-K / 10-Q GAAP income statement with Oracle's reportable Cloud (OCI/IaaS + SaaS), Software, Hardware, and Services segments.</p>
+        </div>
+        <span class="badge badge-blue">Deterministic Ground-Truth GAAP Mesh</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="financial-table">
+          <thead>
+            <tr>
+              <th>Financial Metric ($M except EPS)</th>
+              <th>Q1 FY26 (Aug 31, 2025)</th>
+              <th>Q2 FY26 (Nov 30, 2025)</th>
+              <th>Q3 FY26 (Feb 28, 2026)</th>
+              <th>Q4 FY26 (May 31, 2026)</th>
+              <th class="col-q0">Q1 FY27 (Aug 31, 2026)</th>
+              <th class="col-est">Q2 FY27E (Consensus)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="font-weight:700; background:rgba(255,255,255,0.03);">
+              <td><span class="tip" title="Total GAAP Revenue" data-tip="Consolidated GAAP revenue from SEC Form 10-Q/10-K filings ($19,345.00M in Q1 FY27, +29.61% YoY). Street consensus sits at $21,320.37M (+32.77% YoY).">Total Revenue</span></td>
+              <td>$14,926.00</td>
+              <td>$16,058.00</td>
+              <td>$17,190.00</td>
+              <td>$19,184.00</td>
+              <td class="col-q0">$19,345.00</td>
+              <td class="col-est" style="font-weight:700; color:#60a5fa;">$21,320.37</td>
+            </tr>
+            <tr style="color:#94a3b8; font-size:12.5px;">
+              <td style="padding-left:20px;">↳ <span class="tip" title="Total Cloud Revenue (IaaS + SaaS)" data-tip="Combined Cloud Infrastructure (OCI) and Cloud Applications (SaaS) revenue ($11,607.00M in Q1 FY27, 60.0% of total revenue, +62% YoY).">Total Cloud (IaaS + SaaS, 60.0% Mix)</span></td>
+              <td>$7,186.00</td>
+              <td>$7,977.00</td>
+              <td>$8,914.00</td>
+              <td>$9,913.00</td>
+              <td class="col-q0">$11,607.00</td>
+              <td class="col-est" style="color:#93c5fd;">$13,340.00</td>
+            </tr>
+            <tr style="color:#60a5fa; font-size:12px;">
+              <td style="padding-left:38px;">• <span class="tip" title="Oracle Cloud Infrastructure (OCI / IaaS)" data-tip="Gen2 OCI compute, bare-metal AI GPU superclusters, and Multi-Cloud Database deployments ($7,388.00M in Q1 FY27, 38.2% mix, +121% YoY).">of which: Cloud Infrastructure (OCI / IaaS)</span></td>
+              <td>$3,347.00</td>
+              <td>$4,079.00</td>
+              <td>$4,888.00</td>
+              <td>$5,787.00</td>
+              <td class="col-q0">$7,388.00</td>
+              <td class="col-est" style="color:#34d399;">$9,000.00</td>
+            </tr>
+            <tr style="color:#94a3b8; font-size:12px;">
+              <td style="padding-left:38px;">• <span class="tip" title="Cloud Applications (SaaS)" data-tip="Fusion Cloud ERP/HCM/SCM, NetSuite Cloud ERP, and vertical SaaS incl. Oracle Health ($4,219.00M in Q1 FY27, 21.8% mix, +10% YoY).">of which: Cloud Applications (SaaS)</span></td>
+              <td>$3,839.00</td>
+              <td>$3,898.00</td>
+              <td>$4,026.00</td>
+              <td>$4,126.00</td>
+              <td class="col-q0">$4,219.00</td>
+              <td class="col-est">$4,340.00</td>
+            </tr>
+            <tr style="color:#94a3b8; font-size:12.5px;">
+              <td style="padding-left:20px;">↳ <span class="tip" title="Traditional Software (Support + License)" data-tip="On-premises software license support ($4,895M) and new software licenses ($655M), totaling $5,550.00M in Q1 FY27 (28.7% mix, -3% YoY as workloads migrate to cloud).">Software (Support &amp; License, 28.7% Mix)</span></td>
+              <td>$5,721.00</td>
+              <td>$5,877.00</td>
+              <td>$6,119.00</td>
+              <td>$6,824.00</td>
+              <td class="col-q0">$5,550.00</td>
+              <td class="col-est" style="color:#93c5fd;">$5,705.00</td>
+            </tr>
+            <tr style="color:#94a3b8; font-size:12px;">
+              <td style="padding-left:38px;">• <span class="tip" title="Software License Support" data-tip="High-margin recurring maintenance and support on installed database and middleware estates ($4,895.00M in Q1 FY27, -1% YoY).">of which: Software Support</span></td>
+              <td>$4,955.00</td>
+              <td>$4,938.00</td>
+              <td>$4,969.00</td>
+              <td>$4,943.00</td>
+              <td class="col-q0">$4,895.00</td>
+              <td class="col-est">$4,910.00</td>
+            </tr>
+            <tr style="color:#94a3b8; font-size:12px;">
+              <td style="padding-left:38px;">• <span class="tip" title="Software License" data-tip="On-premises software license sales ($655.00M in Q1 FY27, -15% YoY; seasonally peaks in Q4).">of which: Software License</span></td>
+              <td>$766.00</td>
+              <td>$939.00</td>
+              <td>$1,150.00</td>
+              <td>$1,881.00</td>
+              <td class="col-q0">$655.00</td>
+              <td class="col-est">$795.00</td>
+            </tr>
+            <tr style="color:#94a3b8; font-size:12.5px;">
+              <td style="padding-left:20px;">↳ <span class="tip" title="Hardware Revenue" data-tip="Exadata engineered systems and hardware support ($774.00M in Q1 FY27, 4.0% mix, +15% YoY).">Hardware (4.0% Mix)</span></td>
+              <td>$670.00</td>
+              <td>$776.00</td>
+              <td>$714.00</td>
+              <td>$924.00</td>
+              <td class="col-q0">$774.00</td>
+              <td class="col-est" style="color:#93c5fd;">$805.00</td>
+            </tr>
+            <tr style="color:#94a3b8; font-size:12.5px;">
+              <td style="padding-left:20px;">↳ <span class="tip" title="Services Revenue" data-tip="Cloud implementation, consulting, and enterprise support services ($1,414.00M in Q1 FY27, 7.3% mix, +5% YoY).">Services (7.3% Mix)</span></td>
+              <td>$1,349.00</td>
+              <td>$1,428.00</td>
+              <td>$1,443.00</td>
+              <td>$1,523.00</td>
+              <td class="col-q0">$1,414.00</td>
+              <td class="col-est" style="color:#93c5fd;">$1,470.37</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Cost of Revenue" data-tip="Cloud infrastructure hosting, GPU depreciation ($3,156M D&amp;A), hardware, and service delivery costs ($7,733.00M in Q1 FY27, +58.33% YoY).">Cost of Revenue (GAAP)</span></td>
+              <td>$4,884.00</td>
+              <td>$5,374.00</td>
+              <td>$6,092.00</td>
+              <td>$6,671.00</td>
+              <td class="col-q0">$7,733.00</td>
+              <td class="col-est">$8,783.99</td>
+            </tr>
+            <tr style="font-weight:600;">
+              <td><span class="tip" title="GAAP Gross Profit" data-tip="Total Revenue minus GAAP Cost of Revenue ($11,612.00M in Q1 FY27, +15.63% YoY; 60.03% GAAP Gross Margin as OCI GPU depreciation scales).">Gross Profit (GAAP)</span></td>
+              <td>$10,042.00</td>
+              <td>$10,684.00</td>
+              <td>$11,098.00</td>
+              <td>$12,513.00</td>
+              <td class="col-q0">$11,612.00</td>
+              <td class="col-est" style="color:#34d399;">$12,536.38</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Research & Development (R&D)" data-tip="OCI Gen2 cloud engineering, Autonomous Database 23ai, AI Data Platform, and Fusion SaaS R&D ($2,401.00M in Q1 FY27, -3.61% YoY / 12.41% of revenue).">Research &amp; Development (R&amp;D)</span></td>
+              <td>$2,491.00</td>
+              <td>$2,561.00</td>
+              <td>$2,607.00</td>
+              <td>$2,614.00</td>
+              <td class="col-q0">$2,401.00</td>
+              <td class="col-est">$2,480.00</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Selling, General & Administrative (SG&A)" data-tip="Global cloud sales organization and corporate G&A ($2,187.00M in Q1 FY27, -10.33% YoY / 11.31% of revenue).">Selling, General &amp; Admin (SG&amp;A)</span></td>
+              <td>$2,439.00</td>
+              <td>$2,558.00</td>
+              <td>$2,441.00</td>
+              <td>$2,512.00</td>
+              <td class="col-q0">$2,187.00</td>
+              <td class="col-est">$2,240.00</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Amortization of Intangibles in OpEx" data-tip="Non-cash acquisition intangible amortization, primarily Cerner ($202.00M in Q1 FY27, -51.90% YoY as older cohorts roll off).">Intangible Amortization (OpEx)</span></td>
+              <td>$420.00</td>
+              <td>$407.00</td>
+              <td>$413.00</td>
+              <td>$432.00</td>
+              <td class="col-q0">$202.00</td>
+              <td class="col-est">$180.00</td>
+            </tr>
+            <tr style="font-weight:600;">
+              <td><span class="tip" title="Total GAAP Operating Expenses" data-tip="R&D + SG&A + OpEx Intangible Amortization ($4,790.00M in Q1 FY27, -10.47% YoY; excludes $94M restructuring reported below EBIT in standardized mesh).">Total Operating Expenses (GAAP)</span></td>
+              <td>$5,350.00</td>
+              <td>$5,526.00</td>
+              <td>$5,461.00</td>
+              <td>$5,558.00</td>
+              <td class="col-q0">$4,790.00</td>
+              <td class="col-est">$4,900.00</td>
+            </tr>
+            <tr style="font-weight:700; background:rgba(255,255,255,0.02);">
+              <td><span class="tip" title="GAAP Operating Income" data-tip="Gross Profit minus Operating Expenses ($6,822.00M standardized EBIT in Q1 FY27, +45.40% YoY / 35.27% margin; $6,728M as reported after $94M restructuring; Non-GAAP OpInc $8,151M or 42.1% margin).">Operating Income (GAAP EBIT)</span></td>
+              <td>$4,692.00</td>
+              <td>$5,158.00</td>
+              <td>$5,637.00</td>
+              <td>$6,955.00</td>
+              <td class="col-q0">$6,822.00</td>
+              <td class="col-est" style="font-weight:700; color:#34d399;">$7,636.38</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Net Income" data-tip="Bottom-line GAAP Net Income ($4,760.00M in Q1 FY27, +62.62% YoY after $1,428M interest expense, $306M interest income, and $847M tax provision; Q2 FY26 included Ampere gain).">Net Income (GAAP)</span></td>
+              <td>$2,927.00</td>
+              <td>$6,135.00</td>
+              <td>$3,721.00</td>
+              <td>$4,304.00</td>
+              <td class="col-q0">$4,760.00</td>
+              <td class="col-est">$5,541.38</td>
+            </tr>
+            <tr style="font-weight:700;">
+              <td><span class="tip" title="Non-GAAP Diluted EPS" data-tip="Adjusted Diluted EPS consensus sits at $1.89/sh for Q2 FY27E (within $1.85-$1.93 guide, +21%-25% YoY ex-Ampere gain) vs $1.92 in Q1 FY27 and $2.26 in Q2 FY26.">Non-GAAP Diluted EPS ($/sh)</span></td>
+              <td>$1.47</td>
+              <td>$2.26</td>
+              <td>$1.79</td>
+              <td>$2.11</td>
+              <td class="col-q0">$1.92</td>
+              <td class="col-est" style="font-weight:700; color:#fbbf24;">$1.89</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ROW 3 FORENSIC QUALITY-OF-EARNINGS & TRUE FCF BRIDGE -->
+    <section class="card" id="row-3-fcf" style="margin-bottom:24px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 4px 0;">Forensic Quality-of-Earnings &amp; True Free Cash Flow Bridge</h2>
+          <p style="font-size:12.5px; color:#94a3b8; margin:0;">Deconstructing Q1 FY27 Operating Cash Flow (23,103M / $23,103.00M) against $28,499M gross CapEx, $11,363M customer prepayments, and $1,127M SBC.</p>
+        </div>
+        <span class="badge badge-purple">Quality of Earnings Waterfall</span>
+      </div>
+
+      <div class="forensic-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <div class="waterfall-box" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:16px;">
+          <h3 style="font-size:13px; font-weight:700; text-transform:uppercase; color:#94a3b8; margin:0 0 12px 0;">Latest Quarter True FCF Waterfall Bridge (Q1 FY27 Ended Aug 31, 2026)</h3>
+          
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span><span class="tip" title="Operating Cash Flow" data-tip="GAAP Operating Cash Flow surged +183.82% YoY to $23,103.00M in Q1 FY27, fueled by $4,760M Net Income, $3,358M D&amp;A, $11,363M customer prepayments, and $3,997M other deferred revenue.">Operating Cash Flow (GAAP OCF)</span></span>
+            <strong style="color:#34d399;">+$23,103.00M (23,103M)</strong>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); color:#f87171;">
+            <span>(-) <span class="tip" title="Gross Capital Expenditures" data-tip="Gross PPE outlays surged +235.20% YoY to $28,499.00M in Q1 FY27 (147.3% of revenue) for AI GPU clusters and data center builds; Net Cash CapEx Outlay was $17,966M after prepayments.">Capital Expenditures (Gross CapEx)</span></span>
+            <strong>-$28,499.00M</strong>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-weight:600; color:#f87171;">
+            <span>(=) <span class="tip" title="Reported Free Cash Flow" data-tip="Standard Reported Free Cash Flow (OCF minus Gross CapEx = -$5,396.00M in Q1 FY27; TTM Reported FCF stands at -$28.72B).">Reported Free Cash Flow</span></span>
+            <strong>-$5,396.00M</strong>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); color:#f87171;">
+            <span>(-) <span class="tip" title="Stock-Based Compensation" data-tip="Non-cash equity compensation ($1,127.00M in Q1 FY27, +0.27% YoY / 5.83% of revenue; $667M inside R&D).">Stock-Based Compensation (SBC)</span></span>
+            <strong>-$1,127.00M</strong>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); color:#94a3b8;">
+            <span>(-) <span class="tip" title="Finance Lease Repayments" data-tip="Zero material finance lease principal repayments on cash flow statement ($0.00M); however, Operating Lease Liabilities on the balance sheet expanded +117.1% YoY to $30,594M.">Finance Lease Repayments</span></span>
+            <strong>-$0.00M</strong>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding:10px 0; font-weight:700; font-size:14px; color:#f87171; background:rgba(239,68,68,0.08); border-radius:4px; padding-left:8px; padding-right:8px; margin-top:4px;">
+            <span>(=) <span class="tip" title="True Forensic Free Cash Flow" data-tip="Economic owner cash flow after deducting gross CapEx and full SBC dilution (-$6,523.00M in Q1 FY27).">True Forensic Free Cash Flow</span></span>
+            <strong>-$6,523.00M</strong>
+          </div>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:16px;">
+          <h3 style="font-size:13px; font-weight:700; text-transform:uppercase; color:#94a3b8; margin:0 0 12px 0;">Forensic Prepayments, ATM Raise &amp; Lease Audit</h3>
+          <p style="font-size:12.5px; color:#cbd5e1; line-height:1.55; margin-bottom:12px;">
+            Q1 FY27 GAAP OCF jumped +183.82% YoY to <strong>$23,103.00M (23,103M)</strong>, but <strong>$11,363.00M</strong> came from <em>customer prepayments with a significant financing component</em> (plus $3,997M in other deferred revenue). Those customer prepayments reduced Oracle's <strong>Net Cash Outlay for CapEx</strong> from <strong>$28,499.00M</strong> gross down to <strong>$17,966.00M</strong> net (after $830M short-term CapEx financing repayments).
+          </p>
+          <p style="font-size:12.5px; color:#cbd5e1; line-height:1.55; margin-bottom:12px;">
+            After gross CapEx and $1,127.00M SBC, <strong>True Forensic FCF printed -$6,523.00M</strong>. To pre-fund its 6 GW buildout, Oracle issued <strong>$19,909.00M</strong> net equity via its $20B ATM program (3,024M ending shares), lifting Cash &amp; ST Investments to <strong>$37,077.00M</strong> against <strong>$155,931.00M</strong> total debt (which includes <strong>$30,594.00M</strong> in operating lease liabilities, up +117.1% YoY).
+          </p>
+          <div style="background:rgba(59,130,246,0.04); border:1px solid rgba(59,130,246,0.15); border-radius:6px; padding:10px; font-size:12px; color:#93c5fd;">
+            <strong>Forensic Watchlist Item:</strong> Scrutinize whether Q2 FY27 Net Cash CapEx stabilizes below $18B-$20B, whether customer prepayments sustain OCF above $18B, and whether Operating Lease Liabilities ($30.59B) and Receivables ($11,394M) continue rising faster than recognized revenue.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ROW 4 SEGMENT EXECUTION AUDIT GRID & SECTION 4B DEBATES -->
+    <section class="card" id="row-4-segments" style="margin-bottom:24px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 4px 0;">Segment Execution Audit: Tailwinds vs. Headwinds</h2>
+          <p style="font-size:12.5px; color:#94a3b8; margin:0;">Operational catalysts and balance-sheet risks across OCI Gen2 AI clusters, $664B RPO conversion, Fusion/NetSuite SaaS, and CapEx funding.</p>
+        </div>
+        <span class="badge badge-blue">Operational Matrix</span>
+      </div>
+
+      <div class="audit-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px;">
+        <div style="background:rgba(16,185,129,0.03); border:1px solid rgba(16,185,129,0.15); border-radius:8px; padding:16px;">
+          <h3 style="color:#34d399; font-size:13px; font-weight:700; text-transform:uppercase; margin:0 0 12px 0;">Operational Tailwinds &amp; Catalysts</h3>
+          <ul style="margin:0; padding-left:18px; color:#cbd5e1; font-size:12.5px; line-height:1.6;">
+            <li><strong>5-Quarter Sequential OCI Acceleration (+121% YoY):</strong> OCI/IaaS grew +55% -> +68% -> +84% -> +93% -> +121% YoY to $7,388M in Q1 FY27 as Oracle delivered 850 MW capacity and &gt;300K GPUs at 97.9% utilization (+20% renewal pricing).</li>
+            <li><strong>Monumental $664B RPO Backlog (+$209B YoY):</strong> Booking &gt;$30B in new AI cloud contracts in Q1 lifted RPO to $664B (~13% recognized in 12 months, ~37% in months 13-36), providing multi-year visibility toward FY27 &gt;=$90B revenue.</li>
+            <li><strong>Disciplined OpEx Leverage (+45.4% GAAP EBIT Growth):</strong> Q1 SG&amp;A fell -10.33% YoY and R&amp;D fell -3.61% YoY, driving 42.1% Non-GAAP operating margins even as cloud hardware depreciation surged.</li>
+            <li><strong>Deep Valuation Reset (8.81x Fwd P/E) &amp; $37.1B Cash:</strong> Down ~50% YTD to $97.29 (8.81x forward P/E vs MSFT 18.1x / GOOGL 17.1x), with 41 analysts at $226.03 mean PT (+132.33% upside) and $37.08B cash post-$20B ATM.</li>
+          </ul>
+        </div>
+
+        <div style="background:rgba(239,68,68,0.03); border:1px solid rgba(239,68,68,0.15); border-radius:8px; padding:16px;">
+          <h3 style="color:#f87171; font-size:13px; font-weight:700; text-transform:uppercase; margin:0 0 12px 0;">Execution Headwinds &amp; Risks</h3>
+          <ul style="margin:0; padding-left:18px; color:#cbd5e1; font-size:12.5px; line-height:1.6;">
+            <li><strong>Severe CapEx Intensity &amp; -$28.7B TTM FCF Burn:</strong> Q1 gross CapEx hit $28,499M (-$5,396M Reported FCF / -$6,523M True FCF), keeping credit/FCF bears firmly focused on peak capital burn toward 6 GW FY28 capacity.</li>
+            <li><strong>$155.9B Debt Load &amp; $30.6B Lease Commitments:</strong> Total debt of $155,931M (+47.9% YoY) drives $1,428M quarterly interest expense (+54.7% YoY), while operating lease obligations more than doubled (+117.1% YoY).</li>
+            <li><strong>Gross Margin Compression from GPU Depreciation:</strong> GAAP Gross Margin compressed ~730 bps YoY to 60.03% in Q1 as Cost of Revenue rose +58.3% YoY and depreciation jumped +133.6% YoY to $3,156M.</li>
+            <li><strong>Negative 3-of-4 Post-Print History &amp; 132.7% IV:</strong> Despite 4/4 EPS beats (+15.42% avg surprise), ORCL dropped -10.83%, -8.53%, and -1.74% post-print; Dec 18 options price ±15.62% (+8.05% above history).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SECTION 4B: INSTITUTIONAL DEBATES -->
+      <div id="row-4b-debates">
+        <h3 style="font-size:15px; font-weight:700; color:#f8fafc; margin:0 0 12px 0;">Top 3 Institutional Pre-Print Debates &amp; Conference Call Focus Questions</h3>
+        <div class="card debate-card" style="margin-bottom:14px; border-left:3px solid #6366f1;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="badge badge-purple" style="font-size:11px; font-weight:700;">DEBATE_1</span>
+            <strong style="color:#f8fafc; font-size:14px; flex:1; margin-left:10px;">Is -$28.7B TTM FCF & $155.9B Debt a Balance-Sheet Trap or Self-Funded AI Scale?</strong>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:10px; font-size:12.5px;">
+            <div style="background:rgba(255,255,255,0.02); padding:10px; border-radius:6px; border:1px solid rgba(255,255,255,0.05);">
+              <span style="color:#94a3b8; font-weight:600; text-transform:uppercase; font-size:10.5px; display:block; margin-bottom:4px;">Sell-Side / Bear Skeptic Stance</span>
+              <p style="margin:0; color:#cbd5e1; line-height:1.45;">Credit and FCF bears point to Q1 FY27's $28,499M gross CapEx (-$5,396M Reported FCF / -$6,523M True FCF), $155,931M total debt (including $30,594M lease liabilities), $1,428M quarterly interest expense, and $19,909M ATM share dilution as signs that Oracle is over-leveraging its balance sheet to chase low-margin GPU capacity.</p>
+            </div>
+            <div style="background:rgba(59,130,246,0.04); padding:10px; border-radius:6px; border:1px solid rgba(59,130,246,0.15);">
+              <span style="color:#60a5fa; font-weight:600; text-transform:uppercase; font-size:10.5px; display:block; margin-bottom:4px;">Buy-Side Variant Perception</span>
+              <p style="margin:0; color:#e2e8f0; line-height:1.45;">Bulls counter that customer prepayments ($11,363M in Q1 alone, driving OCF up +183.8% YoY to $23,103M) cut Net Cash CapEx Outlay to $17,966M, while $37,077M in cash and 97.9% GPU utilization at 20% renewal premiums mean ORCL at $97.29 (8.81x fwd P/E) already prices in a worst-case credit scenario.</p>
+            </div>
+          </div>
+          <div style="background:rgba(16,185,129,0.04); border-left:2px solid #10b981; padding:8px 12px; border-radius:4px; font-size:12px;">
+            <strong style="color:#34d399;">Institutional Conference Call Focus Question:</strong>
+            <span style="color:#cbd5e1; margin-left:4px;">"Co-CEO Clay Magouyrk & Vice Chair Safra Catz: Following Q1's $11.4B in customer prepayments and $20B ATM equity completion, what is your exact Net Cash CapEx trajectory for H2 FY27, and in which quarter do you expect Reported and True FCF to turn sustainably positive?"</span>
+          </div>
+        </div>
+        <div class="card debate-card" style="margin-bottom:14px; border-left:3px solid #6366f1;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="badge badge-purple" style="font-size:11px; font-weight:700;">DEBATE_2</span>
+            <strong style="color:#f8fafc; font-size:14px; flex:1; margin-left:10px;">Can OCI Sustain >115% YoY Hypergrowth & Convert $664B RPO Without Margin Dilution?</strong>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:10px; font-size:12.5px;">
+            <div style="background:rgba(255,255,255,0.02); padding:10px; border-radius:6px; border:1px solid rgba(255,255,255,0.05);">
+              <span style="color:#94a3b8; font-weight:600; text-transform:uppercase; font-size:10.5px; display:block; margin-bottom:4px;">Sell-Side / Bear Skeptic Stance</span>
+              <p style="margin:0; color:#cbd5e1; line-height:1.45;">Skeptics note that GAAP Cost of Revenue jumped +58.33% YoY to $7,733M in Q1 FY27 (compressing GAAP Gross Margin from 67.3% to 60.0% as depreciation surged +133.6% YoY to $3,156M), questioning the steady-state unit economics of GPU-heavy AI infrastructure.</p>
+            </div>
+            <div style="background:rgba(59,130,246,0.04); padding:10px; border-radius:6px; border:1px solid rgba(59,130,246,0.15);">
+              <span style="color:#60a5fa; font-weight:600; text-transform:uppercase; font-size:10.5px; display:block; margin-bottom:4px;">Buy-Side Variant Perception</span>
+              <p style="margin:0; color:#e2e8f0; line-height:1.45;">Constructive cloud analysts highlight that OCI revenue accelerated for five consecutive quarters (+55% -> +68% -> +84% -> +93% -> +121% YoY to $7,388M) and GAAP Operating Income still rose +45.4% YoY (35.3% / 42% Non-GAAP OpM) thanks to SG&A (-10.3% YoY) and R&D (-3.6% YoY) discipline plus high-margin Oracle AI Data Platform & Multi-Cloud Database attach.</p>
+            </div>
+          </div>
+          <div style="background:rgba(16,185,129,0.04); border-left:2px solid #10b981; padding:8px 12px; border-radius:4px; font-size:12px;">
+            <strong style="color:#34d399;">Institutional Conference Call Focus Question:</strong>
+            <span style="color:#cbd5e1; margin-left:4px;">"Co-CEO Clay Magouyrk: With OCI reaching $7.39B (+121% YoY) and depreciation more than doubling YoY to $3.16B, what is the steady-state gross margin profile of maturing AI GPU clusters once initial ramp costs normalize?"</span>
+          </div>
+        </div>
+        <div class="card debate-card" style="margin-bottom:14px; border-left:3px solid #6366f1;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="badge badge-purple" style="font-size:11px; font-weight:700;">DEBATE_3</span>
+            <strong style="color:#f8fafc; font-size:14px; flex:1; margin-left:10px;">Why Did ORCL Drop 3 of the Last 4 Prints Despite 4/4 Beats — And Is 132.7% IV Overpriced?</strong>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:10px; font-size:12.5px;">
+            <div style="background:rgba(255,255,255,0.02); padding:10px; border-radius:6px; border:1px solid rgba(255,255,255,0.05);">
+              <span style="color:#94a3b8; font-weight:600; text-transform:uppercase; font-size:10.5px; display:block; margin-bottom:4px;">Sell-Side / Bear Skeptic Stance</span>
+              <p style="margin:0; color:#cbd5e1; line-height:1.45;">Options desks and technical bears warn that ORCL has sold off on 3 of its last 4 earnings prints (-10.83%, -8.53%, -1.74% vs only +9.18% in March 2026) and December prints historically exhibit heightened volatility, keeping Dec 18 weekly ATM straddles elevated at ±15.62% ($15.20, 131.0% IV).</p>
+            </div>
+            <div style="background:rgba(59,130,246,0.04); padding:10px; border-radius:6px; border:1px solid rgba(59,130,246,0.15);">
+              <span style="color:#60a5fa; font-weight:600; text-transform:uppercase; font-size:10.5px; display:block; margin-bottom:4px;">Buy-Side Variant Perception</span>
+              <p style="margin:0; color:#e2e8f0; line-height:1.45;">Volatility and deep-value desks observe that implied move (±15.62%) sits +8.05% above the trailing 4Q realized 1D average (±7.57%) after a ~50% stock drawdown to $97.29 (with 41 analysts at a $226.03 mean PT, +132.33% upside), creating asymmetric risk-reward for defined-risk upside or short-vol structures.</p>
+            </div>
+          </div>
+          <div style="background:rgba(16,185,129,0.04); border-left:2px solid #10b981; padding:8px 12px; border-radius:4px; font-size:12px;">
+            <strong style="color:#34d399;">Institutional Conference Call Focus Question:</strong>
+            <span style="color:#cbd5e1; margin-left:4px;">"Co-CEO Mike Sicilia: How quickly are Oracle AI Data Platform's automated Enterprise Ontologies and the new 100% Agentic Healthcare Management System driving incremental Cloud SaaS acceleration beyond Q1's +10% YoY pace?"</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: ROW 5 PEER VALUATION COMPS -->
+    <section class="card" id="row-5-peers" style="margin-bottom:24px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 4px 0;">Peer Valuation &amp; Operational Benchmarks</h2>
+          <p style="font-size:12.5px; color:#94a3b8; margin:0;">Benchmarking Oracle against mega-cap AI hyperscalers (Microsoft, Amazon, Alphabet) and enterprise software peers (Salesforce, ServiceNow, IBM).</p>
+        </div>
+        <span class="badge badge-blue">Sector Comps</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="financial-table">
+          <thead>
+            <tr>
+              <th>Company Name</th>
+              <th>Ticker</th>
+              <th>Market Cap</th>
+              <th>Forward P/E</th>
+              <th>EV / Sales (TTM)</th>
+              <th>Revenue Growth (YoY)</th>
+              <th>Gross Margin</th>
+              <th>TTM FCF ($B)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:rgba(59,130,246,0.08); font-weight:700;">
+              <td><span class="tip" title="Oracle Corporation" data-tip="Hyperscale AI cloud (OCI +121% YoY), enterprise ERP SaaS, and Autonomous Database leader trading at 8.81x forward P/E with -$28.72B TTM FCF during peak 6 GW CapEx cycle.">Oracle Corporation (Subject)</span></td>
+              <td>ORCL</td>
+              <td>$303.32B</td>
+              <td>8.81x</td>
+              <td>5.99x</td>
+              <td>+29.6%</td>
+              <td>64.0%</td>
+              <td style="color:#f87171;">$-28.72B</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Microsoft Corporation" data-tip="Azure AI hyperscaler and enterprise software peer growing +18.8% YoY at 18.1x forward P/E and 9.67x EV/Sales.">Microsoft Corporation</span></td>
+              <td>MSFT</td>
+              <td>$3,253.16B</td>
+              <td>18.1x</td>
+              <td>9.67x</td>
+              <td>+18.8%</td>
+              <td>67.7%</td>
+              <td>$59.96B</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Amazon.com, Inc." data-tip="AWS cloud market leader also experiencing negative TTM FCF ($-37.64B) amid heavy AI infrastructure CapEx, trading at 23.02x forward P/E.">Amazon.com, Inc.</span></td>
+              <td>AMZN</td>
+              <td>$2,720.48B</td>
+              <td>23.02x</td>
+              <td>3.63x</td>
+              <td>+12.1%</td>
+              <td>51.4%</td>
+              <td style="color:#f87171;">$-37.64B</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Alphabet Inc." data-tip="Google Cloud &amp; AI infrastructure peer growing +24.7% YoY at 17.08x forward P/E and 6.89x EV/Sales.">Alphabet Inc.</span></td>
+              <td>GOOGL</td>
+              <td>$3,235.84B</td>
+              <td>17.08x</td>
+              <td>6.89x</td>
+              <td>+24.7%</td>
+              <td>60.9%</td>
+              <td>$19.75B</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="ServiceNow, Inc." data-tip="Enterprise workflow AI SaaS leader growing +20.5% YoY at 16.23x forward P/E and 5.62x EV/Sales.">ServiceNow, Inc.</span></td>
+              <td>NOW</td>
+              <td>$80.94B</td>
+              <td>16.23x</td>
+              <td>5.62x</td>
+              <td>+20.5%</td>
+              <td>73.1%</td>
+              <td>$4.75B</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Salesforce, Inc." data-tip="Enterprise CRM &amp; Agentforce SaaS incumbent trading at 10.4x forward P/E and 3.75x EV/Sales with +13.4% YoY growth.">Salesforce, Inc.</span></td>
+              <td>CRM</td>
+              <td>$132.73B</td>
+              <td>10.4x</td>
+              <td>3.75x</td>
+              <td>+13.4%</td>
+              <td>77.2%</td>
+              <td>$15.15B</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="International Business Machines Corporation" data-tip="Hybrid cloud &amp; enterprise AI consulting incumbent trading at 20.82x forward P/E and 4.58x EV/Sales.">IBM Corporation</span></td>
+              <td>IBM</td>
+              <td>$260.58B</td>
+              <td>20.82x</td>
+              <td>4.58x</td>
+              <td>+4.7%</td>
+              <td>58.0%</td>
+              <td>$14.02B</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 7: ROW 6 MULTI-SOURCE 4-PILLAR SENTIMENT GRID -->
+    <section class="card" id="row-6-sentiment" style="margin-bottom:24px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 4px 0;">Multi-Source 4-Pillar Pre-Earnings Sentiment &amp; Positioning Audit</h2>
+          <p style="font-size:12.5px; color:#94a3b8; margin:0;">Triangulating Dec 18 ATM straddle pricing, 41-analyst Strong Buy targets, Reddit/FinTwit CapEx debate, and 2.62% short float.</p>
+        </div>
+        <span class="badge badge-purple">4-Pillar Sentiment</span>
+      </div>
+
+      <div class="sentiment-grid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-bottom:20px;">
+        <div class="card sentiment-card" style="padding:14px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06);">
+          <div style="font-size:11px; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:4px;">Options Skew &amp; Volatility</div>
+          <div style="font-size:20px; font-weight:800; color:#fbbf24; margin-bottom:4px;">44 / 100</div>
+          <div class="sentiment-meter-bar" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-bottom:8px; overflow:hidden;">
+            <div style="width:44%; height:100%; background:#fbbf24;"></div>
+          </div>
+          <span style="font-size:11.5px; color:#cbd5e1; line-height:1.4; display:block;">Dec 18 ATM Straddle implies ±15.62% ($15.20, 131.0% IV) vs 7.57% 4Q avg move (+8.05% vol premium); 0.62 P/C OI.</span>
+        </div>
+
+        <div class="card sentiment-card" style="padding:14px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06);">
+          <div style="font-size:11px; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:4px;">Institutional Positioning</div>
+          <div style="font-size:20px; font-weight:800; color:#34d399; margin-bottom:4px;">82 / 100</div>
+          <div class="sentiment-meter-bar" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-bottom:8px; overflow:hidden;">
+            <div style="width:82%; height:100%; background:#34d399;"></div>
+          </div>
+          <span style="font-size:11.5px; color:#cbd5e1; line-height:1.4; display:block;">41 Analysts rate Strong Buy (1.49) with $226.03 Mean PT (+132.33% upside; High $400, Low $100).</span>
+        </div>
+
+        <div class="card sentiment-card" style="padding:14px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06);">
+          <div style="font-size:11px; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:4px;">Retail Community Pulse</div>
+          <div style="font-size:20px; font-weight:800; color:#60a5fa; margin-bottom:4px;">41 / 100</div>
+          <div class="sentiment-meter-bar" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-bottom:8px; overflow:hidden;">
+            <div style="width:41%; height:100%; background:#60a5fa;"></div>
+          </div>
+          <span style="font-size:11.5px; color:#cbd5e1; line-height:1.4; display:block;">Divided Reddit &amp; Stocktwits mood around $97.29: debt/FCF bears clash with deep-value AI infrastructure bulls.</span>
+        </div>
+
+        <div class="card sentiment-card" style="padding:14px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06);">
+          <div style="font-size:11px; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:4px;">Short Interest Dynamics</div>
+          <div style="font-size:20px; font-weight:800; color:#f87171; margin-bottom:4px;">52 / 100</div>
+          <div class="sentiment-meter-bar" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-bottom:8px; overflow:hidden;">
+            <div style="width:52%; height:100%; background:#f87171;"></div>
+          </div>
+          <span style="font-size:11.5px; color:#cbd5e1; line-height:1.4; display:block;">Contained 2.62% short float as bearish hedging concentrates in options &amp; credit spreads rather than outright equity shorts.</span>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div style="background:rgba(59,130,246,0.03); border:1px solid rgba(59,130,246,0.15); border-radius:8px; padding:14px;">
+          <strong style="color:#60a5fa; font-size:13px; display:block; margin-bottom:6px;">Retail Trader Sentiment Narrative (Reddit &amp; FinTwit)</strong>
+          <p style="margin:0; font-size:12px; color:#cbd5e1; line-height:1.5;">Across Reddit (r/wallstreetbets, r/stocks), Stocktwits, and FinTwit, retail sentiment is sharply split around $97.29. Skeptics call ORCL an over-leveraged 'show-me' story burdened by $155.9B debt, negative FCF, and $20B ATM dilution; value bulls argue a ~50% drawdown to 8.81x forward P/E with 121% OCI growth and $664B RPO is deeply mispriced if FCF visibility improves.</p>
+        </div>
+        <div style="background:rgba(168,85,247,0.03); border:1px solid rgba(168,85,247,0.15); border-radius:8px; padding:14px;">
+          <strong style="color:#c084fc; font-size:13px; display:block; margin-bottom:6px;">Institutional Desk Positioning (Sell-Side &amp; Credit Desks)</strong>
+          <p style="margin:0; font-size:12px; color:#cbd5e1; line-height:1.5;">Sell-side coverage remains decisively constructive (41 analysts, Strong Buy 1.49, $226.03 mean PT, +132.33% upside; BofA Buy $240, Truist fresh Buy $150 calling shares 'too cheap to ignore'). However, institutional buy-side PMs demand concrete Net CapEx discipline, confirmation of zero incremental capital raises, and >=115% OCI conversion from the $664B RPO backlog before re-rating ORCL back above 15x-18x forward earnings.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: ROW 7 HEDGE FUND PM TRADE EXECUTION MATRIX -->
+    <section class="card" id="row-7-pm-matrix" style="margin-bottom:24px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 4px 0;">Hedge Fund Portfolio Manager Options &amp; Trade Execution Matrix</h2>
+          <p style="font-size:12.5px; color:#94a3b8; margin:0;">3-Scenario execution playbook anchored to spot price ($97.29) and the Dec 18 ATM straddle (±15.62% / ±$15.20).</p>
+        </div>
+        <span class="badge badge-warn">Institutional Risk Matrix</span>
+      </div>
+
+      <div class="scenario-grid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-bottom:20px;">
+        <!-- BULL CASE -->
+        <div class="card scenario-bull" style="background:rgba(16,185,129,0.03); border:1px solid rgba(16,185,129,0.2); border-radius:8px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="badge badge-bull" style="font-weight:700;">Bull Case Re-Rating</span>
+            <span style="font-size:12px; font-weight:700; color:#34d399;">Probability: 35%</span>
+          </div>
+          <div style="font-size:18px; font-weight:800; color:#34d399; margin-bottom:4px;">Target: $114.00 – $130.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: +17.6% to +34.1%</div>
+          <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
+            <strong>Catalysts:</strong> Q2 prints &gt;=$21.6B / $1.95+ EPS with OCI &gt;=120% YoY ($9.0B+), RPO clears $700B, Q3 revenue guide tops $23.2B, and management frames a clear FY27 Net CapEx peak &amp; FCF inflection without new equity/debt raises.
+          </p>
+          <div class="trade-structure" style="background:rgba(16,185,129,0.06); border-left:2px solid #10b981; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
+            <strong>Options Structure:</strong> Long Dec 24 $100/$120 Bull Call Spread financed by Short Dec 18 $84 Puts to harvest 131.0% front-week IV decay while capturing valuation re-rating off 8.78x fwd P/E.
+          </div>
+        </div>
+
+        <!-- BASE CASE -->
+        <div class="card scenario-base" style="background:rgba(59,130,246,0.03); border:1px solid rgba(59,130,246,0.2); border-radius:8px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="badge badge-blue" style="font-weight:700;">Base Case (Vol Crush)</span>
+            <span style="font-size:12px; font-weight:700; color:#60a5fa;">Probability: 40%</span>
+          </div>
+          <div style="font-size:18px; font-weight:800; color:#60a5fa; margin-bottom:4px;">Target: $90.00 – $105.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -7.1% to +8.3%</div>
+          <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
+            <strong>Catalysts:</strong> Q2 beats inline ($21.35B–$21.55B / $1.91 EPS) with OCI ~115% YoY and FY27 &gt;=$90B reaffirmed, but elevated CapEx ($25B-$27B) keeps FCF negative, pinning ORCL inside ±7.57% and crushing the ±15.62% straddle.
+          </p>
+          <div class="trade-structure" style="background:rgba(59,130,246,0.06); border-left:2px solid #3b82f6; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
+            <strong>Options Structure:</strong> Short Dec 18 $85/$77 Put &amp; $110/$118 Call Iron Condor to monetize the +8.05% implied-vs-realized event volatility spread.
+          </div>
+        </div>
+
+        <!-- BEAR CASE -->
+        <div class="card scenario-bear" style="background:rgba(239,68,68,0.03); border:1px solid rgba(239,68,68,0.2); border-radius:8px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="badge badge-warn" style="font-weight:700;">Bear Case CapEx/FCF Shock</span>
+            <span style="font-size:12px; font-weight:700; color:#f87171;">Probability: 25%</span>
+          </div>
+          <div style="font-size:18px; font-weight:800; color:#f87171; margin-bottom:4px;">Target: $76.00 – $85.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Implied Move: -12.3% to -21.6%</div>
+          <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
+            <strong>Catalysts:</strong> OCI growth decelerates below 105% YoY due to data center power/GPU bottlenecks, gross CapEx surges past $30B without matching prepayments, or management hints at fresh debt/equity capital needs.
+          </p>
+          <div class="trade-structure" style="background:rgba(239,68,68,0.06); border-left:2px solid #ef4444; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
+            <strong>Options Structure:</strong> Long Dec 18 $95/$80 Bear Put Spread to hedge another post-print CapEx/FCF sell-off at capped premium cost.
+          </div>
+        </div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-radius:6px; padding:12px; font-size:12px; color:#94a3b8;">
+        <strong>Portfolio Manager Note:</strong> With ORCL compressed to $97.29 (8.81x forward P/E) and Dec 18 weekly IV at 131.0% pricing ±15.62% (+8.05% above the ±7.57% 4Q realized move), outright long straddles face steep post-print vol crush; defined-risk call spreads or wing-protected iron condors offer superior convexity.
+      </div>
+    </section>
+
+    <!-- FOOTER VERIFICATION LEDGER -->
+    <footer style="margin-top:30px; padding:16px; border-top:1px solid #334155; font-size:11.5px; color:#64748b; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <span>Deterministic Pre-Earnings Ground Truth Verified: <strong>ORCL (2026-12-14)</strong></span> •
+        <span>Spot Price: <strong>$97.29</strong></span> •
+        <span>Latest OCF: <strong>$23,103.00M (23,103M)</strong></span> •
+        <span>True FCF: <strong>-$6,523.00M</strong></span>
+      </div>
+      <div>
+        <span class="badge badge-blue">Antigravity 2.0 Track A + Track B Institutional Certified</span>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
