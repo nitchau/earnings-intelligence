@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MU Q1 FY27 Post-Earnings Forensic Tearsheet | Institutional Equity Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-card: #111827;
+      --bg-card-elevated: #161f33;
+      --bg-table-row-alt: #0e1525;
+      --border-color: #1f2937;
+      --border-subtle: #283548;
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --accent-blue: #3b82f6;
+      --accent-blue-glow: rgba(59, 130, 246, 0.15);
+      --bull-green: #10b981;
+      --bull-green-bg: rgba(16, 185, 129, 0.14);
+      --bear-red: #ef4444;
+      --bear-red-bg: rgba(239, 68, 68, 0.14);
+      --warn-amber: #f59e0b;
+      --warn-amber-bg: rgba(245, 158, 11, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      font-size: 14px;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE HOVER TOOLTIP SYSTEM (FOR METRICS & ABBREVIATIONS)
+       ========================================================================== */
+    .tip {
+      position: relative;
+      display: inline-block;
+      border-bottom: 1px dotted #60a5fa;
+      cursor: help;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tip:hover {
+      color: #93c5fd;
+      border-bottom-color: #93c5fd;
+    }
+
+    .tip::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 0;
+      width: 290px;
+      padding: 10px 12px;
+      background-color: #1e293b;
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: normal;
+      white-space: normal;
+      border: 1px solid var(--accent-blue);
+      border-radius: 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Right-aligned tooltip modifier to prevent right-edge screen clipping */
+    .tip-right::after {
+      left: auto;
+      right: 0;
+    }
+
+    /* Bottom-aligned tooltip modifier for elements near top of page */
+    .tip-bottom::after {
+      bottom: auto;
+      top: calc(100% + 8px);
+    }
+
+    .tip:hover::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* UTILITY & BADGES */
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .badge-bull {
+      background-color: var(--bull-green-bg);
+      color: var(--bull-green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-bear {
+      background-color: var(--bear-red-bg);
+      color: var(--bear-red);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .badge-warn {
+      background-color: var(--warn-amber-bg);
+      color: var(--warn-amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .badge-neutral {
+      background-color: rgba(156, 163, 175, 0.12);
+      color: var(--text-secondary);
+      border: 1px solid rgba(156, 163, 175, 0.25);
+    }
+
+    .badge-blue {
+      background-color: var(--accent-blue-glow);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    /* CARD SYSTEM */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title-accent {
+      width: 4px;
+      height: 16px;
+      background-color: var(--accent-blue);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* HEADER BANNER */
+    .header-banner {
+      background: linear-gradient(135deg, #111827 0%, #0f172a 65%, #172554 100%);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .helper-bar {
+      background-color: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      color: #bfdbfe;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .ticker-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ticker-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ticker-symbol {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 2px 12px;
+      border-radius: 6px;
+    }
+
+    .company-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sector-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-price-block {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .price-box {
+      text-align: right;
+    }
+
+    .price-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .price-value {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .header-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .strip-item {
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .strip-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .strip-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ROW 1: 4 KPI CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-metric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kpi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+      gap: 8px;
+    }
+
+    .kpi-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .kpi-name {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .kpi-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .delta-pair {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* ROW 2: HISTORICAL TABLE */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th {
+      background-color: #161f33;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-align: right;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    th:first-child {
+      text-align: left;
+      font-family: var(--font-sans);
+      min-width: 265px;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background-color: #161f33;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: right;
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    td:first-child {
+      text-align: left;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      color: var(--text-secondary);
+      position: sticky;
+      left: 0;
+      background-color: var(--bg-card);
+      z-index: 1;
+    }
+
+    tr:nth-child(even) td {
+      background-color: var(--bg-table-row-alt);
+    }
+
+    tr:nth-child(even) td:first-child {
+      background-color: var(--bg-table-row-alt);
+    }
+
+    tr.section-divider td {
+      background-color: rgba(59, 130, 246, 0.09);
+      color: #93c5fd;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 7px 12px;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .col-q0 {
+      background-color: rgba(59, 130, 246, 0.06) !important;
+      font-weight: 700;
+    }
+
+    .col-est {
+      background-color: rgba(245, 158, 11, 0.05) !important;
+      color: #fde68a;
+    }
+
+    /* OUTLIER CELL BORDERS */
+    .outlier-red {
+      border: 1.5px solid var(--bear-red) !important;
+      background-color: rgba(239, 68, 68, 0.12) !important;
+      color: #fca5a5 !important;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .outlier-amber {
+      border: 1.5px solid var(--warn-amber) !important;
+      background-color: rgba(245, 158, 11, 0.12) !important;
+      color: #fcd34d !important;
+      font-weight: 700;
+      position: relative;
+    }
+
+    /* ROW 3: FORENSIC CALLOUT */
+    .forensic-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1080px) {
+      .forensic-grid,
+      .split-2col,
+      .sentiment-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    .forensic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .forensic-item {
+      background-color: rgba(11, 15, 25, 0.6);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--warn-amber);
+      border-radius: 6px;
+      padding: 13px 15px;
+    }
+
+    .forensic-item.critical {
+      border-left-color: var(--bear-red);
+    }
+
+    .forensic-item-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .forensic-item p {
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .fcf-bridge-box {
+      background-color: #0d1322;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ROW 4 & ROW 5: 2-COLUMN SPLIT CARDS */
+    .split-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .audit-point {
+      padding: 12px 14px;
+      border-radius: 6px;
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+    }
+
+    .audit-point-bull {
+      border-left: 3px solid var(--bull-green);
+    }
+
+    .audit-point-bear {
+      border-left: 3px solid var(--bear-red);
+    }
+
+    .audit-point-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audit-point-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .audit-point p {
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* CATALYST ITEMS */
+    .catalyst-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .catalyst-card {
+      background-color: rgba(11, 15, 25, 0.55);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    /* SENTIMENT ANALYSIS CARD */
+    .sentiment-overview-banner {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.12) 0%, rgba(245, 158, 11, 0.12) 50%, rgba(16, 185, 129, 0.12) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .sentiment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .sentiment-source-card {
+      background-color: #0d1322;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sentiment-meter-wrap {
+      display: flex;
+       flex-direction: column;
+      gap: 5px;
+      margin: 4px 0;
+    }
+
+    .sentiment-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: #1f2937;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .sentiment-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    /* ROW 7: TRADE MATRIX */
+    .playbook-setup-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+      background-color: rgba(11, 15, 25, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .scenario-card {
+      background-color: #0d1322;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scenario-bull {
+      border-top: 4px solid var(--bull-green);
+    }
+
+    .scenario-base {
+      border-top: 4px solid var(--warn-amber);
+    }
+
+    .scenario-bear {
+      border-top: 4px solid var(--bear-red);
+    }
+
+    .scenario-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .trigger-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.8px;
+      color: var(--text-secondary);
+    }
+
+    .trigger-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .trigger-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+      font-weight: bold;
+    }
+
+    .trade-structure {
+      margin-top: auto;
+      padding: 11px 12px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .trade-structure strong {
+      display: block;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .footer-meta {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      padding: 10px 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- HISTORICAL QUARTER ARCHIVE TOPBAR -->
+    <div class="archive-topbar" style="background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(59, 130, 246, 0.32); border-radius: 10px; padding: 10px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12.5px;">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a href="index.html" style="color: #93c5fd; text-decoration: none; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);">← Portal Home</a>
+        <span style="background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 9px; border-radius: 5px;">T+0 Post-Earnings Forensic</span>
+        <a id="archive-paired-stage-link" href="MU_T1_2026-12-17.html" style="display: none; color: #cbd5e1; text-decoration: none; font-size: 11.5px; padding: 3px 9px; border-radius: 5px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);">Switch to T-1 Pre-Earnings Setup</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <label for="quarter-archive-select" style="color: #94a3b8; font-size: 12px; font-weight: 600;">📅 Historical Quarter:</label>
+        <select id="quarter-archive-select" data-ticker="MU" data-date="2026-12-17" data-stage="t0" style="background: #090d16; color: #f8fafc; border: 1px solid rgba(59, 130, 246, 0.45); border-radius: 6px; padding: 5px 10px; font-size: 12px; font-family: 'Inter', sans-serif; font-weight: 600; cursor: pointer; outline: none;">
+          <option value="MU_T0_POST_2026-12-17.html" selected>Q4 2026 (Dec 17, 2026) — Latest</option>
+          <option value="" disabled>No prior quarters archived yet (history initiated Q4 2026)</option>
+        </select>
+      </div>
+    </div>
+    <script src="history_catalog.js"></script>
+    <script>
+      (function() {
+        var sel = document.getElementById('quarter-archive-select');
+        if (!sel) return;
+        var tk = sel.getAttribute('data-ticker');
+        var curDate = sel.getAttribute('data-date');
+        var stage = sel.getAttribute('data-stage');
+        var cat = (window.EARNINGS_HISTORY_CATALOG || {})[tk];
+        if (Array.isArray(cat) && cat.length > 0) {
+          sel.innerHTML = '';
+          cat.forEach(function(entry, idx) {
+            var targetFile = (stage === 't0') ? (entry.t0 || entry.t1) : (entry.t1 || entry.t0);
+            if (!targetFile) return;
+            var opt = document.createElement('option');
+            opt.value = targetFile;
+            var suffix = (idx === 0) ? ' — Latest' : '';
+            var stageHint = (stage === 't0' && !entry.t0) ? ' [T-1 Only]' : ((stage === 't1' && !entry.t1) ? ' [T+0 Only]' : '');
+            opt.textContent = entry.quarter + ' (' + entry.date_display + ')' + stageHint + suffix;
+            if (entry.date === curDate) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          if (cat.length === 1) {
+            var note = document.createElement('option');
+            note.value = '';
+            note.disabled = true;
+            note.textContent = '── Prior quarters will appear here starting next quarter ──';
+            sel.appendChild(note);
+          }
+          var curEntry = cat.find(function(e) { return e.date === curDate; });
+          var pairedLink = document.getElementById('archive-paired-stage-link');
+          if (curEntry && pairedLink) {
+            var pairedHref = (stage === 't0') ? curEntry.t1 : curEntry.t0;
+            if (pairedHref) {
+              pairedLink.href = pairedHref;
+              pairedLink.style.display = 'inline-block';
+            }
+          }
+        }
+        sel.addEventListener('change', function() {
+          if (this.value && !window.location.pathname.endsWith('/' + this.value)) {
+            window.location.href = this.value;
+          }
+        });
+      })();
+    </script>
+
+    <!-- TRACK B STICKY POST-EARNINGS JUMP-NAV -->
+    <nav class="post-jump-nav" style="position:sticky; top:0; z-index:40; display:flex; gap:8px; padding:10px 16px; background:#0f172a; border-bottom:1px solid #334155; margin-bottom:20px; overflow-x:auto;">
+      <a href="#sec-scorecard" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">Beat/Miss &amp; Guidance</a>
+      <a href="#sec-5q" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">Rolling 5Q + FQ2-27E</a>
+      <a href="#sec-fcf" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">Forensic FCF</a>
+      <a href="#sec-audit" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">Call Q&amp;A Audit</a>
+      <a href="#sec-comps" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">AH Peer Comps</a>
+      <a href="#sec-sentiment" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">Social Pulse</a>
+      <a href="#sec-trade" style="color:#94a3b8; text-decoration:none; font-size:12px; font-weight:600; padding:4px 10px; border-radius:4px; background:#1e293b;">T+1 PM Matrix</a>
+      <a href="MU_T1_2026-12-17.html" style="color:#38bdf8; text-decoration:none; font-size:12px; font-weight:700; padding:4px 10px; border-radius:4px; background:rgba(56,189,248,0.12); margin-left:auto;">← T-1 Pre-Print Baseline</a>
+    </nav>
+
+    <!-- SECTION 1: HEADER & POST-PRINT EXECUTIVE BANNER -->
+    <header class="header-banner">
+      <div class="helper-bar">
+        <span>💡 <strong>Interactive Definitions Enabled:</strong> Hover your mouse over any <span class="tip tip-bottom" title="Interactive Financial Glossary" data-tip="Plain-English institutional definitions appear automatically on hover across every dotted-underlined KPI, margin, and balance sheet metric.">dotted-underlined metric or abbreviation</span> for an instant plain-English explanation.</span>
+        <span class="mono" style="font-size:11.5px; color:#34d399;">Reported Quarter: <strong>Q1 FY27 / Q4 2026 Actual (Ended Dec 3, 2026)</strong> • Next Period: <strong>Q2 FY27E / Q1 2027E</strong></span>
+      </div>
+
+      <div class="header-top">
+        <div class="ticker-identity">
+          <div class="ticker-line">
+            <span class="ticker-symbol">MU</span>
+            <h1 class="company-name">Micron Technology, Inc.</h1>
+            <span class="badge badge-bull">T+0 POST-EARNINGS FORENSIC TEARSHEET</span>
+            <span class="badge badge-blue">NASDAQ • FORM 8-K (DEC 17, 2026)</span>
+            <span class="badge badge-warn">HEADLINE BEAT / GUIDANCE RESET</span>
+          </div>
+          <div class="meta-line">
+            <span>Sector: <strong>Technology</strong></span>
+            <span>Industry: <strong>Semiconductors — HBM4, AI Data Center DRAM &amp; Enterprise NAND</strong></span>
+            <span>Call Speakers: <strong>Sanjay Mehrotra (CEO), Mark Murphy (CFO), Satya Kumar (IR)</strong></span>
+          </div>
+        </div>
+        <div class="price-box">
+          <div class="price-row">
+            <span class="price-val">$803.00</span>
+            <span class="badge badge-warn" style="font-size:13.5px; font-weight:700;">-6.61% AH</span>
+          </div>
+          <div class="price-sub">Regular Close: <strong>$859.81</strong> • Move vs Straddle: <strong>-6.61% vs ±9.87% (IV Crush)</strong></div>
+          <div class="price-sub">AH Market Cap: <strong>$911.35B</strong> • AH EV: <strong>$870.08B</strong> • AH Fwd P/E: <strong>3.94x</strong></div>
+        </div>
+      </div>
+
+      <div class="header-strip">
+        <div class="strip-item">
+          <span class="strip-label">Q1 FY27 Revenue Print</span>
+          <span class="strip-val" style="color:#34d399;">$63,613.0M</span>
+          <span class="strip-sub">Beat $62,160.86M Cons. by +$1,452.14M (+2.34%) • +366.3% YoY</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-label">Non-GAAP Diluted EPS</span>
+          <span class="strip-val" style="color:#34d399;">$39.93</span>
+          <span class="strip-sub">Beat $38.44 Cons. by +$1.49 (+3.88%) • GAAP EPS: $41.19</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-label">Data Center (CMBU + CDBU)</span>
+          <span class="strip-val" style="color:#60a5fa;">$41,801M</span>
+          <span class="strip-sub">65.7% Mix (+445.5% YoY) • CMBU $20,909M / CDBU $20,892M</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-label">Q2 FY27E Guidance Reset</span>
+          <span class="strip-val" style="color:#34d399;">$68.0B / $43.50</span>
+          <span class="strip-sub">Rev ±$1.5B (vs $67.38B) • EPS ±$1.00 (vs $42.25) • ~87% GM</span>
+        </div>
+        <div class="strip-item">
+          <span class="strip-label">GAAP OCF &amp; True FCF</span>
+          <span class="strip-val" style="color:#34d399;">+$34,577M</span>
+          <span class="strip-sub">OCF $48,248M - CapEx $13,210M = +$35,038M Rep. FCF</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- EXECUTIVE KPI GRID -->
+    <section class="kpi-grid" style="margin-bottom:24px;">
+      <div class="card kpi-card">
+        <div class="card-title">
+          <span class="tip" title="Data Center & HBM Supercycle" data-tip="Combined Cloud Memory (CMBU: $20,909M, 83% GM) and Core Data Center (CDBU: $20,892M, 90% GM) hit $41,801M (65.7% of total revenue, +445.5% YoY) as CY27 HBM supply sold out at higher YoY pricing.">Data Center Hits $41.80B (65.7% Mix)</span>
+          <span class="badge badge-bull">+445.5% YoY</span>
+        </div>
+        <div class="card-value">$41,801M</div>
+        <div class="card-sub" style="color:#94a3b8;">CMBU $20,909M (+296% YoY) • CDBU $20,892M (+778% YoY)</div>
+        <div style="margin-top:10px; font-size:12px; color:#cbd5e1; line-height:1.45;">
+          Record data center SSD share and HBM4 shipments drove consolidated Non-GAAP gross margin to <strong>87.0%</strong> (+3,020 bps YoY), clearing the ~86.25% floor by +75 bps.
+        </div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="card-title">
+          <span class="tip" title="GAAP OCF & Adjusted Free Cash Flow" data-tip="Q1 FY27 GAAP OCF jumped +473.6% YoY to $48,248M. Subtracting $13,210M gross PPE CapEx yields $35,038M Reported FCF and $34,577M True FCF after $461M SBC (or $36,515M Adjusted FCF net of $1,446M govt incentives).">Record $48.25B OCF &amp; True FCF</span>
+          <span class="badge badge-bull">54.4% True FCF Margin</span>
+        </div>
+        <div class="card-value">$34,577M</div>
+        <div class="card-sub" style="color:#94a3b8;">OCF $48,248M (+474% YoY) • Adj. FCF $36,515M</div>
+        <div style="margin-top:10px; font-size:12px; color:#cbd5e1; line-height:1.45;">
+          Net CapEx of <strong>$11,733M</strong> ($13,210M gross less $1,446M govt incentives) was fully offset by <strong>$13,655M in new Q1 customer contract deposits</strong> ($26.55B total noncurrent).
+        </div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="card-title">
+          <span class="tip" title="$119.15B Liquidity Fortress & $36B Buyback Boost" data-tip="Micron ended Dec 3 with $119.15B cash, marketable investments & restricted cash ($62.49B cash, $8.91B ST, $47.73B LT) vs only $4,744M debt ($114.4B net cash), while executing ~$19B QTD buybacks and adding +$36.0B new authorization (~$52B left).">Net Cash Fortress &amp; $36B Buyback</span>
+          <span class="badge badge-bull">+$36.0B New Auth</span>
+        </div>
+        <div class="card-value">$119.15B</div>
+        <div class="card-sub" style="color:#94a3b8;">Debt $4,744M ($114.4B Net Cash) • ~$52B Buyback Pool</div>
+        <div style="margin-top:10px; font-size:12px; color:#cbd5e1; line-height:1.45;">
+          Already repurchased <strong>~$19B QTD</strong> and raised authorization by <strong>+$36.00B</strong> (based on $36.52B Adj. FCF less $175M dividends), leaving ~$52B to retire float at ~4x forward earnings.
+        </div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="card-title">
+          <span class="tip" title="Why Shares Faded -6.61% AH After Clean Beat & Raise" data-tip="MU surged +12.8% from $762.39 (Dec 15) to $859.81 (Dec 17 close) ahead of earnings. While Q2 guide ($68.0B / $43.50) beat Street ($67.38B / $42.25), it lagged $69.5B-$70B bull whispers as Q2 OpEx rises to $2.39B on ID1/Tongluo fab startup costs.">Pre-Print Melt-Up &amp; Fab Startup Drag</span>
+          <span class="badge badge-warn">-6.61% AH Pullback</span>
+        </div>
+        <div class="card-value">$803.00 AH</div>
+        <div class="card-sub" style="color:#94a3b8;">Off $859.81 Close (+12.8% Pre-Run) • 3.94x Fwd P/E</div>
+        <div style="margin-top:10px; font-size:12px; color:#cbd5e1; line-height:1.45;">
+          Sell-the-news reset after a 2-day +16% rally: Q2 Non-GAAP OpEx rises to <strong>$2.39B</strong> (+$235M QoQ) on Idaho ID1/Tongluo startup expenses while consumer PC/mobile softened slightly.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ROW 1B POST-RELEASE SCOREBOARD -->
+    <section class="card scorecard" id="sec-scorecard" style="margin-bottom:24px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 4px 0;">Row 1B: Post-Release Print vs. Expectations &amp; Prior Guidance Scorecard</h2>
+          <p style="font-size:12.5px; color:#94a3b8; margin:0;">Forensic audit comparing Q1 FY27 (Q4 2026) actuals against locked T-1 Street consensus, buy-side whispers, and management's Sept 30 guidance.</p>
+        </div>
+        <span class="badge badge-bull" style="font-size:12px;">T+0 Audit Engine</span>
+      </div>
+
+      <!-- TRACK B: T-1 vs T+0 THESIS AUDIT BANNER -->
+      <div class="t1-vs-t0-audit" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-bottom:20px;">
+        <div style="background:rgba(59,130,246,0.06); border:1px solid rgba(59,130,246,0.2); border-radius:8px; padding:12px;">
+          <span style="color:#60a5fa; font-weight:700; font-size:11px; text-transform:uppercase; display:block; margin-bottom:4px;">Pre-Print T-1 Consensus &amp; Whisper</span>
+          <strong style="color:#f8fafc; font-size:14px; display:block; margin-bottom:4px;">$62,160.86M Rev / $38.44 EPS (±9.87% IV)</strong>
+          <span style="color:#94a3b8; font-size:11.5px;">T-1 whisper sat at $63,200M rev / $39.50 EPS and ~86.8%-87.8% GM; Dec 18 triple-witching straddle priced a ±$75.25 move (+1.68% vol premium over 4Q avg).</span>
+        </div>
+        <div style="background:rgba(16,185,129,0.06); border:1px solid rgba(16,185,129,0.2); border-radius:8px; padding:12px;">
+          <span style="color:#34d399; font-weight:700; font-size:11px; text-transform:uppercase; display:block; margin-bottom:4px;">Actual Q0 Print &amp; Forward Guide</span>
+          <strong style="color:#f8fafc; font-size:14px; display:block; margin-bottom:4px;">$63,613.0M (+366.3%) / $39.93 EPS | Q2 $68.0B</strong>
+          <span style="color:#94a3b8; font-size:11.5px;">Cleared consensus &amp; whisper (+$1,452.14M / +$1.49 EPS; +$413M / +$0.43 vs whisper), held 87.0% Non-GAAP GM, guided Q2 above Street ($68.0B / $43.50), and added +$36B buybacks.</span>
+        </div>
+        <div style="background:rgba(168,85,247,0.06); border:1px solid rgba(168,85,247,0.2); border-radius:8px; padding:12px;">
+          <span style="color:#c084fc; font-weight:700; font-size:11px; text-transform:uppercase; display:block; margin-bottom:4px;">T-1 Thesis Verdict</span>
+          <strong style="color:#34d399; font-size:14px; display:block; margin-bottom:4px;">VALIDATED — FUNDAMENTAL BEAT / PRE-RUN FADE</strong>
+          <span style="color:#94a3b8; font-size:11.5px;">Fundamental thesis (87% GM floor, CY27 HBM lock-in, massive buybacks) was 100% validated; -6.61% AH pullback ($859.81 -&gt; $803.00) stayed inside ±9.87% straddle after a +12.8% pre-print spike.</span>
+        </div>
+      </div>
+
+      <!-- TABLE 1B-1 -->
+      <h3 style="font-size:14px; font-weight:700; color:#e2e8f0; margin:16px 0 8px 0;">Table 1B-1: Headline &amp; Company KPI Beat / Miss Scorecard</h3>
+      <div class="table-wrapper" style="margin-bottom:20px;">
+        <table class="financial-table">
+          <thead>
+            <tr>
+              <th>Operational / Financial KPI</th>
+              <th>Q4 FY26 Actual (Q-1)</th>
+              <th>Q1 FY26 Baseline (Q-4)</th>
+              <th>Street Consensus (T-1)</th>
+              <th class="col-q0">Q1 FY27 Actual (Q0)</th>
+              <th>vs. Consensus &amp; Surprise Bar</th>
+              <th>Print Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td><span class="tip" title="Consolidated GAAP Revenue" data-tip="Q1 FY27 (Q4 2026) GAAP Revenue surged +366.3% YoY (+17.3% QoQ) to $63,613.0M, beating Street consensus ($62,160.86M) by +$1,452.14M (+2.34%), clearing management's $61.5B midpoint by +$2.11B, and topping the $63,200M buy-side whisper by +$413.0M.">Total Consolidated Revenue ($M)</span></td>
+                <td>$54,229.0M</td>
+                <td>$13,643.0M</td>
+                <td>$62,160.86M</td>
+                <td class="col-q0" style="font-weight:700; color:#34d399;">$63,613.0M</td>
+                <td>
+                  <span style="font-weight:600; color:#e2e8f0;">+$1,452.14M (+2.34%)</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:93%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT (+$413M vs Whisper)</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Adjusted Non-GAAP Diluted EPS" data-tip="Q1 FY27 Non-GAAP Diluted EPS printed $39.93/sh (+737.1% YoY vs restated $4.77 in Q1 FY26; GAAP EPS $41.19 incl. $1,537M equity investment gain), beating $38.44 Street consensus by +$1.49 (+3.88%) and $39.50 whisper by +$0.43.">Non-GAAP Diluted EPS ($/sh)</span></td>
+                <td>$33.34</td>
+                <td>$4.77</td>
+                <td>$38.44</td>
+                <td class="col-q0" style="font-weight:700; color:#34d399;">$39.93</td>
+                <td>
+                  <span style="font-weight:600; color:#e2e8f0;">+$1.49 (+3.88%)</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:94%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT (+$0.43 vs Whisper)</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Non-GAAP Gross Margin (%)" data-tip="Non-GAAP Gross Margin held flat QoQ at 87.0% (+3,020 bps YoY vs 56.8% in Q1 FY26; GAAP GM 86.7%), outperforming management's ~86.25% floor guide by +75 bps on locked-in HBM and server DRAM pricing.">Non-GAAP Gross Margin (%)</span></td>
+                <td>87.0%</td>
+                <td>56.8%</td>
+                <td>86.25% (Guide)</td>
+                <td class="col-q0" style="font-weight:700; color:#34d399;">87.0%</td>
+                <td>
+                  <span style="font-weight:600; color:#e2e8f0;">+75 bps vs Floor</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:91%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BEAT FLOOR (+75 bps)</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Combined Cloud Memory (CMBU) & Core Data Center (CDBU)" data-tip="Combined Cloud Memory ($20,909M, +295.7% YoY) and Core Data Center ($20,892M, +778.2% YoY) reached $41,801M (65.7% of total revenue, +445.5% YoY), exceeding the >=$41,000M buy-side whisper on HBM4 and enterprise SSD scale.">Data Center Engine: CMBU + CDBU Rev ($M)</span></td>
+                <td>$34,285.0M</td>
+                <td>$7,663.0M</td>
+                <td>$39,600.0M (Whisp. $41.0B)</td>
+                <td class="col-q0" style="font-weight:700; color:#34d399;">$41,801.0M</td>
+                <td>
+                  <span style="font-weight:600; color:#e2e8f0;">+$2,201M (+5.6%)</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:96%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">BLOWOUT (65.7% Mix)</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Net Capital Expenditures & Adjusted Free Cash Flow" data-tip="Q1 FY27 Gross CapEx was $13,210M ($11,733M net after $1,446M govt incentives and $31M PPE sales), while GAAP OCF hit $48,248M (+473.6% YoY), delivering $36,515M Adjusted FCF ($34,577M True FCF) and $13.66B new customer contract prepayments.">Net CapEx ($M) & Adjusted FCF ($M)</span></td>
+                <td>$10,774M Net ($33,199M FCF)</td>
+                <td>$4,505M Net ($3,906M FCF)</td>
+                <td>$12,250M Net CapEx</td>
+                <td class="col-q0" style="font-weight:700; color:#34d399;">$11,733M Net ($36,515M FCF)</td>
+                <td>
+                  <span style="font-weight:600; color:#e2e8f0;">-$517M Lower Net CapEx</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:89%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">RECORD $36.5B ADJ FCF</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Expanded Repurchase Authorization & Cash Deployment" data-tip="Micron repurchased ~$19B of stock quarter-to-date after lifting 10b5-1 limits and its Board authorized an additional $36.00B repurchase increase (leaving ~$52B remaining capacity), supported by $119.15B total cash & marketable investments.">Share Buyback Authorization & Q1 Execution ($B)</span></td>
+                <td>$0.0B (Restricted)</td>
+                <td>$0.30B</td>
+                <td>$10B - $15B Pace</td>
+                <td class="col-q0" style="font-weight:700; color:#34d399;">$19.0B QTD + $36.0B New Auth</td>
+                <td>
+                  <span style="font-weight:600; color:#e2e8f0;">~$52B Remaining Pool</span>
+                  <div class="beat-bar-track" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-top:4px; overflow:hidden;"><div class="beat-bar-fill" style="width:95%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div></div>
+                </td>
+                <td><span class="badge badge-bull">MASSIVE CAPITAL RETURN</span></td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TRACK B CREDIBILITY GAUGE -->
+      <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:12px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:12.5px; font-weight:700; color:#e2e8f0;">Management Guidance Credibility &amp; Execution Score</span>
+          <span style="font-size:13px; font-weight:800; color:#34d399;">94 / 100 (5/5 EPS Beats; Beat Own FQ1-27 Revenue Guide by +$2.11B, Non-GAAP EPS by +$1.78, and GM Floor by +75 bps)</span>
+        </div>
+        <div class="credibility-gauge-bar" style="height:7px; background:rgba(255,255,255,0.08); border-radius:4px; overflow:hidden;">
+          <div class="credibility-gauge-fill" style="width:94%; height:100%; background:linear-gradient(90deg, #3b82f6, #10b981);"></div>
+        </div>
+      </div>
+
+      <!-- TABLE 1B-2 -->
+      <h3 style="font-size:14px; font-weight:700; color:#e2e8f0; margin:16px 0 8px 0;">Table 1B-2: Management Execution Accountability (Q0 Actual vs. Q-1 Guidance)</h3>
+      <div class="table-wrapper" style="margin-bottom:20px;">
+        <table class="financial-table">
+          <thead>
+            <tr>
+              <th>Guided Metric</th>
+              <th>Prior Q-1 Guidance (Sept 30, 2026)</th>
+              <th>Reported Q1 FY27 Delivery</th>
+              <th>Variance vs. Guidance</th>
+              <th>Credibility Grade</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td><span class="tip" title="Q1 FY27 Revenue vs Sept 30 Guidance" data-tip="On Sept 30, 2026, Micron guided Q1 FY27 revenue to $61.5B +/- $1.5B ($60.0B-$63.0B). Actual Q1 FY27 revenue printed $63,613.0M, clearing the midpoint by +$2.11B (+3.4%) and exceeding the $63.0B top end of guidance.">Q1 FY27 Consolidated Revenue ($M)</span></td>
+                <td>$60.0B - $63.0B ($61.5B Mid)</td>
+                <td style="font-weight:700; color:#f8fafc;">$63,613.0M (+366.3% YoY)</td>
+                <td style="color:#93c5fd;">+$2,113M vs Midpoint (+$613M vs High End)</td>
+                <td><span class="badge badge-bull">BEAT OWN GUIDE</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Q1 FY27 Non-GAAP GM vs Sept 30 Floor" data-tip="Management guided ~86.25% Non-GAAP Gross Margin as a baseline floor on Sept 30 and delivered 87.0% (+75 bps beat; flat sequentially vs Q4 FY26's 87.0% and +3,020 bps YoY).">Q1 FY27 Non-GAAP Gross Margin (%)</span></td>
+                <td>Approximately 86.25% (Floor)</td>
+                <td style="font-weight:700; color:#f8fafc;">87.0% Non-GAAP (86.7% GAAP)</td>
+                <td style="color:#93c5fd;">+75 bps Beat vs Floor Guide</td>
+                <td><span class="badge badge-bull">BEAT OWN GUIDE</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Q1 FY27 Non-GAAP EPS vs Sept 30 Guidance" data-tip="Micron guided Non-GAAP EPS to $38.15 +/- $1.00 ($37.15-$39.15) and delivered $39.93/sh (+$1.78 above midpoint, +$0.78 above the top of the guided range; GAAP EPS hit $41.19 aided by $1,537M equity investment gains).">Q1 FY27 Non-GAAP Diluted EPS ($/sh)</span></td>
+                <td>$37.15 - $39.15 ($38.15 Mid)</td>
+                <td style="font-weight:700; color:#f8fafc;">$39.93 Non-GAAP ($41.19 GAAP)</td>
+                <td style="color:#93c5fd;">+$1.78 vs Midpoint (+4.7% Beat)</td>
+                <td><span class="badge badge-bull">BEAT OWN GUIDE</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="Q1 FY27 Non-GAAP Operating Expenses vs Guidance" data-tip="Guided Non-GAAP OpEx at ~$2,060M ($2.06B) and came in slightly higher at $2,155M (+$95M) due to Idaho ID1 / Taiwan Tongluo fab startup costs and variable incentive compensation.">Q1 FY27 Non-GAAP OpEx ($M)</span></td>
+                <td>Approximately $2,060M ($2.06B)</td>
+                <td style="font-weight:700; color:#f8fafc;">$2,155M Non-GAAP ($2,402M GAAP)</td>
+                <td style="color:#93c5fd;">+$95M Above Guide (Startup & Comp)</td>
+                <td><span class="badge badge-warn">SLIGHT OVERRUN</span></td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TABLE 1B-3 -->
+      <h3 style="font-size:14px; font-weight:700; color:#e2e8f0; margin:16px 0 8px 0;">Table 1B-3: Forward Guidance Reset (New Q2 FY27 &amp; FY27 Guide vs. Street)</h3>
+      <div class="table-wrapper">
+        <table class="financial-table">
+          <thead>
+            <tr>
+              <th>Forward Metric</th>
+              <th>Pre-Print Street Consensus</th>
+              <th>New Management Guidance</th>
+              <th>Delta vs. Street</th>
+              <th>Guidance Action</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td><span class="tip" title="New Q2 FY27 Total Revenue Guidance" data-tip="Micron guided Q2 FY27 revenue to $68.0B +/- $1.5B ($66.5B-$69.5B), sitting +$620M (+0.92%) above Street consensus ($67,380.5M), though slightly short of the ~$69.5B-$70.0B elevated buy-side bull whisper after the pre-print rally.">Q2 FY27E (Q1 2027E) Total Revenue</span></td>
+                <td>$67,380.5M (Whisper ~$69.5B-$70.0B)</td>
+                <td style="font-weight:700; color:#34d399;">$68.0B +/- $1.5B ($66.5B - $69.5B)</td>
+                <td style="color:#93c5fd;">+$619.5M at Midpoint (+0.92%)</td>
+                <td><span class="badge badge-bull">RAISED ABOVE STREET</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="New Q2 FY27 Non-GAAP EPS Guidance" data-tip="Guided Q2 FY27 Non-GAAP EPS to $43.50 +/- $1.00 ($42.50-$44.50) on ~1.13B diluted shares (GAAP EPS $43.15 +/- $1.00), beating the $42.25 Street consensus by +$1.25 (+3.0%) at midpoint.">Q2 FY27E Non-GAAP Diluted EPS</span></td>
+                <td>$42.25 (30 Analysts)</td>
+                <td style="font-weight:700; color:#34d399;">$43.50 +/- $1.00 ($42.50 - $44.50)</td>
+                <td style="color:#93c5fd;">+$1.25 at Midpoint (+3.0%)</td>
+                <td><span class="badge badge-bull">RAISED ABOVE STREET</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="New Q2 FY27 Gross Margin & OpEx Guidance" data-tip="Guided Q2 FY27 Non-GAAP GM steady at ~87.0% (confirming the ~86.25% floor is holding), while Non-GAAP OpEx steps up +$235M QoQ to ~$2.39B ($2.64B GAAP) due to rising fab startup and construction depreciation costs.">Q2 FY27E Non-GAAP Gross Margin & OpEx</span></td>
+                <td>~86.5% - 87.0% GM / ~$2.15B OpEx</td>
+                <td style="font-weight:700; color:#34d399;">~87.0% GM | ~$2.39B Non-GAAP OpEx</td>
+                <td style="color:#93c5fd;">Flat 87% GM; +$240M OpEx Step-Up</td>
+                <td><span class="badge badge-blue">GM HELD / OPEX HIGHER</span></td>
+              </tr>
+              <tr>
+                <td><span class="tip" title="1H/2H FY27 CapEx Cadence & Repurchase Program" data-tip="Management estimated 1H FY27 net CapEx around ~$24B (vs ~$11.73B in Q1) with 2H scaling higher for greenfield fabs, offset by $13.66B in new Q1 customer contract deposits ($26.55B total noncurrent customer contract liabilities) and a +$36.0B buyback authorization boost (~$52B remaining).">FY27 CapEx Cadence & $36B Buyback Expansion</span></td>
+                <td>~$48B-$52B FY27 CapEx + Buybacks</td>
+                <td style="font-weight:700; color:#34d399;">~$24B 1H CapEx (2H Higher) + $52B Buyback Pool</td>
+                <td style="color:#93c5fd;">H1 Timing Shift + Massive $36B Buyback</td>
+                <td><span class="badge badge-bull">CAPITAL RETURN BOOST</span></td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ROW 2 ROLLING 5-QUARTER ACTUALS + Q+1E -->
+    <section class="card" id="sec-5q" style="margin-bottom:24px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 4px 0;">Rolling 5-Quarter Actuals &amp; Forward Q2 FY27E (Q1 2027E) Trajectory</h2>
+          <p style="font-size:12.5px; color:#94a3b8; margin:0;">Rolled forward to include Q1 FY27 (Q4 2026 Actual) from Form 8-K Exhibit 99.1 alongside Q2 FY27E (Q1 2027E) guided midpoint.</p>
+        </div>
+        <span class="badge badge-blue">SEC 8-K Rolling 5Q Mesh</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="financial-table">
+          <thead>
+            <tr>
+              <th>Financial Metric ($M except EPS)</th>
+              <th>Q4 2025<br><small style="color:#94a3b8;font-weight:500;">FQ1-26 (Nov '25)</small></th>
+              <th>Q1 2026<br><small style="color:#94a3b8;font-weight:500;">FQ2-26 (Feb '26)</small></th>
+              <th>Q2 2026<br><small style="color:#94a3b8;font-weight:500;">FQ3-26 (May '26)</small></th>
+              <th>Q3 2026<br><small style="color:#94a3b8;font-weight:500;">FQ4-26 (Sep '26)</small></th>
+              <th class="col-q0">Q4 2026 (Actual)<br><small style="color:#93c5fd;font-weight:600;">FQ1-27 (Dec '26)</small></th>
+              <th class="col-est">Q1 2027E (Guided / Street)<br><small style="color:#94a3b8;font-weight:500;">FQ2-27E Midpoint</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="font-weight:700; background:rgba(255,255,255,0.03);">
+              <td><span class="tip" title="Total Consolidated Revenue" data-tip="Consolidated GAAP revenue surged +366.3% YoY (+17.3% QoQ) to $63,613.0M in Q1 FY27, beating Street consensus by +$1,452.14M. Q2 FY27E is guided to $68.0B +/- $1.5B.">Total Revenue</span></td>
+              <td>$13,643.00</td>
+              <td>$23,860.00</td>
+              <td>$41,456.00</td>
+              <td>$54,229.00</td>
+              <td class="col-q0" style="color:#34d399;">$63,613.00</td>
+              <td class="col-est" style="color:#60a5fa;">$68,000.00</td>
+            </tr>
+            <tr class="sub-row" style="color:#60a5fa; font-size:12.5px;">
+              <td style="padding-left:20px;">↳ <span class="tip" title="Cloud Memory Business Unit (CMBU)" data-tip="Hyperscale HBM &amp; cloud DRAM unit grew +295.7% YoY (+28.4% QoQ) to $20,909.0M (32.9% mix) at 83% gross margin and 78% operating margin.">Cloud Memory Business Unit (CMBU, 32.9% Mix)</span></td>
+              <td>$5,284.00</td>
+              <td>$7,749.00</td>
+              <td>$13,769.00</td>
+              <td>$16,283.00</td>
+              <td class="col-q0">$20,909.00</td>
+              <td class="col-est">$22,600.00</td>
+            </tr>
+            <tr class="sub-row" style="color:#60a5fa; font-size:12.5px;">
+              <td style="padding-left:20px;">↳ <span class="tip" title="Core Data Center Business Unit (CDBU)" data-tip="Enterprise server DRAM &amp; data center SSDs surged +778.2% YoY (+16.1% QoQ) to $20,892.0M (32.8% mix) at 90% gross margin and 86% operating margin.">Core Data Center Business Unit (CDBU, 32.8% Mix)</span></td>
+              <td>$2,379.00</td>
+              <td>$5,687.00</td>
+              <td>$11,524.00</td>
+              <td>$18,002.00</td>
+              <td class="col-q0">$20,892.00</td>
+              <td class="col-est">$22,800.00</td>
+            </tr>
+            <tr class="sub-row" style="color:#94a3b8; font-size:12.5px;">
+              <td style="padding-left:20px;">↳ <span class="tip" title="Mobile and Client Business Unit (MCBU)" data-tip="Mobile LPDDR5X &amp; PC client DRAM/NAND grew +216.9% YoY (+2.8% QoQ) to $13,485.0M (21.2% mix) at 90% gross margin and 89% operating margin.">Mobile &amp; Client Business Unit (MCBU, 21.2% Mix)</span></td>
+              <td>$4,255.00</td>
+              <td>$7,711.00</td>
+              <td>$11,521.00</td>
+              <td>$13,114.00</td>
+              <td class="col-q0">$13,485.00</td>
+              <td class="col-est">$13,600.00</td>
+            </tr>
+            <tr class="sub-row" style="color:#94a3b8; font-size:12.5px;">
+              <td style="padding-left:20px;">↳ <span class="tip" title="Automotive and Embedded Business Unit (AEBU)" data-tip="Automotive, industrial, and edge embedded memory surged +383.9% YoY (+22.0% QoQ) to $8,323.0M (13.1% mix) at 85% gross margin and 83% operating margin.">Automotive &amp; Embedded (AEBU, 13.1% Mix)</span></td>
+              <td>$1,720.00</td>
+              <td>$2,708.00</td>
+              <td>$4,634.00</td>
+              <td>$6,824.00</td>
+              <td class="col-q0">$8,323.00</td>
+              <td class="col-est">$8,995.00</td>
+            </tr>
+            <tr class="sub-row" style="color:#64748b; font-size:12px;">
+              <td style="padding-left:20px;">↳ <span class="tip" title="Corporate / Unallocated Revenue" data-tip="Minor unallocated corporate/all-other revenue reconciling BU sum ($63,609M) to Consolidated Revenue ($63,613M).">All Other / Unallocated</span></td>
+              <td>$5.00</td>
+              <td>$5.00</td>
+              <td>$8.00</td>
+              <td>$6.00</td>
+              <td class="col-q0">$4.00</td>
+              <td class="col-est">$5.00</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Cost of Goods Sold (GAAP)" data-tip="GAAP Cost of Goods Sold was $8,448.0M in Q1 FY27 (13.28% of sales, incl. $167M SBC).">Cost of Goods Sold (GAAP)</span></td>
+              <td>$5,997.00</td>
+              <td>$6,105.00</td>
+              <td>$6,400.00</td>
+              <td>$7,182.00</td>
+              <td class="col-q0">$8,448.00</td>
+              <td class="col-est">$8,840.00</td>
+            </tr>
+            <tr style="font-weight:600;">
+              <td><span class="tip" title="GAAP Gross Profit" data-tip="GAAP Gross Profit reached $55,165.0M (86.72% GAAP GM; Non-GAAP Gross Margin $55,332.0M or 87.0% ex-$167M SBC).">Gross Profit (GAAP)</span></td>
+              <td>$7,646.00</td>
+              <td>$17,755.00</td>
+              <td>$35,056.00</td>
+              <td>$47,047.00</td>
+              <td class="col-q0" style="color:#34d399;">$55,165.00</td>
+              <td class="col-est" style="color:#34d399;">$59,160.00</td>
+            </tr>
+            <tr class="sub-row" style="color:#94a3b8; font-size:12px;">
+              <td style="padding-left:20px;">• <span class="tip" title="Research & Development Expense" data-tip="Q1 FY27 GAAP R&amp;D was $1,855.0M (+58.4% YoY, 2.9% of sales) supporting 1-gamma DRAM, HBM4E, and G9 NAND nodes.">Research &amp; Development (R&amp;D)</span></td>
+              <td>$1,171.00</td>
+              <td>$1,250.00</td>
+              <td>$1,316.00</td>
+              <td>$1,913.00</td>
+              <td class="col-q0">$1,855.00</td>
+              <td class="col-est">$2,010.00</td>
+            </tr>
+            <tr class="sub-row" style="color:#94a3b8; font-size:12px;">
+              <td style="padding-left:20px;">• <span class="tip" title="Selling, General & Administrative Expense" data-tip="Q1 FY27 GAAP SG&amp;A was $544.0M (0.86% of sales, down from $859M in Q4 FY26).">Selling, General &amp; Admin (SG&amp;A)</span></td>
+              <td>$337.00</td>
+              <td>$344.00</td>
+              <td>$407.00</td>
+              <td>$859.00</td>
+              <td class="col-q0">$544.00</td>
+              <td class="col-est">$625.00</td>
+            </tr>
+            <tr class="sub-row" style="color:#94a3b8; font-size:12px;">
+              <td style="padding-left:20px;">• <span class="tip" title="Other Operating Expense (Net)" data-tip="Other operating (income) expense, net was $3.0M in Q1 FY27 (vs $524M in Q4 FY26 which included $500M patent license charges).">Other Operating Expense, Net</span></td>
+              <td>$2.00</td>
+              <td>$26.00</td>
+              <td>$15.00</td>
+              <td>$524.00</td>
+              <td class="col-q0">$3.00</td>
+              <td class="col-est">$5.00</td>
+            </tr>
+            <tr style="font-weight:600;">
+              <td><span class="tip" title="Total GAAP Operating Expenses" data-tip="Total GAAP OpEx was $2,402.0M (3.78% of sales; Non-GAAP OpEx $2,155.0M). Q2 FY27E GAAP OpEx steps up to ~$2,640M ($2,390M Non-GAAP) on ID1/Tongluo fab startup expenses.">Total Operating Expenses (GAAP)</span></td>
+              <td>$1,510.00</td>
+              <td>$1,620.00</td>
+              <td>$1,738.00</td>
+              <td>$3,296.00</td>
+              <td class="col-q0">$2,402.00</td>
+              <td class="col-est">$2,640.00</td>
+            </tr>
+            <tr style="font-weight:700; background:rgba(255,255,255,0.02);">
+              <td><span class="tip" title="GAAP Operating Income (EBIT)" data-tip="GAAP Operating Income surged +759.9% YoY to $52,763.0M (82.94% GAAP margin; Non-GAAP Operating Income $53,177.0M or 83.6% margin).">Operating Income (GAAP EBIT)</span></td>
+              <td>$6,136.00</td>
+              <td>$16,135.00</td>
+              <td>$33,318.00</td>
+              <td>$43,751.00</td>
+              <td class="col-q0" style="color:#34d399;">$52,763.00</td>
+              <td class="col-est" style="color:#34d399;">$56,520.00</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Net Income" data-tip="Q1 FY27 GAAP Net Income reached $47,211.0M (+801.0% YoY, incl. $1,537M equity investment gains and $1,064M interest income); Non-GAAP Net Income was $45,895.0M.">Net Income (GAAP)</span></td>
+              <td>$5,240.00</td>
+              <td>$13,785.00</td>
+              <td>$28,243.00</td>
+              <td>$37,701.00</td>
+              <td class="col-q0">$47,211.00</td>
+              <td class="col-est">$48,328.00</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="GAAP Diluted EPS" data-tip="GAAP Diluted EPS printed $41.19 on 1,146M diluted shares (Q2 FY27E GAAP EPS guided to $43.15 +/- $1.00 on ~1.12B shares).">GAAP Diluted EPS ($/sh)</span></td>
+              <td>$4.60</td>
+              <td>$12.07</td>
+              <td>$24.67</td>
+              <td>$32.87</td>
+              <td class="col-q0">$41.19</td>
+              <td class="col-est">$43.15</td>
+            </tr>
+            <tr style="font-weight:700;">
+              <td><span class="tip" title="Non-GAAP Diluted EPS" data-tip="Restated Non-GAAP Diluted EPS (ex-equity investment gains/losses) printed $39.93 on 1,150M Non-GAAP diluted shares, beating $38.44 Street consensus by +$1.49. Q2 FY27E guided to $43.50 +/- $1.00.">Non-GAAP Diluted EPS ($/sh)</span></td>
+              <td>$4.77</td>
+              <td>$12.20</td>
+              <td>$25.11</td>
+              <td>$33.34</td>
+              <td class="col-q0" style="color:#34d399;">$39.93</td>
+              <td class="col-est" style="color:#fbbf24;">$43.50</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Operating Cash Flow (GAAP OCF)" data-tip="Q1 FY27 GAAP OCF hit $48,248.0M (+473.6% YoY; 75.8% of revenue), fueled by $47,211M net income, $2,595M D&amp;A, and $4,958M noncurrent liability inflows, partially offset by -$7,454M receivables build.">Operating Cash Flow (GAAP OCF)</span></td>
+              <td>$8,411.00</td>
+              <td>$11,903.00</td>
+              <td>$25,388.00</td>
+              <td>$43,973.00</td>
+              <td class="col-q0" style="color:#34d399;">$48,248.00</td>
+              <td class="col-est">$51,500.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ROW 3 FORENSIC QUALITY-OF-EARNINGS & TRUE FCF BRIDGE -->
+    <section class="card" id="sec-fcf" style="margin-bottom:24px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 4px 0;">Forensic Quality-of-Earnings &amp; True Free Cash Flow Bridge</h2>
+          <p style="font-size:12.5px; color:#94a3b8; margin:0;">Reconciling Q1 FY27 GAAP OCF ($48,248.00M) through $13,210.00M gross CapEx ($11,733M Net CapEx) and $461.00M SBC.</p>
+        </div>
+        <span class="badge badge-purple">Quality of Earnings Waterfall</span>
+      </div>
+
+      <div class="forensic-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <div class="waterfall-box" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:16px;">
+          <h3 style="font-size:13px; font-weight:700; text-transform:uppercase; color:#94a3b8; margin:0 0 12px 0;">Q1 FY27 (Q4 2026) True FCF Waterfall Bridge</h3>
+
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span><span class="tip" title="Operating Cash Flow" data-tip="Q1 FY27 GAAP OCF rose +473.6% YoY to $48,248.0M (102.2% cash conversion vs $47,211M GAAP Net Income), absorbing a -$7,454M receivables working-capital build.">Operating Cash Flow (GAAP OCF)</span></span>
+            <strong style="color:#34d399;">+$48,248.00M</strong>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); color:#f87171;">
+            <span>(-) <span class="tip" title="Gross Capital Expenditures" data-tip="Gross PPE CapEx was $13,210.0M in Q1 FY27. Subtracting $1,446M government incentives and $31M PPE sales yields $11,733M Net CapEx (and $36,515M Adjusted FCF).">Capital Expenditures (Gross PPE CapEx)</span></span>
+            <strong>-$13,210.00M</strong>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-weight:600; color:#34d399;">
+            <span>(=) <span class="tip" title="Reported Free Cash Flow" data-tip="GAAP OCF ($48,248M) minus Gross PPE CapEx ($13,210M) equals +$35,038.0M Reported FCF (Company Adjusted FCF incl. $1,446M incentives = $36,515.0M).">Reported Free Cash Flow (Gross CapEx Basis)</span></span>
+            <strong>+$35,038.00M</strong>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); color:#f87171;">
+            <span>(-) <span class="tip" title="Stock-Based Compensation" data-tip="Cash-flow SBC was $461.0M in Q1 FY27 (only 0.72% of revenue — negligible dilution compared to mega-cap software peers), leaving True FCF at 54.4% margin.">Stock-Based Compensation (SBC)</span></span>
+            <strong>-$461.00M</strong>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); color:#94a3b8;">
+            <span>(-) <span class="tip" title="Finance Lease Repayments" data-tip="Zero finance lease principal repayments ($0.00M); Micron retired $457M of long-term debt on the financing statement during Q1.">Finance Lease Repayments</span></span>
+            <strong>-$0.00M</strong>
+          </div>
+          <div class="waterfall-row" style="display:flex; justify-content:space-between; padding:10px 8px; font-weight:700; font-size:14px; color:#34d399; background:rgba(16,185,129,0.08); border-radius:4px; margin-top:4px;">
+            <span>(=) <span class="tip" title="True Forensic Free Cash Flow" data-tip="Economic owner cash flow after gross CapEx and full SBC deduction printed +$34,577.0M (54.4% of revenue; TTM Reported FCF $90.98B).">True Forensic Free Cash Flow</span></span>
+            <strong>+$34,577.00M</strong>
+          </div>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:16px;">
+          <h3 style="font-size:13px; font-weight:700; text-transform:uppercase; color:#94a3b8; margin:0 0 12px 0;">Forensic Balance Sheet, $13.66B Prepayments &amp; $52B Buyback Audit</h3>
+          <p style="font-size:12.5px; color:#cbd5e1; line-height:1.55; margin-bottom:10px;">
+            Micron closed Q1 FY27 (Dec 3, 2026) with <strong>$119.15B in cash, marketable investments, and restricted cash</strong> ($62,493M cash, $8,911M ST investments, $47,729M LT marketable investments) against just <strong>$4,744M total debt</strong> ($356M current + $4,388M LT after repaying $457M debt), resulting in <strong>$114.4B net cash</strong>.
+          </p>
+          <p style="font-size:12.5px; color:#cbd5e1; line-height:1.55; margin-bottom:10px;">
+            On the financing statement, Micron collected <strong>$13,655M in new customer contract liability deposits</strong> in Q1 alone—doubling noncurrent customer contract liabilities from $12,895M to <strong>$26,551M</strong>—effectively co-funding its entire $11,733M Q1 net CapEx outlay with customer prepayments.
+          </p>
+          <div style="background:rgba(16,185,129,0.06); border:1px solid rgba(16,185,129,0.2); border-radius:6px; padding:10px; font-size:12px; color:#a7f3d0;">
+            <strong>Non-GAAP Equity Gain Hygiene &amp; Buyback Math:</strong> Management updated Non-GAAP metrics to exclude equity investment gains ($1,537M in Q1), leaving clean $39.93 EPS. With ~$19B already repurchased QTD and +$36.00B newly authorized, MU holds ~$52B in buyback capacity (~5.7% of AH market cap).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ROW 4 WHAT MANAGEMENT DID RIGHT VS WRONG + CALL Q&A AUDIT -->
+    <section class="card" id="sec-audit" style="margin-bottom:24px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 4px 0;">Operational Execution Audit &amp; Earnings Call Q&amp;A Forensics</h2>
+          <p style="font-size:12.5px; color:#94a3b8; margin:0;">Dissecting what management executed vs. near-term OpEx/positioning friction, plus Q&amp;A probes from UBS, Morgan Stanley, BofA &amp; Melius.</p>
+        </div>
+        <span class="badge badge-blue">Transcript Forensic Audit</span>
+      </div>
+
+      <div class="audit-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;">
+        <div style="background:rgba(16,185,129,0.03); border:1px solid rgba(16,185,129,0.15); border-radius:8px; padding:16px;">
+          <h3 style="color:#34d399; font-size:13px; font-weight:700; text-transform:uppercase; margin:0 0 12px 0;">What Management Executed Right (Operational Wins)</h3>
+          <ul style="margin:0; padding-left:18px; color:#cbd5e1; font-size:12.5px; line-height:1.6;">
+            <li><strong>Clean Beat Across Every Line &amp; 87% GM Floor Held:</strong> Revenue ($63.61B), Non-GAAP EPS ($39.93), and Non-GAAP GM (87.0%) all topped Street consensus, buy-side whispers, and Sept 30 guidance.</li>
+            <li><strong>Data Center Explosion ($41.80B, +445.5% YoY):</strong> CMBU ($20.91B, 78% OM) and CDBU ($20.89B, 86% OM) reached 65.7% of total revenue with &gt;80% of FY27 volume contracted and CY27 HBM completely sold out.</li>
+            <li><strong>Q2 FY27 Guide Above Street &amp; Self-Funded CapEx:</strong> Guided Q2 revenue to $68.0B ± $1.5B (vs $67.38B Street) and Non-GAAP EPS to $43.50 ± $1.00 (vs $42.25) while holding ~87% GM and collecting $13.66B in new customer deposits.</li>
+            <li><strong>Aggressive Capital Return ($19B QTD + $36B New Auth):</strong> Deployed ~$19B into buybacks QTD and added +$36.00B authorization (~$52B remaining) off $36.52B Q1 Adjusted FCF and $119.15B liquidity.</li>
+          </ul>
+        </div>
+
+        <div style="background:rgba(239,68,68,0.03); border:1px solid rgba(239,68,68,0.15); border-radius:8px; padding:16px;">
+          <h3 style="color:#f87171; font-size:13px; font-weight:700; text-transform:uppercase; margin:0 0 12px 0;">Friction Points &amp; Bear Watchlist (Why MU Faded -6.6% AH)</h3>
+          <ul style="margin:0; padding-left:18px; color:#cbd5e1; font-size:12.5px; line-height:1.6;">
+            <li><strong>High Bar From +12.8% Pre-Print Spike ($762 -&gt; $860):</strong> After rallying ~16% in two sessions into the print, Q2 guidance ($68.0B midpoint) beat consensus (+$620M) but fell shy of $69.5B-$70B bull whispers.</li>
+            <li><strong>Rising Fab Startup Expenses &amp; Q2 OpEx Step-Up:</strong> Q1 Non-GAAP OpEx ($2,155M) exceeded the $2.06B guide by +$95M, and Q2 Non-GAAP OpEx steps up another +$235M to ~$2.39B as Idaho ID1 &amp; Tongluo ramp.</li>
+            <li><strong>Consumer PC &amp; Mobile Pocket Softness:</strong> Sequential growth in MCBU slowed to +2.8% QoQ ($13.11B -&gt; $13.49B) as CEO Mehrotra acknowledged slight near-term consumer PC/smartphone softening.</li>
+            <li><strong>2H FY27 CapEx Acceleration &amp; Receivables Build:</strong> While 1H net CapEx sits around ~$24B, management guided 2H CapEx higher for greenfield fabs while Q1 receivables jumped +$7,978M QoQ to $44,175M.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="font-size:15px; font-weight:700; color:#f8fafc; margin:0 0 12px 0;">Earnings Call Analyst Questions (Q&amp;A) Forensic Highlights (Dec 17, 2026)</h3>
+        <div class="card" style="margin-bottom:12px; border-left:3px solid #3b82f6; background:rgba(255,255,255,0.02); padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="color:#60a5fa; font-size:13px;">Timothy Arcuri (UBS Investment Bank) — 1H FY27 CapEx Pacing (~$24B) & Greenfield Fab Ramp Visibility</strong>
+            <span class="badge badge-blue" style="font-size:10.5px;">CONSTRUCTIVE</span>
+          </div>
+          <p style="margin:0 0 6px 0; font-size:12px; color:#94a3b8;"><strong>Question:</strong> With Q1 net CapEx printing $11.73B and management framing 1H FY27 CapEx around $24B with a 2H step-up, does any 1H CapEx moderation reflect demand adjustments or equipment lead-time constraints?</p>
+          <p style="margin:0 0 6px 0; font-size:12px; color:#e2e8f0; line-height:1.5;"><strong>Management Answer:</strong> CFO Mark Murphy and CEO Sanjay Mehrotra clarified that project timing rather than demand softness governs the 1H ~$24B cadence, noting Micron expects CapEx to scale higher in 2H FY27 as Idaho ID1 (targeting first wafer output mid-calendar 2027), New York (including the Marcy advanced packaging facility), Virginia, and Taiwan Tongluo advance. Over 80% of FY27 volume is already contractually committed, and calendar 2027 HBM supply is completely sold out.</p>
+          <div style="font-size:11.5px; color:#34d399;"><strong>Forensic Read:</strong> CONSTRUCTIVE — 1H CapEx discipline preserves $36.5B+ quarterly Adjusted FCF while $26.55B in noncurrent customer deposits ($13.66B added in Q1 alone) co-fund multi-year capacity.</div>
+        </div>
+        <div class="card" style="margin-bottom:12px; border-left:3px solid #3b82f6; background:rgba(255,255,255,0.02); padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="color:#60a5fa; font-size:13px;">Joseph Moore (Morgan Stanley) & Vivek Arya (BofA Securities) — 87% Gross Margin Durability vs. Startup Costs & Consumer PC/Mobile Softness</strong>
+            <span class="badge badge-blue" style="font-size:10.5px;">MIXED / KEY OVERHANG</span>
+          </div>
+          <p style="margin:0 0 6px 0; font-size:12px; color:#94a3b8;"><strong>Question:</strong> How long can Micron sustain 87% Non-GAAP gross margins as fab startup costs rise over the next two quarters and consumer-facing PC and smartphone OEMs react to elevated memory prices?</p>
+          <p style="margin:0 0 6px 0; font-size:12px; color:#e2e8f0; line-height:1.5;"><strong>Management Answer:</strong> Sanjay Mehrotra emphasized that AI data center demand for HBM, server DDR5, and enterprise SSDs (record data center SSD share; CMBU + CDBU reaching $41.80B or 65.7% of total revenue) continues to outpace industry supply, with CY2027 HBM pricing locked in substantially above 2026. While consumer PC and mobile end-markets softened modestly at the margin (MCBU grew +2.8% QoQ to $13.49B), Mark Murphy noted 87% Non-GAAP GM holds in Q2 even as ID1/Tongluo startup expenses lift Non-GAAP OpEx to ~$2.39B.</p>
+          <div style="font-size:11.5px; color:#34d399;"><strong>Forensic Read:</strong> MIXED / KEY OVERHANG — 87% GM holding in Q2 disproves immediate cliff fears, but rising OpEx ($2.39B) and slight PC/mobile softness explain why shares consolidated after the pre-print surge.</div>
+        </div>
+        <div class="card" style="margin-bottom:12px; border-left:3px solid #3b82f6; background:rgba(255,255,255,0.02); padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="color:#60a5fa; font-size:13px;">Benjamin Reitzes (Melius Research) — $19B QTD Buybacks, $36B New Authorization & CHIPS Act Compliance</strong>
+            <span class="badge badge-blue" style="font-size:10.5px;">HIGHLY ACCRETIVE</span>
+          </div>
+          <p style="margin:0 0 6px 0; font-size:12px; color:#94a3b8;"><strong>Question:</strong> Given $119.15B in cash and marketable investments ($114.4B net cash) and $36.52B in Q1 Adjusted FCF, how aggressively will Micron deploy the expanded $52B remaining share repurchase pool?</p>
+          <p style="margin:0 0 6px 0; font-size:12px; color:#e2e8f0; line-height:1.5;"><strong>Management Answer:</strong> CFO Mark Murphy confirmed Micron already executed approximately $19 billion in share repurchases quarter-to-date following the prior authorization expansion and CHIPS Act framework alignment, and the Board approved an additional $36.00 billion increase on Dec 17 (formulaically tied to $36,515M Q1 Adjusted FCF less $175M dividends = $36,340M), leaving ~$52 billion in remaining buyback capacity to retire float at ~4x forward earnings.</p>
+          <div style="font-size:11.5px; color:#34d399;"><strong>Forensic Read:</strong> HIGHLY ACCRETIVE — At $803 AH (~4x forward earnings), $52B in remaining buyback firepower represents ~5.7% of current market cap ready to absorb post-print supply.</div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: ROW 5 POST-PRINT PEER GROUP VALUATION COMPS (RE-ANCHORED TO AH PRICE) -->
+    <section class="card" id="sec-comps" style="margin-bottom:24px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 4px 0;">Post-Print Peer Valuation &amp; Operational Comps (Re-Anchored to $803.00 AH)</h2>
+          <p style="font-size:12.5px; color:#94a3b8; margin:0;">Re-anchoring MU multiples to its $803.00 (-6.61% AH) print price, $183.16B TTM revenue, +366.3% Q1 YoY growth, and $90.98B TTM Reported FCF.</p>
+        </div>
+        <span class="badge badge-blue">Post-Print Multiples</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="financial-table">
+          <thead>
+            <tr>
+              <th>Company Name</th>
+              <th>Ticker</th>
+              <th>Market Cap</th>
+              <th>Forward P/E</th>
+              <th>EV / Sales (TTM)</th>
+              <th>Revenue Growth (YoY)</th>
+              <th>Gross Margin</th>
+              <th>TTM FCF ($B)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:rgba(59,130,246,0.08); font-weight:700;">
+              <td><span class="tip" title="Micron Technology, Inc. (Post-Print AH)" data-tip="At $803.00 AH (-6.61%), MU trades at 3.94x forward P/E and 4.75x EV/TTM Sales ($183.16B TTM Rev) while growing +366.3% YoY with +$90.98B TTM FCF.">Micron Technology, Inc. (AH $803.00)</span></td>
+              <td>MU</td>
+              <td>$911.35B</td>
+              <td style="color:#34d399;">3.94x</td>
+              <td>4.75x</td>
+              <td style="color:#34d399;">+366.3%</td>
+              <td style="color:#34d399;">86.7%</td>
+              <td style="color:#34d399;">+$90.98B</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="NVIDIA Corporation" data-tip="AI compute &amp; HBM anchor customer growing +103.2% YoY at 8.29x forward P/E and 9.03x EV/Sales.">NVIDIA Corporation</span></td>
+              <td>NVDA</td>
+              <td>$3,306.48B</td>
+              <td>8.29x</td>
+              <td>9.03x</td>
+              <td>+103.2%</td>
+              <td>74.9%</td>
+              <td>$77.34B</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Broadcom Inc." data-tip="Custom AI ASIC &amp; networking leader growing +96.7% YoY at 12.68x forward P/E and 17.72x EV/Sales.">Broadcom Inc.</span></td>
+              <td>AVGO</td>
+              <td>$1,857.18B</td>
+              <td>12.68x</td>
+              <td>17.72x</td>
+              <td>+96.7%</td>
+              <td>74.1%</td>
+              <td>$32.39B</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Taiwan Semiconductor Manufacturing" data-tip="Foundry &amp; CoWoS packaging partner growing +50.9% YoY at 15.24x forward P/E.">Taiwan Semiconductor (TSM)</span></td>
+              <td>TSM</td>
+              <td>$1,851.93B</td>
+              <td>15.24x</td>
+              <td>2.41x</td>
+              <td>+50.9%</td>
+              <td>65.8%</td>
+              <td>$1042.59B</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Lam Research Corporation" data-tip="Memory etch &amp; deposition semicap peer growing +54.4% YoY at 16.27x forward P/E.">Lam Research Corporation</span></td>
+              <td>LRCX</td>
+              <td>$249.40B</td>
+              <td>16.27x</td>
+              <td>9.4x</td>
+              <td>+54.4%</td>
+              <td>51.1%</td>
+              <td>$4.55B</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Western Digital Corporation" data-tip="Storage &amp; NAND memory peer growing +55.5% YoY at 9.57x forward P/E.">Western Digital Corporation</span></td>
+              <td>WDC</td>
+              <td>$142.25B</td>
+              <td>9.57x</td>
+              <td>9.8x</td>
+              <td>+55.5%</td>
+              <td>52.6%</td>
+              <td>$2.73B</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Seagate Technology Holdings PLC" data-tip="Nearline AI data-center storage peer growing +61.0% YoY at 9.65x forward P/E.">Seagate Technology Holdings</span></td>
+              <td>STX</td>
+              <td>$144.80B</td>
+              <td>9.65x</td>
+              <td>10.6x</td>
+              <td>+61.0%</td>
+              <td>50.4%</td>
+              <td>$2.30B</td>
+            </tr>
+            <tr>
+              <td><span class="tip" title="Applied Materials, Inc." data-tip="Wafer-fab equipment peer growing +53.1% YoY at 13.17x forward P/E.">Applied Materials, Inc.</span></td>
+              <td>AMAT</td>
+              <td>$257.05B</td>
+              <td>13.17x</td>
+              <td>7.4x</td>
+              <td>+53.1%</td>
+              <td>50.0%</td>
+              <td>$2.39B</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 7: ROW 6 4-PILLAR POST-EARNINGS SENTIMENT & MICROBLOGGING PULSE -->
+    <section class="card" id="sec-sentiment" style="margin-bottom:24px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 4px 0;">4-Pillar Post-Earnings Sentiment &amp; Microblogging Pulse</h2>
+          <p style="font-size:12.5px; color:#94a3b8; margin:0;">Why MU pulled back -6.61% AH ($859.81 -&gt; $803.00) inside a ±9.87% straddle across Reddit, X/FinTwit, Stocktwits &amp; sell-side flash notes.</p>
+        </div>
+        <span class="badge badge-purple">Post-Print Social Pulse</span>
+      </div>
+
+      <div class="sentiment-grid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-bottom:18px;">
+        <div class="card sentiment-card" style="padding:14px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06);">
+          <div style="font-size:11px; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:4px;">Retail Pulse (Reddit/Stocktwits)</div>
+          <div style="font-size:20px; font-weight:800; color:#60a5fa; margin-bottom:4px;">68 / 100</div>
+          <div class="sentiment-meter-bar" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-bottom:8px; overflow:hidden;">
+            <div style="width:68%; height:100%; background:#60a5fa;"></div>
+          </div>
+          <span style="font-size:11.5px; color:#cbd5e1; line-height:1.4; display:block;">68 / 100 (WSB & Stocktwits Shocked by Red AH Reaction to $36.5B FCF & $36B Buyback; 'Priced for Perfection' Fade)</span>
+        </div>
+
+        <div class="card sentiment-card" style="padding:14px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06);">
+          <div style="font-size:11px; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:4px;">Sell-Side Flash Reactions</div>
+          <div style="font-size:20px; font-weight:800; color:#34d399; margin-bottom:4px;">88 / 100</div>
+          <div class="sentiment-meter-bar" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-bottom:8px; overflow:hidden;">
+            <div style="width:88%; height:100%; background:#34d399;"></div>
+          </div>
+          <span style="font-size:11.5px; color:#cbd5e1; line-height:1.4; display:block;">88 / 100 (Strong Buy Vindicated: 87% GM Held, CY27 HBM Sold Out, $52B Buyback Pool vs Minor OpEx Step-Up)</span>
+        </div>
+
+        <div class="card sentiment-card" style="padding:14px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06);">
+          <div style="font-size:11px; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:4px;">Management Call Tone</div>
+          <div style="font-size:20px; font-weight:800; color:#34d399; margin-bottom:4px;">82 / 100</div>
+          <div class="sentiment-meter-bar" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-bottom:8px; overflow:hidden;">
+            <div style="width:82%; height:100%; background:#34d399;"></div>
+          </div>
+          <span style="font-size:11.5px; color:#cbd5e1; line-height:1.4; display:block;">82 / 100 (Confident AI Supercycle & Customer Prepayment Visibility; Candid on Consumer PC/Mobile & Fab Startup Ramp)</span>
+        </div>
+
+        <div class="card sentiment-card" style="padding:14px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06);">
+          <div style="font-size:11px; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:4px;">Options IV Crush &amp; Skew</div>
+          <div style="font-size:20px; font-weight:800; color:#fbbf24; margin-bottom:4px;">76 / 100</div>
+          <div class="sentiment-meter-bar" style="height:5px; background:rgba(255,255,255,0.08); border-radius:3px; margin-bottom:8px; overflow:hidden;">
+            <div style="width:76%; height:100%; background:#fbbf24;"></div>
+          </div>
+          <span style="font-size:11.5px; color:#cbd5e1; line-height:1.4; display:block;">76 / 100 (IV Crush Winner: -6.61% AH Move Well Inside ±9.87% / $75.25 Dec 18 Triple-Witching Straddle)</span>
+        </div>
+      </div>
+
+      <div style="background:rgba(59,130,246,0.04); border:1px solid rgba(59,130,246,0.18); border-radius:8px; padding:12px 14px; margin-bottom:14px; font-size:12.5px; color:#e2e8f0; line-height:1.5;">
+        <strong style="color:#60a5fa;">Why the Stock Moved -6.61% AH:</strong> MU pulled back -6.61% in after-hours trading ($859.81 regular close -> $803.00 AH) despite beating Q1 FY27 consensus and whisper ($63.61B rev / $39.93 Non-GAAP EPS / 87.0% GM), guiding Q2 FY27 above Street ($68.0B / $43.50), and adding $36B in buybacks. The sell-the-news fade came directly after a ~16% two-day pre-earnings melt-up (including ~+7% on Dec 17 regular session off an $8.5B Apple supply deal), leaving $860 priced for a $70B+ Q2 whisper while management flagged higher fab startup costs ($2.39B Q2 Non-GAAP OpEx) and slight PC/mobile consumer softness.
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:14px;">
+          <strong style="color:#60a5fa; font-size:12.5px; display:block; margin-bottom:6px;">Reddit (r/wallstreetbets, r/stocks) &amp; Stocktwits</strong>
+          <p style="margin:0 0 8px 0; font-size:12px; color:#cbd5e1; line-height:1.5;">On r/wallstreetbets and r/stocks, retail traders expressed disbelief that a company reporting $63.6B quarterly revenue, $47.2B GAAP net income, and a $36B buyback dropped -6.6% AH ('4x forward P/E and $36B buyback and it still dumps—peak IV crush'). High-strike Dec 18 call buyers who chased the regular-hours spike to $859.81 faced steep triple-witching theta/IV decay.</p>
+          <p style="margin:0; font-size:12px; color:#94a3b8; line-height:1.5;">Stocktwits sentiment stayed constructive (~70% bullish) as long-term memory bulls highlighted $119.15B in cash & marketable investments, $13.66B in new Q1 customer contract prepayments, and $19B in QTD share repurchases already executed at ~4x forward P/E.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:14px;">
+          <strong style="color:#c084fc; font-size:12.5px; display:block; margin-bottom:6px;">X (FinTwit), Threads &amp; Sell-Side Flash Notes</strong>
+          <p style="margin:0 0 8px 0; font-size:12px; color:#cbd5e1; line-height:1.5;">FinTwit and Threads semiconductor commentators quickly explained the -6.61% AH pullback as classic positioning reset after MU ran +12.8% from $762.39 (Dec 15) to $859.81 (Dec 17 close) ahead of the print, combined with Q2 revenue guidance ($68.0B midpoint) beating Street ($67.38B) but falling ~1.5%-2% shy of aggressive $69.5B-$70B buy-side whispers and Q2 OpEx stepping up to $2.39B on ID1/Tongluo startup expenses.</p>
+          <p style="margin:0; font-size:12px; color:#94a3b8; line-height:1.5;">Post-print flash reactions across Seeking Alpha, Investing.com, and Nasdaq noted Micron cleared every Street metric and maintained 87.0% Non-GAAP gross margin into Q2, while flagging sequential fab startup depreciation, moderating sequential growth rates (+17% Q1 -> +7% guided Q2), and consumer PC/mobile BOM sensitivity as the near-term reasons shares retraced to $803.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: ROW 7 T+1 HEDGE FUND PM TRADE EXECUTION MATRIX -->
+    <section class="card" id="sec-trade" style="margin-bottom:24px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:18px; font-weight:700; color:#f8fafc; margin:0 0 4px 0;">T+1 Hedge Fund PM Trade Execution Matrix (Anchored to $803.00 AH)</h2>
+          <p style="font-size:12.5px; color:#94a3b8; margin:0;">Post-print execution playbook following -6.61% AH fade and triple-witching IV crush off ±9.87% Dec 18 straddle pricing (45 analysts mean PT $1394.58, +73.7%).</p>
+        </div>
+        <span class="badge badge-warn">T+1 Execution Playbook</span>
+      </div>
+
+      <div class="scenario-grid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-bottom:18px;">
+        <div class="card scenario-bull" style="background:rgba(16,185,129,0.03); border:1px solid rgba(16,185,129,0.2); border-radius:8px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="badge badge-bull" style="font-weight:700;">Bull Case Reversal &amp; Re-Rating</span>
+            <span style="font-size:12px; font-weight:700; color:#34d399;">Probability: 50%</span>
+          </div>
+          <div style="font-size:18px; font-weight:800; color:#34d399; margin-bottom:4px;">Target: $875.00 – $975.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Upside from AH: +9.0% to +21.4%</div>
+          <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
+            <strong>Catalysts:</strong> Sell-side upgrades highlight 87.0% GM holding into Q2, sold-out CY27 HBM, $13.66B new customer deposits, and the ~$52B remaining buyback pool stepping in at 3.94x forward earnings once Dec 18 triple-witching expires.
+          </p>
+          <div class="trade-structure" style="background:rgba(16,185,129,0.06); border-left:2px solid #10b981; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
+            <strong>T+1 Trade Structure:</strong> Buy post-crush Feb/Mar 2027 $820/$940 Bull Call Spread once morning IV resets below 58%, pairing with cash-secured Jan $750 Puts.
+          </div>
+        </div>
+
+        <div class="card scenario-base" style="background:rgba(59,130,246,0.03); border:1px solid rgba(59,130,246,0.2); border-radius:8px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="badge badge-blue" style="font-weight:700;">Base Case (Post-Run Digest)</span>
+            <span style="font-size:12px; font-weight:700; color:#60a5fa;">Probability: 35%</span>
+          </div>
+          <div style="font-size:18px; font-weight:800; color:#60a5fa; margin-bottom:4px;">Target: $775.00 – $855.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Range from AH: -3.5% to +6.5%</div>
+          <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
+            <strong>Catalysts:</strong> Dip buyers and corporate buyback desks defend $780-$800 support while fast-money profit-taking from the +12.8% pre-print spike caps rallies below $860 into year-end tax/rebalancing flows.
+          </p>
+          <div class="trade-structure" style="background:rgba(59,130,246,0.06); border-left:2px solid #3b82f6; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
+            <strong>T+1 Trade Structure:</strong> Accumulate spot equity near ~$800 and overwrite Jan $870 Calls to harvest elevated post-earnings call skew while holding $34.6B quarterly True FCF compounding.
+          </div>
+        </div>
+
+        <div class="card scenario-bear" style="background:rgba(239,68,68,0.03); border:1px solid rgba(239,68,68,0.2); border-radius:8px; padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="badge badge-warn" style="font-weight:700;">Bear Case (Peak-Cycle De-Rating)</span>
+            <span style="font-size:12px; font-weight:700; color:#f87171;">Probability: 15%</span>
+          </div>
+          <div style="font-size:18px; font-weight:800; color:#f87171; margin-bottom:4px;">Target: $690.00 – $745.00</div>
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Downside from AH: -7.2% to -14.1%</div>
+          <p style="font-size:12px; color:#cbd5e1; line-height:1.5; margin-bottom:12px;">
+            <strong>Catalysts:</strong> Bears seize on moderating sequential revenue growth (+17.3% Q1 -&gt; +6.9% guided Q2), $2.39B Q2 Non-GAAP OpEx startup drag, and consumer PC/mobile weakness to press MU back to its Nov/early-Dec $700-$745 base.
+          </p>
+          <div class="trade-structure" style="background:rgba(239,68,68,0.06); border-left:2px solid #ef4444; padding:8px 10px; border-radius:4px; font-size:11.5px; color:#e2e8f0;">
+            <strong>T+1 Trade Structure:</strong> Hedge long semiconductor exposure with Jan $760/$690 Bear Put Spreads if MU loses the $780 opening-hour VWAP shelf.
+          </div>
+        </div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-radius:6px; padding:12px; font-size:12px; color:#94a3b8;">
+        <strong>PM Post-Print Takeaway:</strong> MU printed a textbook fundamental beat-and-raise ($63.61B rev, $39.93 EPS, 87.0% GM, $68.0B / $43.50 Q2 guide, +$36B buyback) and trades at just 3.94x forward earnings at $803.00 AH with $114.4B net cash. The -6.61% AH fade reflects pre-print positioning after a +12.8% 2-day melt-up rather than fundamental deterioration, creating an asymmetric T+1 entry on post-triple-witching vol crush.
+      </div>
+    </section>
+
+    <!-- SECTION 9: SEC CITATIONS & GROUND-TRUTH VERIFICATION LEDGER -->
+    <footer style="margin-top:30px; padding:16px; border-top:1px solid #334155; font-size:11.5px; color:#64748b; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div>
+        <span>SEC Form 8-K (Item 2.02, Ex. 99.1) Filed <strong>2026-12-17</strong></span> •
+        <span>Regular Close: <strong>$859.81</strong></span> •
+        <span>After-Hours: <strong>$803.00 (-6.61%)</strong></span> •
+        <span>Q1 FY27 Rev: <strong>$63,613.0M</strong></span> •
+        <span>Q1 OCF: <strong>$48,248.0M</strong></span> •
+        <span>True FCF: <strong>+$34,577.0M</strong></span>
+      </div>
+      <div>
+        <span class="badge badge-blue">Antigravity 2.0 Track A + Track B Post-Earnings Certified</span>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -462,6 +462,20 @@ window.EARNINGS_HISTORY_CATALOG = {
       "currency": "$"
     }
   ],
+  "MU": [
+    {
+      "date": "2026-12-17",
+      "quarter": "Q4 2026",
+      "date_display": "Dec 17, 2026",
+      "t1": "MU_T1_2026-12-17.html",
+      "t0": "MU_T0_POST_2026-12-17.html",
+      "verdict": "HEADLINE BEAT / GUIDANCE RESET",
+      "post_move_pct": -6.61,
+      "rev_actual_m": 63613.0,
+      "rev_consensus_m": 62160.86,
+      "currency": "$"
+    }
+  ],
   "NET": [
     {
       "date": "2026-11-05",
@@ -473,6 +487,20 @@ window.EARNINGS_HISTORY_CATALOG = {
       "post_move_pct": 14.57,
       "rev_actual_m": 782.51,
       "rev_consensus_m": 739.39,
+      "currency": "$"
+    }
+  ],
+  "NKE": [
+    {
+      "date": "2026-12-17",
+      "quarter": "Q2 FY2027",
+      "date_display": "Dec 17, 2026",
+      "t1": "NKE_T1_2026-12-17.html",
+      "t0": null,
+      "verdict": null,
+      "post_move_pct": null,
+      "rev_actual_m": null,
+      "rev_consensus_m": 11098.5,
       "currency": "$"
     }
   ],
